@@ -1,12 +1,9 @@
 
 - [Home](Home)
 - [FAQ](FAQ)
+- [Participation requirements](Participation-requirements)
 
-- **Pre-requisites**
-
-    - [Participation requirements](Participation-requirements)
-
-- **Data preparation for pipeline**
+- **Data preparation prior to pipeline**
 
     - [Imputed genetic data](Imputed-genetic-data)
     - [Normalised methylation data](Normalised-methylation-data)
