@@ -39,7 +39,7 @@ Run 14-nc886_gwas.sh
 After running the code, check the scatter plot and nc886 group frequencies.
 
 The scatter plot should look similar to this. With majority of individuals clustering to methylation beta of approx. 0.5 and another cluster is close to 0.1 or below. In addition the prevalence of methylation status groups should be 1=20-30%, 2=1-6%, 3=70-80% and 4<1%. If the scatter plot or the prevalence's differs greatly email them to emma.raitoharju@tuni.fi
-![example nc886](https://github.com/MRCIEU/EPIC_mQTL/assets/141031505/c65c9cd2-94f8-4b0c-a294-de6d1daa5225)
+![example nc886](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/assets/141031505/c65c9cd2-94f8-4b0c-a294-de6d1daa5225)
 
 Common issues 1) individuals don't cluster well. This can be due to pre-prosessing/batch correction. 2) Majority of individuals cluster closer to 0.4, not 0.5. Instructions how to proceed will be give by emma.raitoharju@tuni.fi.
 

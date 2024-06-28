@@ -60,7 +60,7 @@ wc -l data_filtered.bim
 wc -l data_filtered.info
 ```
 
-The result should be three plink files: `data_filtered.bed`, `data_filtered.bim`, `data_filtered.fam`, and the info file: `data_filtered.info`. Copy them to `EPIC_mQTL/input_data` and set the following variable in your `config` file:
+The result should be three plink files: `data_filtered.bed`, `data_filtered.bim`, `data_filtered.fam`, and the info file: `data_filtered.info`. Copy them to `goDMC_phase2/input_data` and set the following variable in your `config` file:
 
 ```
 bfile_raw="${home_directory}/input_data/data_filtered"

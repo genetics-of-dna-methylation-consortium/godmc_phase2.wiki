@@ -196,4 +196,4 @@ flowchart TB
     status:::process-white
 
 ```
-![image](https://github.com/MRCIEU/EPIC_mQTL/assets/5922995/debf48a9-ee90-47bd-ad19-d462fb53d5ab)
+![image](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/assets/5922995/debf48a9-ee90-47bd-ad19-d462fb53d5ab)

@@ -2,13 +2,13 @@
 
 To download the scripts you will need to run the following git command:
 
-    git clone git@github.com:MRCIEU/EPIC_mQTL.git
+    git clone https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2.git
 
-This will create a new directory called `EPIC_mQTL` which will be your `scripts directory` which contain the files needed to run the analysis. Your `home directory` will contain your input data. You will need to set up home directories separately for each dataset. So if you have two batches then you will have two home directories and one scripts directory and you only need to clone the github repository once.
+This will create a new directory called `goDMC_phase2` which will be your `scripts directory` which contain the files needed to run the analysis. Your `home directory` will contain your input data. You will need to set up home directories separately for each dataset. So if you have two batches then you will have two home directories and one scripts directory and you only need to clone the github repository once.
 
 Ideally you should clone the scripts to a location on your server which you can interact with and which is visible to your cluster nodes. Please contact us if you have any concerns about this.
 
-Once cloned, in the `EPIC_mQTL` directory you will see the following files and folders:
+Once cloned, in the `goDMC_phase2` directory you will see the following files and folders:
 
 ```
 xxx
@@ -52,7 +52,7 @@ Open the file in a text editor, and change the entries for the following variabl
  
 - `home_directory`: This directory will contain genetic, methylation and covariate files and results (see below for more instructions).  Please make sure you will enough space in this directory.
 
-- `scripts_directory`: If you are in the `EPIC_mQTL` folder then type `pwd` and set this variable to the path: eg `scripts_directory="path/to/godmc"`.
+- `scripts_directory`: If you are in the `goDMC_phase2` folder then type `pwd` and set this variable to the path: eg `scripts_directory="path/to/godmc"`.
 
 - `R_directory`: Full path to the R directory if you can't use the "module load" command to open R.
 

@@ -2,7 +2,7 @@ This page is designed to support those who are updating the pipeline or adding n
 
 ## Background to the pipeline:
 
-We chose to set up a new github repository for the next phase of GoDMC. However, lots of scripts/instructions etc can be copied over from the [original repository](https://github.com/MRCIEU/godmc). It is worth taking a look there first to see if there is a previous script you can adapt. The pipeline is hosted on git as it is a fantastic tool for collaborative software development. If your never have used git before then you can look at some training pages here: [git course](https://www.udacity.com/course/version-control-with-git--ud123) and  [introducing git](https://chryswoods.com/introducing_git/). Please use the issues to functionality to report bugs, to document what you are working on and to keep up to date with the development status of the pipeline.
+We chose to set up a new github repository for the next phase of GoDMC. However, lots of scripts/instructions etc can be copied over from the [original repository](https://github.com/genetics-of-dna-methylation-consortium/godmc). It is worth taking a look there first to see if there is a previous script you can adapt. The pipeline is hosted on git as it is a fantastic tool for collaborative software development. If your never have used git before then you can look at some training pages here: [git course](https://www.udacity.com/course/version-control-with-git--ud123) and  [introducing git](https://chryswoods.com/introducing_git/). Please use the issues to functionality to report bugs, to document what you are working on and to keep up to date with the development status of the pipeline.
 
 New analyses and changes should be developed on a feature branch and not the main branch. Once you are happy they can be merged into the main branch. As there are a lots of groups working on the pipeline we encourage you to push and pull regularly to ensure you are up to date. 
 
@@ -29,7 +29,7 @@ As well as the consistent data format and directory structure there are two key 
 
 
 ## Major changes from phase 1
-We have moved the generation of covariate and DNAm scores (including cell counts) from script 04a to script 03a. This was originally here: https://github.com/MRCIEU/godmc/wiki/Process-methylation-data
+We have moved the generation of covariate and DNAm scores (including cell counts) from script 04a to script 03a. This was originally here: https://github.com/genetics-of-dna-methylation-consortium/godmc/wiki/Process-methylation-data
 
 
 ## Other tips
@@ -46,7 +46,7 @@ We have moved the generation of covariate and DNAm scores (including cell counts
 9. Each stages should implement a check to see whether all results files have been generated. There is a generic bash script for this purpose which needs to be edited for each stage. This runs with the command `check_upload.sh 04 check`.
 10. Each stage needs to implement it's own  upload command to upload all files from the `results` folder to the desired upload location. It is your responsibility to ensure that all the necessary files are uploaded and uploaded to the correct location. For some modules we use `check_upload.sh 04 upload`. 
 11. Please note that for upload you need to encrypt the results files. You can use `gpg -v -o cohortname_01.tgz.aes -c --cipher-algo AES256 cohortname_01.tgz`. For decryption you can use `gpg --pinentry-mode loopback --decrypt --output "cohortname_01_decrypted.tgz" "cohortname_01.tgz.aes"`.
-11. We already have a script to generate a table with cohort descriptives. This is in script 01 here: https://github.com/MRCIEU/EPIC_mQTL/blob/main/resources/datacheck/collect_descriptives.R. Please add to this if needed.
+11. We already have a script to generate a table with cohort descriptives. This is in script 01 here: https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/blob/main/resources/datacheck/collect_descriptives.R. Please add to this if needed.
 12. We advise that each script is tested by other developers. Please get in touch when you are ready for this. 
 13. We advise that all code is reviewed by other developers. Please get in touch when you are ready for this. 
 
