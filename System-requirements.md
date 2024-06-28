@@ -3,7 +3,7 @@
 R.4.0
 ```
 
-In the repo dir you need to run
+In the location on your server where you have cloned this repository you need to run
 ```
 wget http://homepages.uni-regensburg.de/~wit59712/easyqc/EasyQC_9.2.tar.gz
 ```
@@ -42,7 +42,7 @@ install.packages("ggrepel")
 install.packages("magrittr")
 ```
 
-#### Please install EpiDISH and DunedinPACE from github and not from bioconductor.
+#### Please install EpiDISH and DunedinPACE from GitHub and not from bioconductor.
 ```r
 install.packages("remotes")
 Sys.setenv(R_REMOTES_NO_ERRORS_FROM_WARNINGS="true")
@@ -63,7 +63,7 @@ BiocManager::install("scoreInvHap")
 
 ```
 
-#### You only need to install these packages if you have relatedness in your samples
+#### You only need to install these packages if you have related samples
 ```r
 install.packages("BiocManager")
 BiocManager::install("GWASTools")

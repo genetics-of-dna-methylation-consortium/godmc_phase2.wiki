@@ -2,14 +2,16 @@
 - [Home](Home)
 - [FAQ](FAQ)
 - [Participation requirements](Participation-requirements)
+- [System requirements](System-requirements)
 
-- **Data preparation prior to pipeline**
 
-    - [Imputed genetic data](Imputed-genetic-data)
-    - [Normalised methylation data](Normalised-methylation-data)
-    - [Covariate data](Covariate-data)
-    - [System requirements](System-requirements)
-    - [Install and set up](Install-and-set-up)
+### Data preparation prior to pipeline
+- [Imputed genetic data](Imputed-genetic-data)
+- [Normalised methylation data](Normalised-methylation-data)
+- [Covariate data](Covariate-data)   
+
+### Pipeline set up
+- [Install and set up](Install-and-set-up)
 
 ### The pipeline modules
 
