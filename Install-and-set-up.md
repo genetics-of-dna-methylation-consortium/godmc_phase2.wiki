@@ -4,7 +4,7 @@ To download the scripts you will need to run the following git command:
 
     git clone https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2.git
 
-This will create a new directory called `goDMC_phase2` in your current folder and contains the files needed to run the analysis. The location of this repository will be your `scripts directory` variable that needs to be included in the config file below. 
+This will create a new directory called `goDMC_phase2` in your current folder and contains the files needed to run the analysis, [i.e. those listed here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2). The location of this repository will be your `scripts directory` variable that needs to be included in the config file below. 
 
 Ideally you should clone the scripts to a location on your server that you can interact with and which is visible to your compute nodes. Please contact us if you have any questions about this.
 
