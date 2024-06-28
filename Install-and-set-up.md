@@ -89,11 +89,13 @@ By directly specifing the config file you want to use, you can easily run the sa
 
 
 
-### Upload of results and setting up a key
+### Upload of results 
 
-The results from your analysis will be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive. **Note: No individual level data will be uploaded by these scripts and results files will be encrypted!**
+Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  **Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
 
-You don't need to change the `sftp_address` field.
+For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
+
+### Setting up a key for the Bristol SFTP server
 
 You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. 
 
@@ -134,6 +136,8 @@ After you have been added to the collaborator space you will receive an email wi
 ### Study name
 
 Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we know which data will be uploaded. For example `study1_450k`.
+
+
 
 ### Input data
 
