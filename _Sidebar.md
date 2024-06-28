@@ -11,7 +11,7 @@
     - [System requirements](System-requirements)
     - [Install and set up](Install-and-set-up)
 
-### The pipeline
+### The pipeline modules
 
 0. [Set up folders](Set-up-folders)
 1. [Check data](Check-data)
