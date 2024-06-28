@@ -1,0 +1,2 @@
+fileInShortName	numVarIn	numVarOut	NotInRef	NotInIn	AA.Checked	AA.StrandChange	AA.AlleleMatch	AA.AlleleChange	AA.AlleleMismatch	AA.AlleleInMissing	AA.AlleleInInvalid	AA.StrandInInvalid	AA.AlleleRefMissing	AA.AlleleRefInvalid	AA.StrandRefInvalid	AFCHECK.cor_raf.ref_EAF	AFCHECK.numOutlier
+data.easyqc.txt	7206396	7206396	1	9224226	7206395	0	0	7206395	0	0	0	0	1	0	0	0.998380374575687	32
