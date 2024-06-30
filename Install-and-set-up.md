@@ -91,7 +91,12 @@ By directly specifing the config file you want to use, you can easily run the sa
 
 ### Upload of results 
 
-Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  **Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
+Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  
+
+**Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
+
+We will provide you with an encrption password for each cohort and the relevant login details for each server. Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we can easy match the uploaded data to the correct dataset and encrpyption password. For example `study1_450k`.
+
 
 For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
 
@@ -133,21 +138,24 @@ The next step is to add your public key (eg. `~/.ssh/id_rsa.pub`) to the Bristol
 
 After you have been added to the collaborator space you will receive an email with server details to upload your results.
 
-### Study name
-
-Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we know which data will be uploaded. For example `study1_450k`.
-
+## Preparing data for the pipeline
 
 
 ### Input data
 
-You need to generate an input_data folder `mkdir -p ${home_directory}/input_data` which can be used to put input data. This will include:
+You need to generate a folder called `input_data` in where the pipeline will look for the required files. The folder that contains this folder, will be the `home_directory` variable you specify in the config file. If you have this variable loaded in a unix session you can create it by running 
 
-- Genetic data in binary plink format without a genotype probability cut-off. Please see [here](Imputed-genetic-data) for more info.
+ ```
+ mkdir -p ${home_directory}/input_data
+ ``` 
+ 
+Inside this folder you need to ensure that there is:
+
+- Genetic data in binary plink format (i.e. bed, bim and fam) files without a genotype probability cut-off. Please see [here](Imputed-genetic-data) for more info.
 - Normalised and QC'd methylation data stored in an `.RData` file. Please see [here](Normalised-methylation-data) for more info.
 - Covariates stored as plain text files. Please see [here](Covariate-data) for more info.
 
-For simplicity you can copy your genetic data (e.g. `data.bed`, `data.bim`, `data.fam`), your methylation data (e.g. `beta.RData`), and your covariate data (e.g. `covariates.txt`) to the `input_data` directory. Then set the following variables in the config file:
+For simplicity you can copy or move your genetic data (e.g. `data.bed`, `data.bim`, `data.fam`), your methylation data (e.g. `beta.RData`), and your covariate data (e.g. `covariates.txt`) to the `input_data` directory. Then set the following variables in the config file:
 
 ```
 betas="${home_directory}/input_data/beta.RData"
@@ -163,9 +171,9 @@ phenotypes_ADHD="NULL"
 ```
 
 
-### Imputation quality
+#### Imputation quality
 
-It's important to check that the imputation quality is as expected. Remember: we are expecting best guess genotypes that have been filtered on MAF > 0.01 and imputation quality > 0.8. Please provide a file that details the MAF and info scores of each SNP included in the analysis. For example it should look like this:
+It's important to check that the imputation quality is as expected. Remember: we are expecting best guess genotypes that have been filtered on MAF > 0.01 and imputation quality > 0.8. Please provide a file that details the MAF and info scores of each SNP included in the analysis. It should look like this:
 
 ```
 rs1 0.21 0.91
@@ -173,7 +181,7 @@ rs2 0.42 0.95
 rs3 0.23 0.81
 ```
 
-where the first column is the SNP identifier, the second column is the MAF and the third column is the info score. Details on how to generate this file are provided [here](Imputed-genetic-data). Please copy this file to `godmc/input_data` and set the relevant variables, e.g.
+where the first column is the SNP identifier (that matches the SNP indentifiers in the bim file), the second column is the MAF and the third column is the info score. Details on how to generate this file are provided [here](Imputed-genetic-data). Please copy this file to `${home_directory}/input_data` and set the relevant variables in the config file, e.g. if the file is called `data.info`
 
 ```
 quality_scores="${home_directory}/input_data/data.info"
@@ -181,21 +189,28 @@ quality_type="impute2"
 ```
 
 
-### Cellcount options
-You do not need to provide cellcounts, as they will be predicted using the Salas reference method in EpiDISH by the pipeline. If you have  heterogeneous cell types in your methylation samples (eg whole blood), then please set the following variables:
+### Cell count data
 
-    cellcounts_required="yes"
-    measured_cellcounts="NULL"
+You do not need to provide cell counts proportions estimated from the DNA methylation data, as they will be predicted by the pipeline using the Salas reference dataset using the EpiDISH package. If your DNA methylation data were generated from a heterogeneous set of cell types (e.g. whole blood), then please set the following variables in the config file:
 
-If you have a homogeneous cell type then:
+```
+cellcounts_required="yes"
+measured_cellcounts="NULL"
+```
 
-    cellcounts_required="no"
-    measured_cellcounts="NULL"
+If your DNA methylation data were generated from  a homogeneous cell type then set these to:
 
-If you have measured cell counts available which can be used for comparison to the predicted cell counts for your methylation samples then:
+```
+cellcounts_required="no"
+measured_cellcounts="NULL"
+```
 
-    cellcounts_required="yes"
-    measured_cellcounts="/path/to/measuredcellcounts.txt"
+If you have empirically measured cell counts available which can be used for comparison to the predicted cell counts for your methylation samples then set thes variables to:
+
+```
+cellcounts_required="yes"
+measured_cellcounts="/path/to/measuredcellcounts.txt"
+```
 
 You will need to format your measured cell counts as follows:
 
@@ -205,41 +220,51 @@ IID mono tcell bcell eos neu baso
 2 0.23 0.81 0.21 0.02 0.41 0.02
 ```
 
-We will not include cord blood samples in our analyses.
+Please note that we are not including data generated from cord blood samples at this time.
 
 ### Relatedness
 
-If you have family relationships in your data (i.e. twin or family study design) then please specify this by setting the parameter:
+If you have family relationships in your data (i.e. twin or family study design) then please specify this by setting the parameters in the config file:
 
-    related="yes"
+```
+related="yes"
+```
+
 In this case the pipeline will attempt to find any cryptic related individuals and remove them.
 
 Otherwise set the parameter:
 
-    related="no"
-
+```
+related="no"
+```
 
 
 ### Computation
 
-The pipeline uses `plink2` and `gcta` which both have multi-threading capabilities. It also uses the `R/parallel` package to speed up R calculations. For some of the scripts in the pipeline these multi-threading options will be used. Please specify how many threads you have available with the following variable (e.g. if you have 16 threads available):
+The pipeline uses `plink2` and `gcta` which both have multi-threading capabilities. It also uses the `R/parallel` package to speed up R calculations. For some of the scripts in the pipeline these multi-threading options will be used. Please specify how many threads you have available with the following variable in the config file (e.g. if you have 16 threads available):
 
-    nthreads="16"
+```
+nthreads="16"
+```
 
-In addition, some of the computationally slower processes can be parallelised across multiple nodes on a cluster. Please modify the following option to customise how many batches to split long running jobs into:
+In addition, some of the computationally slower processes can be parallelised across multiple nodes on a cluster. You can modify the following option to customise how many batches to split long running jobs into:
 
-    meth_chunks="100"
-    genetic_chunks="100"
+```
+meth_chunks="100"
+genetic_chunks="100"
+```
 
-The default is to split the methylation normalisation routines into batches of 100 (`meth_chunks`), and the genotype based analyses (e.g. mQTL analysis, multivariate LMM of cellcounts) into batches of 100 (`genetic_chunks`). But you can change this to whatever suits your system best.
+The default is to split the methylation normalisation routines into batches of 100 (`meth_chunks`), and the genotype based analyses (e.g. mQTL analysis, multivariate LMM of cellcounts) into batches of 100 (`genetic_chunks`). But you can change this to whatever suits your system best. If in doubt leave as the these values to start with. 
 
-### Other options
+### Other variables/parameters
 
-Other options are also modifiable, but for most cohorts the default settings should be fine. Please contact us if you are unsure.
+There are other options that are specified in the config file. For most cohorts the default settings should be fine. Please review these and contact us if you have any further questions. 
 
-### Uploading the results
+## Uploading the results for meta-analysis
 
-At the end of each section you can check that things have run correctly and upload that section's results and log files to the SFTP server in Bristol. The script `check_upload.sh` takes two arguments:
+At the end of each section you can check that things have run completely and correctly by confirming that the expected output is present using the `check_upload.sh` script. Where the results are to be uploaded to an sftp server this script will also automate this process. Results uploaded to Google Drive, will need to be completed by a manual process. The process for each module should be clearly stated at the top of the wiki page and details provided at the end of the wiki for how at the end. 
+
+The script `check_upload.sh` takes two arguments:
 
 - the section number (e.g. `01`) 
 - the action (`check` or `upload`)
