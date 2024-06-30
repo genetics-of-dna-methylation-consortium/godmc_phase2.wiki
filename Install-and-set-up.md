@@ -1,4 +1,4 @@
-### Download the pipeline scripts
+## Download the pipeline scripts
 
 To download the scripts you will need to run the following git command:
 
@@ -35,7 +35,7 @@ Content of the repository:
 **You do not need to manually change any of these files**.
 
 
-### Setup your config file
+## Setup your config file
 
 The first thing to do is create your `config` file. A template is provided in the repository in the `config.example` file. Your config file **should not** be created by editting this template directly. Instead you should make a copy of it for example as follows:
 
@@ -73,70 +73,6 @@ Open the file in a text editor, and change the entries for the following variabl
 
 - `reference`: please specify 1000G or hrc. We have a strong preference for hrc. This is case-sensitive.
 
-### What if I have multiple datasets to process?
-
-The pipeline has been designed such that if you have multiple datasets, you only need to maintain one copy of the repository. This is preferable and it means it is easily to keep up to date and saves on space. 
-
-The pipeline assumes by default that your config file in located in your scripts directory so the pipeline can find it easily. However, if you have multiple datasets you will need multiple config files, one per each dataset as well as mutiple `home_directory`. There is the option to run each script in the pipeline with a custom path to the config file. This means you canmaintain multiple config files, one for each dataset, on your system at different file paths (for example within the `home_directory`).
-
-If you want to run a config file that is not located in the `scripts_directory` you add the flag `-c` followed by the path to the config file you want to include on that execution. You need to do this for every script in the pipeline. For example in the setup script described below you can run: 
-
-```
-./check_upload.sh 01 upload -c /path/to/config/file
-```
-
-By directly specifing the config file you want to use, you can easily run the same pipeline on different sets of data. 
-
-
-
-### Upload of results 
-
-Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  
-
-**Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
-
-We will provide you with an encrption password for each cohort and the relevant login details for each server. Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we can easy match the uploaded data to the correct dataset and encrpyption password. For example `study1_450k`.
-
-
-For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
-
-### Setting up a key for the Bristol SFTP server
-
-You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. 
-
-To upload or download files from the Bristol server to your server/HPC you need to have a key pair on your server.
-
-You may already have a key pair. To check launch a terminal on your HPC and enter the following:
-
-```
-ls ~/.ssh
-```
-
-The name of a private key is usually of the form `id_` (where type represents the signature algorithm used e.g. dsa or rsa or username). Its public counterpart has the extension `.pub`. The identification file points to the pair in use.
-On our system I have the following key:
-
-```
-key="~/.ssh/id_rsa"
-```
-
-If these files are missing you'll need to create a new pair.
-
-```
-ssh-keygen
-```
-
-Use the default path and then enter a pass-phrase for your private key. You will be asked for this phrase at points when the key is to be used. This creates a hidden directory containing the keys, which can be copied with the following command and pasted into your profile on the Bristol server: 
-
-```
-cat ~/.ssh/id_rsa.pub
-```
-You need to set the path to the key in your config file
-```
-key="/user/home/username/.ssh/id_rsa"
-```
-The next step is to add your public key (eg. `~/.ssh/id_rsa.pub`) to the Bristol sftp server: [https://data.bris.ac.uk/collaborator/accounts/edit](https://data.bris.ac.uk/collaborator/accounts/edit). 
-
-After you have been added to the collaborator space you will receive an email with server details to upload your results.
 
 ## Preparing data for the pipeline
 
@@ -260,7 +196,73 @@ The default is to split the methylation normalisation routines into batches of 1
 
 There are other options that are specified in the config file. For most cohorts the default settings should be fine. Please review these and contact us if you have any further questions. 
 
-## Uploading the results for meta-analysis
+
+## What if I have multiple datasets to process?
+
+The pipeline has been designed such that if you have multiple datasets, you only need to maintain one copy of the repository. This is preferable and it means it is easily to keep up to date and saves on space. 
+
+The pipeline assumes by default that your config file in located in your scripts directory so the pipeline can find it easily. However, if you have multiple datasets you will need multiple config files, one per each dataset as well as mutiple `home_directory`. There is the option to run each script in the pipeline with a custom path to the config file. This means you canmaintain multiple config files, one for each dataset, on your system at different file paths (for example within the `home_directory`).
+
+If you want to run a config file that is not located in the `scripts_directory` you add the flag `-c` followed by the path to the config file you want to include on that execution. You need to do this for every script in the pipeline. For example in the setup script described below you can run: 
+
+```
+./check_upload.sh 01 upload -c /path/to/config/file
+```
+
+By directly specifing the config file you want to use, you can easily run the same pipeline on different sets of data. 
+
+
+
+## Upload of results for meta-analysis
+
+Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  
+
+**Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
+
+We will provide you with an encrption password for each cohort and the relevant login details for each server. Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we can easy match the uploaded data to the correct dataset and encrpyption password. For example `study1_450k`.
+
+
+For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
+
+### Setting up a key for the Bristol SFTP server
+
+You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. 
+
+To upload or download files from the Bristol server to your server/HPC you need to have a key pair on your server.
+
+You may already have a key pair. To check launch a terminal on your HPC and enter the following:
+
+```
+ls ~/.ssh
+```
+
+The name of a private key is usually of the form `id_` (where type represents the signature algorithm used e.g. dsa or rsa or username). Its public counterpart has the extension `.pub`. The identification file points to the pair in use.
+On our system I have the following key:
+
+```
+key="~/.ssh/id_rsa"
+```
+
+If these files are missing you'll need to create a new pair.
+
+```
+ssh-keygen
+```
+
+Use the default path and then enter a pass-phrase for your private key. You will be asked for this phrase at points when the key is to be used. This creates a hidden directory containing the keys, which can be copied with the following command and pasted into your profile on the Bristol server: 
+
+```
+cat ~/.ssh/id_rsa.pub
+```
+You need to set the path to the key in your config file
+```
+key="/user/home/username/.ssh/id_rsa"
+```
+The next step is to add your public key (eg. `~/.ssh/id_rsa.pub`) to the Bristol sftp server: [https://data.bris.ac.uk/collaborator/accounts/edit](https://data.bris.ac.uk/collaborator/accounts/edit). 
+
+After you have been added to the collaborator space you will receive an email with server details to upload your results.
+
+### Process for uploading the results
 
 At the end of each section you can check that things have run completely and correctly by confirming that the expected output is present using the `check_upload.sh` script. Where the results are to be uploaded to an sftp server this script will also automate this process. Results uploaded to Google Drive, will need to be completed by a manual process. The process for each module should be clearly stated at the top of the wiki page and details provided at the end of the wiki for how at the end. 
 
