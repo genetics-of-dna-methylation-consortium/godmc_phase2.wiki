@@ -3,7 +3,7 @@
 ### Data pre-processing
 
 Prior to running the GoDMC pipeline we require that genetic data must be
-- Imputed to HRC reference panel, ideally v1.1. The Haplotype Reference Consortium offers a free imputation service (including HRC) which you can use [here](https://www.sanger.ac.uk/tool/sanger-imputation-service/) or [here](https://imputationserver.sph.umich.edu/index.html#!). By far the easiest way to do imputation now is to use this service. *The pipeline does work on 1000G as well but we have a strong preference for HRC imputation.*  
+- Imputed to [HRC](http://www.haplotype-reference-consortium.org/) reference panel, ideally v1.1. The Haplotype Reference Consortium offers a free imputation service (including HRC) which you can use [here](https://www.sanger.ac.uk/tool/sanger-imputation-service/) or [here](https://imputationserver.sph.umich.edu/index.html#!). By far the easiest way to do imputation now is to use this service. *The pipeline does work on 1000G as well but we have a strong preference for HRC imputation.*  
 - Variant positions in build 37
 - Filtered to have MAF > 0.01 and imputation quality score > 0.8
 - **IMPORTANT:** Converted to best guess binary plink format **without a probability threshold**
