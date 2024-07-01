@@ -8,7 +8,7 @@ New analyses and changes should be developed on a feature branch and not the mai
 
 ## Pipeline structure and logistics
 
-The pipeline works because we require a consistent data format and directory structure. It is designed to be run on the command line by executing a series of sequential bash scripts. Each of these scripts is numbered, where the number refers to the stage of the pipeline. Where there are multiple bash scripts for a stage, these are and then lettered to refer to the order of the scripts within that stage (e.g. `02axxx.sh`, `02bxxx.sh`). These stages are defined and referred to throughout the wiki. The bash scripts co-ordinate the pre-processing steps and analyses by calling on other scripts, software programmes, input data and reference data which are located in the following folders:
+The pipeline works because we require a consistent data format and directory structure. It is designed to be run on the command line by executing a series of sequential bash scripts. Each of these scripts is numbered, where the number refers to the stage of the pipeline. Where there are multiple bash scripts for a stage, these are and then lettered to refer to the order of the scripts within that stage (e.g. `02axxx.sh`, `02bxxx.sh`). These stages are defined and referred to throughout the [wiki](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wiki). The bash scripts co-ordinate the pre-processing steps and analyses by calling on other scripts, software programmes, input data and reference data which are located in the following folders:
 
 * `input_data` this is were the analysts will put the methylation, genotype and covariate data for their cohorts. 
 
@@ -29,7 +29,7 @@ As well as the consistent data format and directory structure there are two key 
 
 
 ## Major changes from phase 1
-We have moved the generation of covariate and DNAm scores (including cell counts) from script 04a to script 03a. This was originally here: https://github.com/genetics-of-dna-methylation-consortium/godmc/wiki/Process-methylation-data
+We have moved the generation of covariate and DNAm scores (including cell counts) from script 04a to script 03a. This was originally here: [https://github.com/MRCIEU/godmc](https://github.com/MRCIEU/godmc).
 
 
 ## Other tips
