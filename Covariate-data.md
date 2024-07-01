@@ -47,7 +47,7 @@ id3 0.16438292 0.1637806 -1.042249e-19 0.11164848 0.3932823 0.25849168
 
 ### Cell counts derived from DNA methylation data
 
-The pipeline will generate cell counts for 12 blood cell types from the normalized betas using `EPIDISH` and the [Salas et al. 2022](https://doi.org/10.1038/s41467-021-27864-7) reference panel, so these don't need to be provided.
+The pipeline will generate cell counts for 12 blood cell types from the normalized betas using [EpiDISH](https://github.com/sjczheng/EpiDISH) and the [Salas et al. 2022](https://doi.org/10.1038/s41467-021-27864-7) reference panel, so these don't need to be provided.
 
 
 ### Phenotype data for Polygenic Risk Scores (PRS)
