@@ -8,8 +8,8 @@ GoDMC Phase 2 will build on the **DNA methylation quantitative trait loci (mQTLs
 3. We will use a new methodology, [HASE](https://github.com/roshchupkin/hase), which means we can save and ultimately meta-analyses the full surface of mQTLs.
 
 - Please note we will include cohorts with DNAm generated with Illumina EPIC arrays with matched GWA data imputed to HRC available for at least 200 individuals. 
-- We will include participants of European origin. Please fill our [cohort sheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=sharing&ouid=101852354006377303748&rtpof=true&sd=true) if you have datasets from non European ancestry and you want to contribute to a [multi-ancestry mQTL analysis](https://www.deep-epigenetics.org/) in future. 
-- In our analyses we will include samples with DNAm profiled from blood only. We also include sorted blood cell types to compare to cell type interacting mQTLs. LCLs or cord blood samples will not be included.  Please fill out [cohort sheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=sharing&ouid=101852354006377303748&rtpof=true&sd=true) if you have methylation data on sorted cell type data or on other tissues. 
+- We will include participants of European origin. Please email [Josine Min](mailto:josine.min@bristol.ac.uk) if you have datasets from non European ancestry and you want to contribute to a [multi-ancestry mQTL analysis](https://www.deep-epigenetics.org/) in future. 
+- In our analyses we will include samples with DNAm profiled from blood only. We also include sorted blood cell types to compare to cell type interacting mQTLs. LCLs or cord blood samples will not be included.  Please email [Josine Min](mailto:josine.min@bristol.ac.uk) if you have methylation data on sorted cell type data or on other tissues. 
 
 #### GoDMC Phase 2 EWAS and GWAS inclusion criteria
 
@@ -18,7 +18,7 @@ In addition to this enhanced catalogue of mQTLs we will also run parallel analys
 In light of this we have curated the following inclusion criteria:
 
 1. Cohorts with DNAm generated with Illumina EPIC/450k arrays with matched GWA data available for at least 200 individuals.
-2. Participants of European origin. Please fill out [cohort sheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=sharing&ouid=101852354006377303748&rtpof=true&sd=true) if you have datasets from non European ancestry if you want to contribute to a [global DNAm consortium](https://www.deep-epigenetics.org/) in future.
+2. Participants of European origin. Please email [Josine Min](mailto:josine.min@bristol.ac.uk) if you have datasets from non European ancestry if you want to contribute to a [global DNAm consortium](https://www.deep-epigenetics.org/) in future.
 3. Samples with genetic data, which has been imputed with the HRC reference panel or 1000G (build 37).
 4. We will include samples with DNAm profiled from blood only. LCLs or cord blood samples will not be included.
 
