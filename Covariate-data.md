@@ -54,6 +54,6 @@ The pipeline will generate cell counts for 12 blood cell types from the normaliz
 
 Please note that phenotype information is not required to run any of the PRS EWAS analyses, although if available it can help to validate the PRS generated in your sample.
 
-If you have phenotype information for any of the traits for which PRS will be generated, please create a file per trait coding the phenotype variables so that higher values of the variables correspond to higher values (or higher risk in the case of a disease/disorder) of the trait studied.
+If you have phenotype information for any of the traits for which PRS will be generated and you didn't contribute the data to the original GWAS, please create a file per trait coding the phenotype variables so that higher values of the variables correspond to higher values (or higher risk in the case of a disease/disorder) of the trait studied.
 
 For each of these files please follow the same formatting guidelines as for the covariate data: white space separated, with `IID` in the first column followed by headed columns for the phenotypes specifying whether your variable is categorical (`factor`) or continuous (`numeric`): `{Name}_factor` or `{Name}_numeric`. In case of a disease/disorder please specify cases as 1 and controls as 0.
