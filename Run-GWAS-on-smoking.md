@@ -4,23 +4,25 @@
 
 **Scripts status:** Ready
 
-**Prerequisite scripts:** `./00-setup_folders.sh`, `./01-check_data.sh`, `./02-snp_data.sh`, `./03a-methylation_variables.sh`
+**Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, `03a-methylation_variables.sh` `10a-gwas_aar.sh` `10b-heritability_aar.sh`
 
 **Data upload method:** Manual upload to GoogleDrive
 
-# Run GWAS on smoking
+# Run GWAS of smoking exposure
 A Genome-Wide Association Study (GWAS) will also be conducted for smoking using a DNA methylation derived phenotype for smoking exposure.
-The estimated smoking scores of cohort are the phenotype. If the cell count, sex and age are variable phenotype, the fastGWA will adjust smoking score by using the variable phenotype. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` and `./10a-gwas_aar.sh` and `./10b-heritability_aar.sh` before you run the following scripts.
 
-To begin the analyses, run the following script:
+Smoking score will be estimated from the DNA methylation data that captures cumulative expsoure to smoking and used as a phenotypein a GWAS. Analyses will be adjusted for cell composition, sex and age where these covariates vary across your sample. Please make sure you've run the `01-check_data.sh`, `02-snp_data.sh` and `03a-methylation_variables.sh` and `10a-gwas_aar.sh` and `10b-heritability_aar.sh` before you run the following scripts.
+
+To run the GWAS, run the following script:
 ```
 ./11a-gwas_smoking.sh
 ```
+
 The script will:
 
-1. Confirm if cell count has been estimated.
-2. Generate quantitative covariates.
-3. Perform fastGWA on smoking score.
+1. Confirm if cell composition has been estimated.
+2. Generate phenotype (smoking score adjusted for relevent covariates)
+3. Perform fastGWA on adjusted smoking score.
 4. Generate Manhattan plots, QQ plots based on the GWAS result.
 
 Please check the following graphs:
@@ -29,10 +31,10 @@ Please check the following graphs:
 2. `results/11/gwas_smoking_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
 
 
-# Heritability on smoking
+# Heritability of smoking exposure
 Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes.
 
-To initiate the analyses, execute the following script:
+To run the heritability analyses, execute the following script:
 ```
 ./11b-heritability_smoking.sh
 ```
@@ -50,15 +52,20 @@ In the .hsp file, there are 10 parameters:
 9. Pval is the p value;
 10. n is the sample size;
 
-# Check and Compress files
+# Check, compress and encyrpt results files for upload
 
 To check that everything ran successfully and compress all the output files from 10 and 11, please run:
+
 ```
 ./11c-check_compress_data.sh
 ```
+
 This indicates that two compressed files, namely `AgeSmokGWAS_${study_name}.tgz.md5sum` and `AgeSmokGWAS_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
-1. Please download them to your local machine firstly;
+
+1. Please download them to your local machine first;
 2. Please upload the `AgeSmokGWAS_${study_name}.tgz.md5sum` and `AgeSmokGWAS_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/19T0aSzh7xX6rX17pe6HBNImMYjoZEGSW?usp=sharing`;
-3. Please notify us by emailing [Dr Eilis Hannon](E.J.Hannon@exeter.ac.uk) and [Siyi Wang](s.w.wang@exeter.ac.uk) with the **encryption passphrase**
+
+
+Please note that this step replaces the need to use the `check_upload.sh` script. 
 
 Thank you so much. We hope you've enjoyed running our pipeline.

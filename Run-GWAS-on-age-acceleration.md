@@ -6,10 +6,13 @@
 
 **Prerequisite scripts:** `./00-setup_folders.sh`, `./01-check_data.sh`, `./02-snp_data.sh`, `./03a-methylation_variables.sh`
 
-**Data upload method:** Manual upload to GoogleDrive
+**Data upload method:** Manual upload to GoogleDrive after completion of scripts in module 11
 
-# GWAS on age acceleration
-Performing a genome-wide association study involves analyzing biological age biomarkers measured by three epigenetic clocks: Horvath’s clock, Levine’s clock, and DunedinPACE clock. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` before you run the following script.
+# GWAS of age acceleration
+
+We will perform a number of genome-wide association anlayses of biological age biomarkers where epigenetic clocks are used to derive measures of biological aging. We have selected three epigenetic clocks to use as proxies for biological again: Horvath’s clock, Levine’s clock, and DunedinPACE clock. We have selected one example of each generation of epigenetic clock. Given the vast number of clocks available this could have been a never eneding list so we have made apractical decision to limit the quantity of data we generate. 
+
+Generation of the biological aging measures will be performed by the pipeline. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` before you run the following script.
 
 To initiate the analyses, execute the following script:
 
@@ -17,7 +20,7 @@ To initiate the analyses, execute the following script:
 ./10a-gwas_aar.sh
 ```
 
-In cases where age serves as a variable phenotype, there will be a total of six estimated age accelerations (two for each clock). These will be treated as phenotypes in the GWAS. GCTA will be utilized for fastGWA computations.
+In cohorts where age is a variable phenotype, there will be a total of six estimated "age acceleration" measures (two for each clock). These will be treated as phenotypes in separate GWAS. GCTA will be utilized for fastGWA computations.
 
 The script will systematically process each phenotype, performing the following steps:
 
@@ -32,7 +35,8 @@ Please check the following graphs:
 2. `results/10/*SD_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
 
 
-# Hertabitlity on age acceleration
+# Hertability of age acceleration
+
 Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes.
 
 To initiate the analyses, execute the following script:
