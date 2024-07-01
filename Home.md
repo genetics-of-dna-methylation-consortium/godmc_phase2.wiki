@@ -1,7 +1,7 @@
 Welcome to the GoDMC Phase 2 analysis pipeline. This wiki will guide you through the stages of the analysis. We recommend you read this page before you start running the pipeline to familarise yourself with how it was designed and what it includes, how to use this wiki and what to do if it goes wrong.
 
 
-A reminder of our participation requirements can be found on this [**page**](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiParticipation-requirements).
+A reminder of our participation requirements can be found on this [**page**](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/Participation-requirements).
 
 ## Design overview
 
