@@ -8,7 +8,8 @@ Thank you for helping improve our project! Before you submit an issue, please ta
 
 **Provide Detailed Information:**
 
-For Bugs: Specify which script you were running when the error occured, the expected result, and the actual result. Provide any relevant logs or screenshots.
-For Documentation: Specify the page & section where the documentation was misleading or confusing. 
+**For Bugs:** Specify which script you were running when the error occured, the expected result, and the actual result. Provide any relevant logs or screenshots.
+
+**For Documentation:** Specify the page & section where the documentation was misleading or confusing. 
 
 Thank you for reviewing this information. We would like to thank you in advance for participating in these phase 2 analyses. You are ready to get started!
