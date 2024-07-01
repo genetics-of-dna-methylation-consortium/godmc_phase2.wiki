@@ -6,7 +6,7 @@
 - Scripts 8a and 8b (phase 1): ready
 - Scripts 8c and 8d (phase 2): under development.
 
-**Prerequisite scripts:** scripts 00, 01, 02 and 03.
+**Prerequisite scripts:** _scripts 00, 01, 02 and 03_.
 
 **Data upload method:** sftp to UNAV (Universidad de Navarra) server.
 
