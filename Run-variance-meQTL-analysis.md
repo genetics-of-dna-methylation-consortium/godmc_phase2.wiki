@@ -14,7 +14,7 @@ Gene-gene (GxG) and gene-environment (GxE) interactions lead to the increase of 
 ## Strategy
 **vmeQTL detection will be a two-phase analysis, with a focus on EPIC methylation data. Cohorts participated in vmeQTL analysis should be involved in both phases**.
 
-In phase 1, we will use [BF(Levene's test with median value)](https://en.wikipedia.org/wiki/Brown%E2%80%93Forsythe_test), [DRM](https://eur03.safelinks.protection.outlook.com/?url=https%3A%2F%2Fgithub.com%2Fdrewmard%2FDRM&data=05%7C01%7Cxiaopu.1.zhang%40kcl.ac.uk%7C3ef85e0abbc64236bbac08da9cadc98e%7C8370cf1416f34c16b83c724071654356%7C0%7C0%7C637994567468218223%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=7XO3UZ9c7nEdDip%2FHc22%2B45qdMfpjxbQjg8vIxUmWtM%3D&reserved=0) and [SVLM](https://eur03.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbmcgenomdata.biomedcentral.com%2Farticles%2F10.1186%2F1471-2156-13-4&data=05%7C01%7Cxiaopu.1.zhang%40kcl.ac.uk%7Cbd04993826454f90411508dad943b412%7C8370cf1416f34c16b83c724071654356%7C0%7C0%7C638061182047507441%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=ZqBPv3C6W%2BJWy6rlArz1tgWcmnQp4ulowcwopviRlKI%3D&reserved=0) tests to detect vmeQTLs. These methods were selected from performance comparison on simulated data. See [Zhang & Bell (2024)](https://academic.oup.com/g3journal/advance-article/doi/10.1093/g3journal/jkae022/7593033). Current GoDMC pipeline only release the first phase code and first phase result from each cohort will be uploaded to Bristol server. 
+In phase 1, we will use [BF(Levene's test with median value)](https://en.wikipedia.org/wiki/Brown%E2%80%93Forsythe_test), [DRM](https://eur03.safelinks.protection.outlook.com/?url=https%3A%2F%2Fgithub.com%2Fdrewmard%2FDRM&data=05%7C01%7Cxiaopu.1.zhang%40kcl.ac.uk%7C3ef85e0abbc64236bbac08da9cadc98e%7C8370cf1416f34c16b83c724071654356%7C0%7C0%7C637994567468218223%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=7XO3UZ9c7nEdDip%2FHc22%2B45qdMfpjxbQjg8vIxUmWtM%3D&reserved=0) and [SVLM](https://eur03.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbmcgenomdata.biomedcentral.com%2Farticles%2F10.1186%2F1471-2156-13-4&data=05%7C01%7Cxiaopu.1.zhang%40kcl.ac.uk%7Cbd04993826454f90411508dad943b412%7C8370cf1416f34c16b83c724071654356%7C0%7C0%7C638061182047507441%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=ZqBPv3C6W%2BJWy6rlArz1tgWcmnQp4ulowcwopviRlKI%3D&reserved=0) tests to detect vmeQTLs. These methods were selected from performance comparison on simulated data (see [Zhang & Bell (2024)](https://academic.oup.com/g3journal/advance-article/doi/10.1093/g3journal/jkae022/7593033)). The current GoDMC pipeline only releases the code for the first phase. 
 
 In phase 2, we will send a list of SNP-CpG pairs and scripts to each cohort (scripts are in development).
 
@@ -28,19 +28,19 @@ We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/os
 ## vmeQTL scripts description
 ### 07a-vmeQTL_data_preparation.sh
 
-This script prepares convert genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format: (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`.bod`, `.opi`, `.oii`). The CpG annotations are updated by OSCA.
+This script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format: (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`.bod`, `.opi`, `.oii`). The CpG annotations are updated by OSCA.
 
-Run 07a script:
+How to run 07a script:
 
 ```
 bash 07a-vmeQTL_data_preparation.sh
 ```
 
 Note:
-- The option –methylation-m in 07a script does not mean the input data is DNA methylation M value here. –methylation-beta option requires input methylation data range from 0 to 1, otherwise it reports errors. Adjusted DNA methylation does not meet this requirement, so we use –methylation-m option instead.
+- The option `–methylation-m` in script 07a does not mean that the DNA methylation data are M values. We use this option because the `–methylation-beta` option requires input methylation data ranging from 0 to 1, otherwise it reports errors. The adjusted DNA methylation data from the pipeline does not meet this requirement, so we use –methylation-m option instead.
 - Provided annotation files `{home_directory}/resources/methylation/vmeQTL/EPIC_annotation_autochr.opi` includes CpG annotation from EPIC array version1 and version2. 
 
-After running 07a, please check if you have plink format genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bed, .fam, .bim`) and 22 chromosomes and then converted to OSCA format (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22] .bod, .opi, .oii`).
+After running 07a, please check if you have plink format genetic data tabfiles here: (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bed, .fam, .bim`) and 22 chromosomes and then converted to OSCA format (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22] .bod, .opi, .oii`).
 
 ### 07b-run_cis_vmeQTL.sh
 
