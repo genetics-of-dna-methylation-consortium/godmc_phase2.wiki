@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developers: Xiaopu Zhang and Olivia Castellini **
+**Developers:** Xiaopu Zhang and Olivia Castellini
 
 **Scripts status:** In development 
 
