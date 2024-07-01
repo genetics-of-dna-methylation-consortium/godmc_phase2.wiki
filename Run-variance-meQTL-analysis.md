@@ -82,7 +82,7 @@ rm ${section_07_dir}/tabfile.info
 rm ${section_07_dir}/tabfile.temp
 ```
 
-The first and second column of `${section_07_dir}/tabfile.info1` represent the genetic chunk and which chromosome these SNPs are included. An tabfile.info1 example below shows SNPs in genetic chunk 1-8 are from chr1 and SNPs in genetic chunk 8-9 are from chr2.
+The first two columns of `${section_07_dir}/tabfile.info1` represent the genetic chunk and the SNP chromosome. In the `tabfile.info1` example below you find that SNPs from the genetic chunks 1-8 are on chr1 and SNPs from genetic chunks 8-9 are on chr2.
 ```
 head ${section_07_dir}/tabfile.info1
 1 1
@@ -97,7 +97,7 @@ head ${section_07_dir}/tabfile.info1
 9 2
 ```
 
-Then the 07b script submission can be
+Then the 07b script submission can be:
 ```
 cat ${section_07_dir}/tabfile.info1 | while read line; 
 do 
