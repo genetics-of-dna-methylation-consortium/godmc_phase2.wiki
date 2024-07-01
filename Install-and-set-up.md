@@ -217,8 +217,7 @@ Once modules are complete results will be shared to the relevant developers for 
 
 **Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
 
-We will provide you with an encryption password for each cohort and the relevant login details for each server. Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we can easy match the uploaded data to the correct dataset and encryption password. For example `study1_450k`.
-
+We will provide you with an encryption password for each cohort and the relevant login details for each server. 
 
 For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
 
