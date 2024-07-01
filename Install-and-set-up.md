@@ -166,14 +166,12 @@ If you have family relationships in your data (i.e. twin or family study design)
 related="yes"
 ```
 
-In this case the pipeline will attempt to find any cryptic related individuals and remove them.
-
 Otherwise set the parameter:
 
 ```
 related="no"
 ```
-
+In this case the pipeline will attempt to find any cryptic related individuals and remove them.
 
 ### Computation
 
@@ -215,7 +213,7 @@ By directly specifing the config file you want to use, you can easily run the sa
 
 ## Upload of results for meta-analysis
 
-Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  
+Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have chosen different ways of doing this. For example they may be uploaded to sFTP servers at the University of Bristol (modules 01-04/07), University of Tampere (module ), UCL (module 08) and SurfSARA Amsterdam or to Google drive.  
 
 **Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
 
