@@ -4,11 +4,11 @@
 
 [What if I have multiple datasets to process?](What-if-I-have-multiple-datasets-to-process%3F)
 
-[What if I have a dataset with both 450k and EPIC](Studies-with-both-450k-and-EPIC)
+[What if I have a dataset with both 450k and EPIC?](Studies-with-both-450k-and-EPIC)
 
-[What if I have a dataset with a case control design](Case-control-studies)
+[What if I have a dataset with a case control design?](Case-control-studies)
 
-[What if I am not allowed to impute my dataset to HRC](1000G-imputation)
+[What if I am not allowed to impute my dataset to HRC?](1000G-imputation)
 
 
 
