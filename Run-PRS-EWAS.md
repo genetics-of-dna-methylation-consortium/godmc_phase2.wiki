@@ -14,6 +14,14 @@
 
 A PRS EWAS will be performed on a range of complex traits, although **you do not need any phenotypic data**. If you have cord blood samples, you don't need to run this script. 
 
+If your study has been part of any of the following GWAS meta-analyses, which will be used as the training data for the PRS calculations, it will not be included in the PRS analysis for that trait:
+
+1. _Demontis, D., Walters, G.B., Athanasiadis, G. et al. Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains. Nat Genet 55, 198–208 (2023). [https://doi.org/10.1038/s41588-022-01285-8](https://doi.org/10.1038/s41588-022-01285-8)_
+
+2. _Budu-Aggrey A, Kilanowski A, Sobczyk MK et al. European and multi-ancestry genome-wide association meta-analysis of atopic dermatitis highlights importance of systemic immune regulation. Nature Comms, 14(1):6172 (2023) [https://doi.org/10.1038/s41467-023-41180-2](https://doi.org/10.1038/s41467-023-41180-2)_
+
+3. _Dand N, Stuart PE, Bowes J et al. GWAS meta-analysis of psoriasis identifies new susceptibility alleles impacting disease mechanisms and therapeutic targets. medRxiv 2023.10.04.23296543; [https://doi.org/10.1101/2023.10.04.23296543](https://doi.org/10.1101%2F2023.10.04.23296543)_
+
 Please run the following script to carry out the analyses:
 
 ```
