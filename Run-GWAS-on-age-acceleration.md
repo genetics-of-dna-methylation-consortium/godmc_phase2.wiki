@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer's:** Dr Eilis Hannon and Siyi Wang
+**Developers:** Dr Eilis Hannon and Siyi Wang
 
 **Scripts status:** Ready
 
