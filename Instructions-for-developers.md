@@ -37,7 +37,7 @@ We have moved the generation of covariate and DNAm scores (including cell counts
 1. Familiarise yourself with what is already in the pipeline - it is probably that many of the covariates have already been derived for example. Please reuse as much as possible and minimise replication. If you have an objection to the way something have been implemented please raise an issue for discussion. 
 2. You need to write a [wiki](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wiki) page with instructions. This needs to explain to the analyst what this stage of the pipeline is doing. Please include here your contact details for analysts to use if they run into trouble.
 3. We suggest you set up notifications for issues so you can be kept informed of changes to the pipeline.  
-4. You need to add installation instructions for your R packages here: https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiSystem-requirements
+4. You need to add installation instructions for your R packages [here:] (System-requirements)
 5. In `resources/datacheck/requirements.R` you need to add the R packages that analysts need for their analysis
 6. In `resources/datacheck/covariates.R` we check covariates. Genetic PCs will be generated in script 02.
 7. In `resource/logs/version.txt`, specify the required version of your scripts. The required version of the script should be equal to or earlier than the latest tag of the pipeline. If the pipeline has multiple tag versions, make sure to update the version of your script accordingly.
