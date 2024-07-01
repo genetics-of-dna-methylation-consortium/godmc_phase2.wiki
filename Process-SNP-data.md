@@ -10,7 +10,7 @@
 
 # Imputed Data
 
-Once the imputed genetic data is in the [correct format](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiImputed-genetic-data) and in the [correct location](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiInstall-and-setup), the following tasks need to be performed:
+Once the imputed genetic data is in the [correct format](Imputed-genetic-data) and in the [correct location](Install-and-setup), the following tasks need to be performed:
 
 - Extract relevant IDs
 - HWE and MAF QC
