@@ -8,5 +8,7 @@
 
 [What if I have a dataset with a case control design](Case-control-studies)
 
+[What if I am not allowed to impute my dataset to HRC](1000G imputation)
+
 
 
