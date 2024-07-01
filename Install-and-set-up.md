@@ -258,7 +258,7 @@ key="/user/home/username/.ssh/id_rsa"
 ```
 The next step is to add your public key (eg. `~/.ssh/id_rsa.pub`) to the Bristol sftp server: [https://data.bris.ac.uk/collaborator/accounts/edit](https://data.bris.ac.uk/collaborator/accounts/edit). 
 
-After you have been added to the collaborator space you will receive an email with server details to upload your results.
+After you have been added to the collaborator space you will receive an email with server details to upload your results. This email will also include upload details for modules 08 and 14. 
 
 ### Process for uploading the results
 
