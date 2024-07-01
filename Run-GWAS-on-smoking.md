@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** [Dr Eilis Hannon](E.J.Hannon@exeter.ac.uk), [Siyi Wang](s.w.wang@exeter.ac.uk)
+**Developers:** Dr Eilis Hannon and Siyi Wang
 
 **Scripts status:** Ready
 
@@ -10,7 +10,7 @@
 
 # Run GWAS on smoking
 A Genome-Wide Association Study (GWAS) will also be conducted for smoking using a DNA methylation derived phenotype for smoking exposure.
-The estimated smoking scores of cohort are the phenotype. If the cell count, sex and age are variable phenotype, the fastGWA will adjust smoking score by using the variable phenotype. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` and `./10a-gwas_aar.sh` and `./10b-hertability_aar.sh` before you run the following scripts.
+The estimated smoking scores of cohort are the phenotype. If the cell count, sex and age are variable phenotype, the fastGWA will adjust smoking score by using the variable phenotype. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` and `./10a-gwas_aar.sh` and `./10b-heritability_aar.sh` before you run the following scripts.
 
 To begin the analyses, run the following script:
 ```
