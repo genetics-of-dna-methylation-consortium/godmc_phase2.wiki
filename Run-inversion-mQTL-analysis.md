@@ -90,6 +90,8 @@ This should tell you that `Section 08 has been successfully completed!`. Now ple
 
 It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 08.
 
+Note: In this section, you will have to introduce two passwords: the UNAV sftp password and the encryption password. Notice that the encryption password is the same password you used for the previous steps, while the UNAV sftp password will only be used for this analysis. 
+
 
 ## Phase 2
 
