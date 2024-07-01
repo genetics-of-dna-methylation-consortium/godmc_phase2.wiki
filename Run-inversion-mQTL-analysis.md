@@ -31,7 +31,7 @@ This analysis has been tested locally.
 ### Requirements
 
 - SNP data: SNP data transformed in step 2. 
-- Methylation data: inverse rank normalized DNA methylation data after removing the effect of covariates. This dataset is generated during [step 03](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiProcess-methylation-data).
+- Methylation data: inverse rank normalized DNA methylation data after removing the effect of covariates. This dataset is generated during [step 03](Process-methylation-data).
 - scoreInvHap: Bioconductor package to genotype chromosomal inversions. Installation instructions are provided below.
 - MatrixEQTL: [R package](https://cran.r-project.org/web/packages/MatrixEQTL/index.html) to run eQTL analysis.
 
@@ -112,7 +112,7 @@ Current scripts has been tested locally. However, the scripts will be modified t
 ### Requirements
 
 - Same requirements as for phase 1
-- Phenotypes: A tabular file with phenotypes in columns. The format is the same than for the [covariate data](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiCovariate-data).
+- Phenotypes: A tabular file with phenotypes in columns. The format is the same than for the [covariate data](Covariate-data).
 
 ### IWAS - Inversion Wide Association Study
 
