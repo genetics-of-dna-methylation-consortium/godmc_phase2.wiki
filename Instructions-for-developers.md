@@ -48,7 +48,7 @@ In order to ensure analysts are using the latest version of the code, we are imp
 
 There are two elements to get this to work. First we tag various points in the code history with [version numbers](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/releases). The initial release was version 1.0.0. If there is a critical upgrade to the pipeline that you need all cohorts to use, please contact either Eilis or Josine to tag a new release. The second element is to record in the `resources/logs/versions.txt` file the tag of the release that you require cohorts to use. We can advise you what to set this to if you need to update it. Note that this is the minimum release version that that module requires.
 
-A schmatic of the process can be seen here:
+A schmatic of the process can be seen below. Each circle represents a commit, and each line represents a branch.
 
 ```mermaid
 ---
