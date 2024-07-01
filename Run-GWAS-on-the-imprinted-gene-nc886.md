@@ -1,7 +1,7 @@
 
 # MODULE STATUS
 
-**Developer contact:** Emma Raitoharju emma.raitoharju@tuni.fi, Sonja Rajic sonja.rajic@tuni.fi (code and technical issues)
+**Developers:** Emma Raitoharju and Sonja Rajic sonja.rajic@tuni.fi
 
 **Scripts status:** Ready
 
