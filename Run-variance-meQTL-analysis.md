@@ -132,6 +132,26 @@ using svlm method to detect vmeQTLs is successful
 ```
 
 All required scripts are finished here. Thanks for your efforts!
-**`Please upload results/07 to bristol sftp server`**
+### Now upload the results
+
+To check that everything ran successfully, please run:
+
+```
+./check_upload.sh 07 check
+```
+
+This should tell you that `Section 07 has been successfully completed!`. Now please go to the Results directory and check your results.
+```
+cd results/07
+```
+
+
+Now please go back to the godmc directory and upload the results like this:
+
+```
+./check_upload.sh 07 upload
+```
+
+It will make sure everything looks correct and connect to the sftp server. It will request your password (this should have been provided to you along with your username). Once you have entered your password it will upload the results files from `section 01`.
 
 Any issues related to variance meQTL module, please contact Xiaopu Zhang (xiaopu.1.zhang@kcl.ac.uk).
