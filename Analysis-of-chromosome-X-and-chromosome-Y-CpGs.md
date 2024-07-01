@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** [Bas Heijmans](mailto:b.t.heijmans@lumc.nl) & [Yunfeng Liu](mailto:Y.Liu1@lumc.nl) (for technical questions)
+**Developers:** Bas Heijmans & Yunfeng Liu
 
 **Scripts status:** In development
 

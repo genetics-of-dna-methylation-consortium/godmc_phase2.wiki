@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** 03a: [Siyi Wang](mailto:S.W.Wang@exeter.ac.uk)/[Xiaopu Zhang](xiaopu.1.zhang@kcl.ac.uk); 03b-g: [Josine Min](mailto:josine.min@bristol.ac.uk)/[Xiaopu Zhang](xiaopu.1.zhang@kcl.ac.uk)
+**Developer:** Developer's team
 
 **Scripts status:** _ready_
 

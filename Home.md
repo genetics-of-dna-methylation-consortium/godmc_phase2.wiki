@@ -1,13 +1,13 @@
 Welcome to the GoDMC Phase 2 analysis pipeline. This wiki will guide you through the stages of the analysis. We recommend you read this page before you start running the pipeline to familarise yourself with how it was designed and what it includes, how to use this wiki and what to do if it goes wrong.
 
 
-A reminder of our participation requirements can be found on this [**page**](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiParticipation-requirements).
+A reminder of our participation requirements can be found on this [**page**](Participation-requirements).
 
 ## Design overview
 
-The objective of the pipeline was to make it as automatic and reproducible as possible by minimising the amount of coding and input those using it (reffered to as analysts from here onwards). Hopefully this should it ensure it is straight-forward to execute, avoids duplication of effort, maintains consistency across cohorts and reduces potential for errors. While it does require a decent amount of computational time, analyst time should be limited, ultimately making it more accessible and increasing the number of cohorts that are able to contribute results. In this second phase of goDMC, we have expanded our remit and included a number of external proposals approved by the Core Group. This means that the developers group was expanded, and while we have encourged consitency in approach, there may be some variation through the modules in how things are implemented. For this reason we suggest you consult this wiki closely. 
+The objective of the pipeline was to make it as automatic and reproducible as possible by minimising the amount of coding and input those using it (referred to as analysts from here onwards). Hopefully this should it ensure it is straight-forward to execute, avoids duplication of effort, maintains consistency across cohorts and reduces potential for errors. While it does require a decent amount of computational time, analyst time should be limited, ultimately making it more accessible and increasing the number of cohorts that are able to contribute results. In this second phase of GoDMC, we have expanded our remit and included a number of external proposals approved by the Core Group. This means that the developers group was expanded, and while we have encouraged consistency in approach, there may be some variation through the modules in how things are implemented. For this reason we suggest you consult this wiki closely. 
 
-The way we minimise analyst input is to use a config file to prespecify cohort-specific parameters such as file paths, properties of the data, thresholds etc. The stages of the pipeline are separated into numbered modules. While many of the intialy modules are sequenctial and require the prior modules to have been completed from module 03 onwards, they don't nessecarily need to be completed in numerical order. [This flowchart](Script-Flowchart)represents the dependencies between the individuals scripts. that shows how the scripts depend upon each other. 
+The way we minimise analyst input is to use a config file to prespecify cohort-specific parameters such as file paths, properties of the data, thresholds etc. The stages of the pipeline are separated into numbered modules. While many of the initially modules are sequential and require the prior modules to have been completed. From module 03 onwards, they don't necessarily need to be completed in numerical order. [This flowchart](Script-Flowchart) represents the dependencies between the individuals scripts and shows how the scripts depend upon each other. 
 
 ## Content overview
 
@@ -34,10 +34,10 @@ We will be performing a GWAS on:
 - MZ twinning
 
 ### EWAS of polygenic risk scores
-We will be conducting PRS EWASs on:
+We will be conducting PRS EWASs on a range of complex traits:
 - ADHD
 - Psoriasis and atopic dermatitis (BIOMAP)
-- range of complex traits (parkinson's, cleft)
+- Other traits (cleft, parkinson's etc.) in later releases 
 
 Please note, not all of these modules are ready to be run. Those that are have been included in this repository on the main branch. The others are being developed and will be released once they are ready. You will be notified when new analyses are ready for you to run. 
 

@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** [Josine Min](mailto:josine.min@bristol.ac.uk)
+**Developer:** Developer's team
 
 **Scripts status:** Ready
 

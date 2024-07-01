@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contacts:** [Olalekan Awoniran](mailto:olalekan.awoniran@bristol.ac.uk) & [Josine Min](mailto:josine.min@bristol.ac.uk)
+**Developers:** Olalekan Awoniran & Josine Min
 
 **Scripts status:** In development
 
