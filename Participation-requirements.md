@@ -38,20 +38,4 @@ Please read the code of conduct here:
 
 [http://www.godmc.org.uk/codesofconduct_GoDMC2.pdf](http://www.godmc.org.uk/codesofconduct_GoDMC2.pdf)
 
-### Updating the study information
 
-Now please visit [cohort sheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=sharing&ouid=101852354006377303748&rtpof=true&sd=true) and enter your cohort's information. Make sure that you have completed the following:
-- Confirm that you read code of conduct
-- Confirm that you have ethical approval for GoDMC
-- Confirm you agree that meta analysis summary statistics can be made publicly available
-- Confirm that EWAS/GWAS summary statistics of your cohort can be uploaded to googledrive
-- Confirm that your cohort-level summary statistics can be shared with collaborators with GoDMC approved proposals without recontacting your cohort PIs
-- Confirm that [partial derivatives](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5080584/) can be shared for mQTL analyses and uploaded to a sftp server in Bristol
-- Confirm that variance mQTL summary statistics can be uploaded to a sftp server in Bristol
-- Confirm whether your cohort (or a subset of your cohort) has contributed to other GWA consortia (Psychiatric Genetics Consortium, EAGLE, GIANT). This is to identify sample overlap that might influence the derivation of PRS for EWAS analysis.  If your study has been part of any of the following GWAS meta-analyses, which will be used as the training data for the PRS calculations, it will not be included in the PRS analysis for that trait:
-
-1. _Demontis, D., Walters, G.B., Athanasiadis, G. et al. Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains. Nat Genet 55, 198–208 (2023). [https://doi.org/10.1038/s41588-022-01285-8](https://doi.org/10.1038/s41588-022-01285-8)_
-
-2. _Budu-Aggrey A, Kilanowski A, Sobczyk MK et al. European and multi-ancestry genome-wide association meta-analysis of atopic dermatitis highlights importance of systemic immune regulation. Nature Comms, 14(1):6172 (2023) [https://doi.org/10.1038/s41467-023-41180-2](https://doi.org/10.1038/s41467-023-41180-2)_
-
-3. _Dand N, Stuart PE, Bowes J et al. GWAS meta-analysis of psoriasis identifies new susceptibility alleles impacting disease mechanisms and therapeutic targets. medRxiv 2023.10.04.23296543; [https://doi.org/10.1101/2023.10.04.23296543](https://doi.org/10.1101%2F2023.10.04.23296543)_
