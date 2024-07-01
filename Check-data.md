@@ -71,5 +71,3 @@ Now please go back to the godmc directory and upload the results like this:
 
 It will make sure everything looks correct and connect to the sftp server. It will request your password (this should have been provided to you along with your username). Once you have entered your password it will upload the results files from `section 01`.
 
-This procedure will be repeated at the end of each section. 
-

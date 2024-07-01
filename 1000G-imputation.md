@@ -1,0 +1,1 @@
+We have a preference for HRC imputation. However if you can't impute your dataset to HRC then you can still contribute to GoDMC phase2. You can contribute to modules 08-14. 

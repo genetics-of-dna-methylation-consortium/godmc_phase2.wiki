@@ -3,7 +3,7 @@
 ### Data pre-processing
 
 Prior to running the GoDMC pipeline we require that genetic data must be
-- Imputed to HRC reference panel, ideally v1.1. The Haplotype Reference Consortium offers a free imputation service (including HRC) which you can use [here](https://www.sanger.ac.uk/tool/sanger-imputation-service/) or [here](https://imputationserver.sph.umich.edu/index.html#!). By far the easiest way to do imputation now is to use this service. *The pipeline does work on 1000G as well but we have a strong preference for HRC imputation.*  
+- Imputed to [HRC](http://www.haplotype-reference-consortium.org/) reference panel, ideally v1.1. The Haplotype Reference Consortium offers a free imputation service (including HRC) which you can use [here](https://www.sanger.ac.uk/tool/sanger-imputation-service/) or [here](https://imputationserver.sph.umich.edu/index.html#!). By far the easiest way to do imputation now is to use this service. *The pipeline does work on 1000G as well but we have a strong preference for HRC imputation.*  
 - Variant positions in build 37
 - Filtered to have MAF > 0.01 and imputation quality score > 0.8
 - **IMPORTANT:** Converted to best guess binary plink format **without a probability threshold**
@@ -18,7 +18,7 @@ Prior to running the GoDMC pipeline we require that genetic data must be
 
 - The first column of the `.fam` file are the family IDs. If you have unrelated data then this can be the same as the second column (individual IDs). **If you have related data, please ensure your family IDs correctly capture these relationships.**
 
-- **IMPORTANT:** Please ensure that the second column of the `.fam` file (individual IDs) contains unique sample IDs. These sample IDs should be the same IDs that are used in the phenotype, covariate, methylation and structural variants data. Please also ensure that the individual IDs don't contain any underscores. Individual IDs cannot be 0.
+- **IMPORTANT:** Please ensure that the second column of the `.fam` file (individual IDs) contains unique sample IDs. These sample IDs should be the same IDs that are used in the covariate and methylation data. Please also ensure that the individual IDs don't contain any underscores. Individual IDs cannot be 0.
 
 - Column 3 and 4 are the fatherID and the motherID. If you don't have parent data please set these IDs to 0. 
 
@@ -72,6 +72,6 @@ We also require imputation quality scores for each SNP. Some instructions on how
 ```
 
 #### Convert imputed data to bestguess data
-  - [Convert minimac3 imputed data to bestguess data (vcf files)](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiConvert-minimac3-imputed-data-to-bestguess-data-(vcf-files))
-  - [Convert impute2 imputed data to bestguess data (.gen/bgen files)](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiConvert-impute2-imputed-data-to-bestguess-data)
-  - [Convert mach/minimac imputed data to bestguess data (.info/.dose or .mlinfo/.mldose files)](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiConvert-mach-minimac-imputed-data-to-bestguess-data-(.info-.dose-or-.mlinfo-.mldose-files))
+  - [Convert minimac3 imputed data to bestguess data (vcf files)](Convert-minimac3-imputed-data-to-bestguess-data-(vcf-files))
+  - [Convert impute2 imputed data to bestguess data (.gen/bgen files)](Convert-impute2-imputed-data-to-bestguess-data)
+  - [Convert mach/minimac imputed data to bestguess data (.info/.dose or .mlinfo/.mldose files)](Convert-mach-minimac-imputed-data-to-bestguess-data-(.info-.dose-or-.mlinfo-.mldose-files))

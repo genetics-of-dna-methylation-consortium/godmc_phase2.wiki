@@ -1,12 +1,12 @@
 # MODULE STATUS
 
-**Developer contact:**  Carlos Ruiz Arenas - email: [cruizarenas@unav.es](mailto:cruizarenas@unav.es)
+**Developer:**  Carlos Ruiz Arenas
 
 **Scripts status:** 
 - Scripts 8a and 8b (phase 1): ready
 - Scripts 8c and 8d (phase 2): under development.
 
-**Prerequisite scripts:** scripts 00, 01, 02 and 03.
+**Prerequisite scripts:** _scripts 00, 01, 02 and 03_.
 
 **Data upload method:** sftp to UNAV (Universidad de Navarra) server.
 
@@ -20,7 +20,7 @@ The first phase will have two steps:
 * Chromosomal inversion calling
 * mQTL analysis
 
-### Inclussion criteria 
+### Inclusion criteria 
 
 All cohorts are welcome to run this analysis.
 
@@ -31,7 +31,7 @@ This analysis has been tested locally.
 ### Requirements
 
 - SNP data: SNP data transformed in step 2. 
-- Methylation data: inverse rank normalized DNA methylation data after removing the effect of covariates. This dataset is generated during [step 03](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiProcess-methylation-data).
+- Methylation data: inverse rank normalized DNA methylation data after removing the effect of covariates. This dataset is generated during [step 03](Process-methylation-data).
 - scoreInvHap: Bioconductor package to genotype chromosomal inversions. Installation instructions are provided below.
 - MatrixEQTL: [R package](https://cran.r-project.org/web/packages/MatrixEQTL/index.html) to run eQTL analysis.
 
@@ -61,7 +61,7 @@ This script will generate two files in `results/08/` folder:
 
 We expect that some chromosomal inversions will fail during genotyping, because they are small and contain few SNPs. These SNPs might not be available for all cohorts, even after imputing genetic data. Nonetheless, we expect to be able to genotype at least 10 chromosomal inversions. 
 
-Three chromosomal inversions (inv8_001, inv17_007 and inv16_009) are large and frequent, so we can use them to evaluate the performance of the inversion genotyping. To do so, please check that the frequencies of these inversions are around 58%, 24% and 35%, respectively in your cohort. Otherwise, contact with Carlos Ruiz (cruizarenas@unav.es).
+Three chromosomal inversions (inv8_001, inv17_007 and inv16_009) are large and frequent, so we can use them to evaluate the performance of the inversion genotyping. To do so, please check that the frequencies of these inversions are around 58%, 24% and 35%, respectively in your cohort. 
 
 ### mQTL analysis
 
@@ -88,7 +88,9 @@ This should tell you that `Section 08 has been successfully completed!`. Now ple
 ./check_upload.sh 08 upload
 ```
 
-It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You should request your password to Carlos Ruiz Arenas ([cruizarenas@unav.es](mailto:cruizarenas@unav.es)). Once you have entered your password it will upload the results files from section 08.
+It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 08.
+
+Note: In this section, you will have to introduce two passwords: the UNAV sftp password and the encryption password. Notice that the encryption password is the same password you used for the previous steps, while the UNAV sftp password will only be used for this analysis. 
 
 
 ## Phase 2
@@ -101,7 +103,7 @@ The second phase will be run after the results of phase 1 have been collected an
 IWAS results will be meta-analyzed to ensure that the selected phenotypes are associated with chromosomal inversions. Then, we will meta-analyzed only the results involving phenotypes and CpGs previously associated with chromosomal inversions.
 
 
-### Inclussion criteria 
+### Inclusion criteria 
 
 The phenotypes will be selected based on their availability on the cohorts. Importantly, each analysis is independent for each phenotype. Therefore, we will ask to cohorts to run all the analyses they have phenotype for. 
 
@@ -111,8 +113,8 @@ Current scripts has been tested locally. However, the scripts will be modified t
 
 ### Requirements
 
-- Same requirements than for phase 1
-- Phenotypes: A tabular file with phenotypes in columns. The format is the same than for the [covariate data](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiCovariate-data).
+- Same requirements as for phase 1
+- Phenotypes: A tabular file with phenotypes in columns. The format is the same than for the [covariate data](Covariate-data).
 
 ### IWAS - Inversion Wide Association Study
 

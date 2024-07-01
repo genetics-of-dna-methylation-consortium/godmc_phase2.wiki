@@ -25,10 +25,11 @@ In phase 2, we will send a list of SNP-CpG pairs and scripts to each cohort (scr
 ## Analysis
 We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/osca/#Overview)) for this analysis.
 
-## vmeQTL scripts description
+## Description on vmeQTL scripts
+
 ### 07a-vmeQTL_data_preparation.sh
 
-This script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format (`.bod`, `.opi`, `.oii`) here: `${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`. The CpG annotations are updated by OSCA.
+The first script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format (`.bod`, `.opi`, `.oii`) here: `${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`. The CpG annotations are updated by OSCA.
 
 How to run script 07a:
 
@@ -37,16 +38,30 @@ bash 07a-vmeQTL_data_preparation.sh
 ```
 
 Note:
-- The option `–methylation-m` in script 07a does not mean that the DNA methylation data are M values. We use this option because the `–methylation-beta` option requires input methylation data ranging from 0 to 1, otherwise it reports errors. The adjusted DNA methylation data from the pipeline does not meet this requirement, so we use –methylation-m option instead.
-- Provided annotation files `{home_directory}/resources/methylation/vmeQTL/EPIC_annotation_autochr.opi` includes CpG annotation from EPIC array version1 and version2. 
+- The option `–methylation-m` in script 07a does not mean that the DNA methylation data are M values. We use this option because the `–methylation-beta` option requires input methylation data ranging from 0 to 1, otherwise it reports errors. The adjusted DNA methylation data from the pipeline does not meet this requirement, so we use the `–methylation-m` option instead.
+- The provided annotation files `{home_directory}/resources/methylation/vmeQTL/EPIC_annotation_autochr.opi` include CpG annotations from EPIC array version1 and version2. 
 
-After running 07a, please check if you have plink format genetic data tabfiles here: (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bed, .fam, .bim`) and 22 chromosomes and then converted to OSCA format (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22] .bod, .opi, .oii`).
+After running 07a, please check if you have plink format genetic data tabfiles here:
+
+```
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.bed
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.bim
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.fam
+```
+
+Please check your data has been converted to OSCA format:
+
+```
+ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.bod
+ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.opi
+ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.oii
+```
 
 ### 07b-run_cis_vmeQTL.sh
 
 To save storage and running time, we only identify cis-vmeQTLs. Three variables are required as input to 07b scripts - `$1` is the vQTL methods (BF, SVLM or DRM), `$2` is the chromosome (1-22), and `$3` is the genetic chunk. Because we only run cis-vmeQTL, we submit 07b jobs by each chromosome, i.e. when `$2` is 1, `$3` will be the genetic chunk index which contains SNPs from chromosome 1. 
 
-To do this, user can run example code [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiExample-code-to-submit-07b-script). Below are detailed description about the code.
+To do this, you can run example code from [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiExample-code-to-submit-07b-script). You can find a detailed description about the code below.
 
 ```
 for i in $(seq 1 ${genetic_chunks})
@@ -67,7 +82,7 @@ rm ${section_07_dir}/tabfile.info
 rm ${section_07_dir}/tabfile.temp
 ```
 
-The first and second column of `${section_07_dir}/tabfile.info1` represent the genetic chunk and which chromosome these SNPs are included. An tabfile.info1 example below shows SNPs in genetic chunk 1-8 are from chr1 and SNPs in genetic chunk 8-9 are from chr2.
+The first two columns of `${section_07_dir}/tabfile.info1` represent the genetic chunk and the SNP chromosome. In the `tabfile.info1` example below you find that SNPs from the genetic chunks 1-8 are on chr1 and SNPs from genetic chunks 8-9 are on chr2.
 ```
 head ${section_07_dir}/tabfile.info1
 1 1
@@ -82,7 +97,7 @@ head ${section_07_dir}/tabfile.info1
 9 2
 ```
 
-Then the 07b script submission can be
+Then the 07b script submission can be:
 ```
 cat ${section_07_dir}/tabfile.info1 | while read line; 
 do 
@@ -97,10 +112,11 @@ done
 Note:
 - Running time for each array job is ~1-2 hours with 500 samples.
 - The total storage of summary statistics is expected to be <200G per cohort.
-- The cis-wind option in 07b script shows difference in OSCA between the BF method (-cis-wind 2000) and SVLM/DRM methods (-cis-wind 2000000). The reason is that SVLM and DRM are recently implemented in OSCA, so -cis-wind represents “bp”. The BF method was implemented in the old version and the -cis-wind represents “kb”. 
+- There is a difference in the OSCA `cis-wind` option in the 07b script. The BF method (`-cis-wind 2000`) was implemented with the old OSCA version and the `-cis-wind` option represents `kb`. For the SVLM/DRM methods (`-cis-wind 2000000`) we use a more recent OSCA version where the `-cis-wind` option represents `bp`. 
 
 ### 07c-run_cis_vmeQTL.sh
-We used 07c script to check whether all 07b jobs are successful and resubmit the failed jobs.
+We will use the 07c script to check whether all 07b jobs have successfully run and to resubmit failed jobs.
+
 Please run:
 ```
 bash ./07c-check_vmeQTL_results.sh BF
@@ -115,7 +131,34 @@ using drm method to detect vmeQTLs is successful
 using svlm method to detect vmeQTLs is successful
 ```
 
-All required scripts are finished here. Thanks for your efforts!
-**`Please upload results/07 to bristol sftp server`**
+### 07d-tar_results.sh
 
-Any issues related to variance meQTL module, please contact Xiaopu Zhang (xiaopu.1.zhang@kcl.ac.uk).
+We will use `07d-tar_results.sh` for tarring the results file.
+
+```
+./07d-tar_results.sh
+```
+
+All required scripts are finished here. Thanks for your efforts!
+
+### Now upload the results
+
+To check that everything ran successfully, please run:
+
+```
+./check_upload.sh 07 check
+```
+
+This should tell you that `Section 07 has been successfully completed!`. Now please go to the Results directory and check your results.
+
+```
+cd results/07
+```
+
+Now please go back to the godmc directory and upload the results like this:
+
+```
+./check_upload.sh 07 upload
+```
+
+It will make sure everything looks correct and connect to the sftp server. It will request your password (this should have been provided to you along with your username). Once you have entered your password it will upload the results files from `section 07`.

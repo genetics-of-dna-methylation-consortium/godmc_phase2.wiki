@@ -8,7 +8,7 @@ This page contains two levels of information. First it outlines how edits are to
 
 To preserve code that has been tested and validated for release and is currently being run by cohort analysts, you are no longer able to make edits directly to the main branch. Instead we have implemented an approvals process. Please follow the process below to ensure that your changes are incorporated into the pipeline in a timely manner with minimim risk to the wider project.
 
-1. Log an issue. Issues are how we keep track of what is broken and needs attention and who is fixing something. The first before any changes are made is to log it as an issu on the [GitHub repository](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/issues). Please use the appropriate template and provide as much detail as possible. Perhaps you are fixing something that someone else has reported in which case you can bypass this step. 
+1. Log an issue. Issues are how we keep track of what is broken and needs attention and who is fixing something. The first before any changes are made is to log it as an issue on the [GitHub repository](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/issues). Please use the appropriate template and provide as much detail as possible. Perhaps you are fixing something that someone else has reported in which case you can bypass this step. 
 
 2. Assign the issue. Let everyone els eknow you are working on the issue by assigning it to yourself. This can be done on the issue web page. On the right had side at the top is a label **Assignees**. There is a link to __assign yourself__ or if you click the cogwheel you can assign someone else.
 
@@ -48,19 +48,47 @@ In order to ensure analysts are using the latest version of the code, we are imp
 
 There are two elements to get this to work. First we tag various points in the code history with [version numbers](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/releases). The initial release was version 1.0.0. If there is a critical upgrade to the pipeline that you need all cohorts to use, please contact either Eilis or Josine to tag a new release. The second element is to record in the `resources/logs/versions.txt` file the tag of the release that you require cohorts to use. We can advise you what to set this to if you need to update it. Note that this is the minimum release version that that module requires.
 
+A schmatic of the process can be seen here:
 
+```mermaid
+---
+title: Workflow for subsequent pipeline development
+---
+ gitGraph
+    commit tag: "v1.0.0"
+    branch cell-type-qtls
+    commit
+    commit
+    commit
+    checkout main
+    branch sex-chr-qtls
+    commit
+    checkout main
+    merge cell-type-qtls tag: "v1.0.1" id: "PR1"
+    branch fix-upload-error
+    commit
+    checkout main
+    merge fix-upload-error tag: "v1.0.2" id: "PR2"
+    checkout sex-chr-qtls
+    commit
+    commit
+    checkout main
+    merge sex-chr-qtls tag: "v1.0.3" id: "PR3"
+
+
+```
 
 # Design of the pipeline
 
 ## Background to the pipeline:
 
-We chose to set up a new github repository for the next phase of GoDMC. However, lots of the original scripts/instructions etc were copied over from the [original repository](https://github.com/genetics-of-dna-methylation-consortium/godmc). It is worth taking a look there first to see if there is a previous script you can adapt. The pipeline is hosted on git as it is a fantastic tool for collaborative software development. If your never have used git before then you can look at some training pages here: [git course](https://www.udacity.com/course/version-control-with-git--ud123) and  [introducing git](https://chryswoods.com/introducing_git/). Please use the issues to functionality to report bugs, to document what you are working on and to keep up to date with the development status of the pipeline.
+We chose to set up a new github repository for the next phase of GoDMC. However, lots of the original scripts/instructions etc were copied over from the [original repository](https://github.com/MRCIEU/godmc). It is worth taking a look there first to see if there is a previous script you can adapt. The pipeline is hosted on git as it is a fantastic tool for collaborative software development. If your never have used git before then you can look at some training pages here: [git course](https://www.udacity.com/course/version-control-with-git--ud123) and  [introducing git](https://chryswoods.com/introducing_git/). Please use the [issues](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/issues) to functionality to report bugs, to document what you are working on and to keep up to date with the development status of the pipeline.
 
 
 
 ## Pipeline structure and logistics
 
-The pipeline works because we require a consistent data format and directory structure. It is designed to be run on the command line by executing a series of sequential bash scripts. Each of these scripts is numbered, where the number refers to the stage of the pipeline. Where there are multiple bash scripts for a stage, these are and then lettered to refer to the order of the scripts within that stage (e.g. `02axxx.sh`, `02bxxx.sh`). These stages are defined and referred to throughout the wiki. The bash scripts co-ordinate the pre-processing steps and analyses by calling on other scripts, software programmes, input data and reference data which are located in the following folders:
+The pipeline works because we require a consistent data format and directory structure. It is designed to be run on the command line by executing a series of sequential bash scripts. Each of these scripts is numbered, where the number refers to the stage of the pipeline. Where there are multiple bash scripts for a stage, these are and then lettered to refer to the order of the scripts within that stage (e.g. `02axxx.sh`, `02bxxx.sh`). These stages are defined and referred to throughout the [wiki](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wiki). The bash scripts co-ordinate the pre-processing steps and analyses by calling on other scripts, software programmes, input data and reference data which are located in the following folders:
 
 * `input_data` this is were the analysts will put the methylation, genotype and covariate data for their cohorts. 
 
@@ -81,7 +109,7 @@ As well as the consistent data format and directory structure there are two key 
 
 
 ## Major changes from phase 1
-We have moved the generation of covariate and DNAm scores (including cell counts) from script 04a to script 03a. This was originally here: https://github.com/genetics-of-dna-methylation-consortium/godmc/wiki/Process-methylation-data
+We have moved the generation of covariate and DNAm scores (including cell counts) from script 04a to script 03a. This was originally here: [https://github.com/MRCIEU/godmc](https://github.com/MRCIEU/godmc).
 
 
 ## Other tips
@@ -89,7 +117,7 @@ We have moved the generation of covariate and DNAm scores (including cell counts
 1. Familiarise yourself with what is already in the pipeline - it is probably that many of the covariates have already been derived for example. Please reuse as much as possible and minimise replication. If you have an objection to the way something have been implemented please raise an issue for discussion. 
 2. You need to write a [wiki](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wiki) page with instructions. This needs to explain to the analyst what this stage of the pipeline is doing. Please include here your contact details for analysts to use if they run into trouble.
 3. We suggest you set up notifications for issues so you can be kept informed of changes to the pipeline.  
-4. You need to add installation instructions for your R packages here: https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiSystem-requirements
+4. You need to add installation instructions for your R packages [here:] (System-requirements)
 5. In `resources/datacheck/requirements.R` you need to add the R packages that analysts need for their analysis
 6. In `resources/datacheck/covariates.R` we check covariates. Genetic PCs will be generated in script 02.
 7. In `resource/logs/version.txt`, specify the required version of your scripts. The required version of the script should be equal to or earlier than the latest tag of the pipeline. If the pipeline has multiple tag versions, make sure to update the version of your script accordingly.
@@ -139,47 +167,6 @@ untransformed RData: CpG -> adjust covariates and retain residuals
 
 Please choose the appropriate data for the following development.
 
-## Logistics for release
 
-
-Once 
-
-```mermaid
----
-title: Workflow for subsequent pipeline development
----
-gitGraph
-   commit
-   commit
-   branch develop
-   checkout develop
-   branch cell-type-qtls
-   checkout cell-type-qtls
-   commit
-   commit
-   checkout develop
-   merge cell-type-qtls id:"PR"
-   branch sex-chr-qtls
-   checkout sex-chr-qtls
-   commit
-   commit
-   checkout main
-   merge develop id: "releaseJune" tag: "releaseJune" type: REVERSE
-   checkout develop
-   branch replication-varQTLs
-   checkout replication-varQTLs
-   commit
-   commit
-   checkout develop
-   merge replication-varQTLs  id:"PR-1"
-  checkout sex-chr-qtls
-   commit
-   checkout develop
-   merge sex-chr-qtls  id:"PR-2"
-   checkout main
-   merge develop id: "releaseJuly" tag: "releaseJuly" type: REVERSE
-
-
-```
 
 

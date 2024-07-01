@@ -4,7 +4,7 @@ To download the scripts you will need to run the following git command:
 
     git clone https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2.git
 
-This will create a new directory called `goDMC_phase2` in your current folder and contains the files needed to run the analysis, [i.e. those listed here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2). The location of this repository will be your `scripts directory` variable that needs to be included in the config file below. 
+This will create a new directory called `goDMC_phase2` in your current folder and contains the files needed to run the analysis, [i.e. those listed here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2). The location of this repository will be your `scripts_directory` variable that needs to be included in the config file below. 
 
 Ideally you should clone the scripts to a location on your server that you can interact with and which is visible to your compute nodes. Please contact us if you have any questions about this.
 
@@ -22,22 +22,22 @@ We recommend that you do this frequently to ensure you are up to date. If you ar
 Already up to date.
 ```
 
-Please note, do not make any changes to the files cloned from GitHub into this folder. If you do, you won't be able to git pull very easily.
+Please note, do not make any changes to the files cloned from GitHub into this folder. If you do, you won't be able to `git pull` very easily.
 
-Content of the repository:
+### Content of the repository:
 
 **You do not need to manually change any of these files**.
 - `config.example` file: Your first task in setting up the pipeline is to create a `config` file. The `config.example` is a template for the config file that the pipeline relies on to specify your data and parameters. You wil need to customise this file to point to your input data files. Details for how to create this file are found below.
-- `*.sh` files: These are the scripts that you need to run in sequence to perform the analysis. They will be explained step-by-step in this guide. 
-- `LICENSE` Details what you can and can't do with the code in this repository.
-- `README.md` Overview of contents of repository.
+- `*.sh` files: These are the scripts that you need to run in sequence to perform the analysis. They will be explained step-by-step on the [wiki](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wiki). 
+- `LICENSE`: Details what you can and can't do with the code in this repository.
+- `README.md`: Overview of contents of repository.
 - `resources` directory: This contains a number of internal scripts, executables, and support files that will be used by the various `.sh` scripts to run the analyses. 
 **You do not need to manually change any of these files**.
 
 
 ## Setup your config file
 
-The first thing to do is create your `config` file. A template is provided in the repository in the `config.example` file. Your config file **should not** be created by editting this template directly. Instead you should make a copy of it for example as follows:
+The first thing to do is to create your `config` file. A template is provided in the repository in the `config.example` file. Your config file **should not** be created by editing this template directly. Instead you should make a copy of it for example as follows:
 
 ```
 cp config.example config
@@ -87,7 +87,7 @@ You need to generate a folder called `input_data` in where the pipeline will loo
  
 Inside this folder you need to ensure that there is:
 
-- Genetic data in binary plink format (i.e. bed, bim and fam) files without a genotype probability cut-off. Please see [here](Imputed-genetic-data) for more info.
+- Genetic data in binary plink format (i.e. `bed`, `bim` and `fam`) files without a genotype probability cut-off. Please see [here](Imputed-genetic-data) for more info.
 - Normalised and QC'd methylation data stored in an `.RData` file. Please see [here](Normalised-methylation-data) for more info.
 - Covariates stored as plain text files. Please see [here](Covariate-data) for more info.
 
@@ -99,7 +99,7 @@ bfile_raw="${home_directory}/input_data/data"
 covariates="${home_directory}/input_data/covariates.txt"
 ```
 
-Note that for the PRS analyses, phenotype files for each trait are set to NULL by default since they are optional; please add a path to your file only when you have the relevant information available. PRS covariate files are also set to NULL for traits that do not require additional covariates (e.g. ADHD).
+Note that for the PRS analyses, phenotype files for each trait are set to NULL by default since they are optional; please add a path in the config file to your file only when you have the relevant information available. PRS covariate files are also set to NULL for traits that do not require additional covariates (e.g. ADHD).
 
 ```
 covariates_ADHD="NULL"
@@ -117,7 +117,7 @@ rs2 0.42 0.95
 rs3 0.23 0.81
 ```
 
-where the first column is the SNP identifier (that matches the SNP indentifiers in the bim file), the second column is the MAF and the third column is the info score. Details on how to generate this file are provided [here](Imputed-genetic-data). Please copy this file to `${home_directory}/input_data` and set the relevant variables in the config file, e.g. if the file is called `data.info`
+where the first column is the SNP identifier (that matches the SNP identifiers in the `bim` file), the second column is the MAF and the third column is the info score. Details on how to generate this file are provided [here](Imputed-genetic-data). Please copy this file to `${home_directory}/input_data` and set the relevant variables in the `config` file, e.g. if the file is called `data.info`.
 
 ```
 quality_scores="${home_directory}/input_data/data.info"
@@ -127,7 +127,7 @@ quality_type="impute2"
 
 ### Cell count data
 
-You do not need to provide cell counts proportions estimated from the DNA methylation data, as they will be predicted by the pipeline using the Salas reference dataset using the EpiDISH package. If your DNA methylation data were generated from a heterogeneous set of cell types (e.g. whole blood), then please set the following variables in the config file:
+You do not need to provide cell counts proportions estimated from the DNA methylation data, as they will be predicted by the pipeline using the [Salas reference dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167998) using the [EpiDISH](https://github.com/sjczheng/EpiDISH) package. If your DNA methylation data were generated from a heterogeneous set of cell types (e.g. whole blood), then please set the following variables in the `config` file:
 
 ```
 cellcounts_required="yes"
@@ -166,14 +166,12 @@ If you have family relationships in your data (i.e. twin or family study design)
 related="yes"
 ```
 
-In this case the pipeline will attempt to find any cryptic related individuals and remove them.
-
 Otherwise set the parameter:
 
 ```
 related="no"
 ```
-
+In this case the pipeline will attempt to find any cryptic related individuals and remove them.
 
 ### Computation
 
@@ -215,16 +213,16 @@ By directly specifing the config file you want to use, you can easily run the sa
 
 ## Upload of results for meta-analysis
 
-Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have choosen different ways of doing this. For example they may be uploaded to SFTP servers at the University of Bristol, University of Tampere, UCL and SurfSARA Amsterdam or to Google drive.  
+Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have chosen different ways of doing this. For example they may be uploaded to sFTP servers at the University of Bristol (modules 01-04, 07, 12), CSC's allas (module 14), UNAV server (module 08) and SurfSARA Amsterdam (module 05) or to Google drive (modules 09, 10, 11, 13).  
 
 **Note: No individual level data will be uploaded by these scripts and results files will be encrypted!** 
 
-We will provide you with an encrption password for each cohort and the relevant login details for each server. Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we can easy match the uploaded data to the correct dataset and encrpyption password. For example `study1_450k`.
+We will provide you with an encryption password for each cohort and the relevant login details for each server. Please register your study_name on the [cohorts_spreadsheet](https://docs.google.com/spreadsheets/d/1DcrFIOsnx7ZhhvSwI59RgRpL1Cm1iT7S/edit?usp=drive_link&ouid=103914736966628637334&rtpof=true&sd=true) so we can easy match the uploaded data to the correct dataset and encryption password. For example `study1_450k`.
 
 
 For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
 
-### Setting up a key for the Bristol SFTP server
+### Setting up a key for the Bristol sFTP server
 
 You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. 
 
@@ -260,7 +258,7 @@ key="/user/home/username/.ssh/id_rsa"
 ```
 The next step is to add your public key (eg. `~/.ssh/id_rsa.pub`) to the Bristol sftp server: [https://data.bris.ac.uk/collaborator/accounts/edit](https://data.bris.ac.uk/collaborator/accounts/edit). 
 
-After you have been added to the collaborator space you will receive an email with server details to upload your results.
+After you have been added to the collaborator space you will receive an email with server details to upload your results. This email will also include upload details for modules 08 and 14. 
 
 ### Process for uploading the results
 
