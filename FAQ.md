@@ -10,7 +10,7 @@
 
 [What if I am not allowed to impute my dataset to HRC?](1000G-imputation)
 
-[Can other collaborators download my results](Encryption)
+[Can other collaborators download my results?](Encryption)
 
 
 
