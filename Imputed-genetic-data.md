@@ -18,7 +18,7 @@ Prior to running the GoDMC pipeline we require that genetic data must be
 
 - The first column of the `.fam` file are the family IDs. If you have unrelated data then this can be the same as the second column (individual IDs). **If you have related data, please ensure your family IDs correctly capture these relationships.**
 
-- **IMPORTANT:** Please ensure that the second column of the `.fam` file (individual IDs) contains unique sample IDs. These sample IDs should be the same IDs that are used in the phenotype, covariate, methylation and structural variants data. Please also ensure that the individual IDs don't contain any underscores. Individual IDs cannot be 0.
+- **IMPORTANT:** Please ensure that the second column of the `.fam` file (individual IDs) contains unique sample IDs. These sample IDs should be the same IDs that are used in the covariate and methylation data. Please also ensure that the individual IDs don't contain any underscores. Individual IDs cannot be 0.
 
 - Column 3 and 4 are the fatherID and the motherID. If you don't have parent data please set these IDs to 0. 
 
