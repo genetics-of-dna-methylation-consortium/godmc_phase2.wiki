@@ -44,9 +44,10 @@ Note:
 After running 07a, please check if you have plink format genetic data tabfiles here:
 
 ```
-ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bed
-ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bim
-ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].fam
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.bed
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.bim
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.fam
+```
 
 Please check your data has been converted to OSCA format:
 
@@ -55,7 +56,6 @@ ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.ch
 ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.opi
 ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.oii
 ```
-
 
 ### 07b-run_cis_vmeQTL.sh
 
