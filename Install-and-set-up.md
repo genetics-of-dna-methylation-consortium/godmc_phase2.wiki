@@ -87,7 +87,7 @@ You need to generate a folder called `input_data` in where the pipeline will loo
  
 Inside this folder you need to ensure that there is:
 
-- Genetic data in binary plink format (i.e. bed, bim and fam) files without a genotype probability cut-off. Please see [here](Imputed-genetic-data) for more info.
+- Genetic data in binary plink format (i.e. `bed`, `bim` and `fam`) files without a genotype probability cut-off. Please see [here](Imputed-genetic-data) for more info.
 - Normalised and QC'd methylation data stored in an `.RData` file. Please see [here](Normalised-methylation-data) for more info.
 - Covariates stored as plain text files. Please see [here](Covariate-data) for more info.
 
@@ -99,7 +99,7 @@ bfile_raw="${home_directory}/input_data/data"
 covariates="${home_directory}/input_data/covariates.txt"
 ```
 
-Note that for the PRS analyses, phenotype files for each trait are set to NULL by default since they are optional; please add a path to your file only when you have the relevant information available. PRS covariate files are also set to NULL for traits that do not require additional covariates (e.g. ADHD).
+Note that for the PRS analyses, phenotype files for each trait are set to NULL by default since they are optional; please add a path in the config file to your file only when you have the relevant information available. PRS covariate files are also set to NULL for traits that do not require additional covariates (e.g. ADHD).
 
 ```
 covariates_ADHD="NULL"
@@ -117,7 +117,7 @@ rs2 0.42 0.95
 rs3 0.23 0.81
 ```
 
-where the first column is the SNP identifier (that matches the SNP indentifiers in the bim file), the second column is the MAF and the third column is the info score. Details on how to generate this file are provided [here](Imputed-genetic-data). Please copy this file to `${home_directory}/input_data` and set the relevant variables in the config file, e.g. if the file is called `data.info`
+where the first column is the SNP identifier (that matches the SNP identifiers in the `bim` file), the second column is the MAF and the third column is the info score. Details on how to generate this file are provided [here](Imputed-genetic-data). Please copy this file to `${home_directory}/input_data` and set the relevant variables in the `config` file, e.g. if the file is called `data.info`.
 
 ```
 quality_scores="${home_directory}/input_data/data.info"
@@ -127,7 +127,7 @@ quality_type="impute2"
 
 ### Cell count data
 
-You do not need to provide cell counts proportions estimated from the DNA methylation data, as they will be predicted by the pipeline using the Salas reference dataset using the EpiDISH package. If your DNA methylation data were generated from a heterogeneous set of cell types (e.g. whole blood), then please set the following variables in the config file:
+You do not need to provide cell counts proportions estimated from the DNA methylation data, as they will be predicted by the pipeline using the [Salas reference dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167998) using the [EpiDISH](https://github.com/sjczheng/EpiDISH) package. If your DNA methylation data were generated from a heterogeneous set of cell types (e.g. whole blood), then please set the following variables in the `config` file:
 
 ```
 cellcounts_required="yes"
