@@ -73,7 +73,7 @@ Please note that the first and second epigenetic clocks will only be calculated 
 
 The warning message from DunedinPACE package won't broken the age prediction, please safely ignore it.
 `[1] "This looks like either 450k array or EPICv2 array data. If EPICv2, DunedinPACE will proceed with some missing probes. You may need to lower the proportionOfProbesRequired.`
-If you encounter an Error in `preprocessCore::normalize.quantiles.use.target`, please back to the section of [System requirements](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiSystem-requirements) and follow the instruction on installing the preprocessCore Rpackage.
+If you encounter an Error in `preprocessCore::normalize.quantiles.use.target`, please back to the section of [System requirements](System-requirements) and follow the instruction on installing the preprocessCore Rpackage.
 
 
 
@@ -148,9 +148,9 @@ To generate residuals of the first-step adjustment (step 1-3) run:
     ./03b-methylation_adjustment1.sh ${meth_chunks}
 ```
 
-This will parallelise across `$nthreads` (which was set in your config file). The input ${meth_chunks} represents which chunk of methylation probes are input to 03b script (which was set in your config file, see [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiRunning-script-3b-and-3e-on-a-cluster) for instructions on how to parallelise this analysis across multiple nodes on a cluster. 
+This will parallelise across `$nthreads` (which was set in your config file). The input ${meth_chunks} represents which chunk of methylation probes are input to 03b script (which was set in your config file, see [here](Running-script-3b-and-3e-on-a-cluster) for instructions on how to parallelise this analysis across multiple nodes on a cluster. 
 
-For 1 of the 100 chunk jobs running on 16 cores, it took about 2 hours to run with 100 related samples but it took 1 hour to run with ~1800 unrelated samples. You can check your log files on `/results/03/logs_b`. Please follow the instructions [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiRunning-script-3b-and-3e-on-a-cluster) to check the scripts output. 
+For 1 of the 100 chunk jobs running on 16 cores, it took about 2 hours to run with 100 related samples but it took 1 hour to run with ~1800 unrelated samples. You can check your log files on `/results/03/logs_b`. Please follow the instructions [here](Running-script-3b-and-3e-on-a-cluster) to check the scripts output. 
 
 ### Estimate methylation PCs
 In order to perform step 4, run:
@@ -190,7 +190,7 @@ In order to run step 6, run the following:
 ```
     ./03e-methylation_adjustment2.sh ${meth_chunks}
 ```
-This should take roughly the same amount of time as the `03b-methylation_adjustment1.sh` script on unrelated data. Again, it can be split across multiple nodes on a cluster, see [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiRunning-script-3b-and-3e-on-a-cluster) for instructions. The adjustment 2 of sex chromosomes will only be performed when the ${meth_chunks} is 1 because of the much smaller number of CpGs on sex chromosomes.
+This should take roughly the same amount of time as the `03b-methylation_adjustment1.sh` script on unrelated data. Again, it can be split across multiple nodes on a cluster, see [here](Running-script-3b-and-3e-on-a-cluster) for instructions. The adjustment 2 of sex chromosomes will only be performed when the ${meth_chunks} is 1 because of the much smaller number of CpGs on sex chromosomes.
 
 ## Scripts 03f-03g - Perform positive control 
 We use CpG "cg07959070" as a positive control CpG which is supposed to give a cis-mQTL signal on chromosome 22. 
