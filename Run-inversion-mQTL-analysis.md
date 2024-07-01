@@ -20,7 +20,7 @@ The first phase will have two steps:
 * Chromosomal inversion calling
 * mQTL analysis
 
-### Inclussion criteria 
+### Inclusion criteria 
 
 All cohorts are welcome to run this analysis.
 
