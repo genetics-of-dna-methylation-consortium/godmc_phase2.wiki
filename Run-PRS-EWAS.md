@@ -1,8 +1,8 @@
 # MODULE STATUS
 
-**Developer contacts:** ADHD: [Maria Soler](mailto:maria.soler@vhir.org) & [Natalia Llonga](mailto:natalia.llonga@vhir.org)
+**Developer:** ADHD: [Maria Soler] & [Natalia Llonga]
 
-**Developer contact:** AD and Psoriasis: [Josine Min](mailto:josine.min@bristol.ac.uk)
+**Developer:** AD and Psoriasis: [Josine Min]
 
 **Scripts status:** Ready
 
