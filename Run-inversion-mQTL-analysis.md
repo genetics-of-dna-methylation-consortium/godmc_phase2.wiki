@@ -61,7 +61,7 @@ This script will generate two files in `results/08/` folder:
 
 We expect that some chromosomal inversions will fail during genotyping, because they are small and contain few SNPs. These SNPs might not be available for all cohorts, even after imputing genetic data. Nonetheless, we expect to be able to genotype at least 10 chromosomal inversions. 
 
-Three chromosomal inversions (inv8_001, inv17_007 and inv16_009) are large and frequent, so we can use them to evaluate the performance of the inversion genotyping. To do so, please check that the frequencies of these inversions are around 58%, 24% and 35%, respectively in your cohort. Otherwise, contact with Carlos Ruiz (cruizarenas@unav.es).
+Three chromosomal inversions (inv8_001, inv17_007 and inv16_009) are large and frequent, so we can use them to evaluate the performance of the inversion genotyping. To do so, please check that the frequencies of these inversions are around 58%, 24% and 35%, respectively in your cohort. 
 
 ### mQTL analysis
 
@@ -88,7 +88,7 @@ This should tell you that `Section 08 has been successfully completed!`. Now ple
 ./check_upload.sh 08 upload
 ```
 
-It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You should request your password to Carlos Ruiz Arenas ([cruizarenas@unav.es](mailto:cruizarenas@unav.es)). Once you have entered your password it will upload the results files from section 08.
+It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the install and set up phase. Once you have entered your password it will upload the results files from section 08.
 
 
 ## Phase 2
