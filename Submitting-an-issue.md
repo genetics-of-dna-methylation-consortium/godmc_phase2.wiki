@@ -1,5 +1,3 @@
-## Submitting an issue
-
 Thank you for helping improve our project! Before you submit an issue, please take a moment to review these guidelines to ensure your issue is addressed effectively.
 
 ### General Guidelines
