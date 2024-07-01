@@ -28,9 +28,9 @@ We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/os
 ## vmeQTL scripts description
 ### 07a-vmeQTL_data_preparation.sh
 
-This script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format: (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]` `.bod`, `.opi`, `.oii`). The CpG annotations are updated by OSCA.
+This script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format (`.bod`, `.opi`, `.oii`) here: `${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`. The CpG annotations are updated by OSCA.
 
-How to run 07a script:
+How to run script 07a:
 
 ```
 bash 07a-vmeQTL_data_preparation.sh
