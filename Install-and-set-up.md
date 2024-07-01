@@ -222,7 +222,7 @@ We will provide you with an encryption password for each cohort and the relevant
 
 For some of these servers you need to ensure you have the correct files on your system and share some information to enable this to happen automatically. The following sections detail the steps needed to set these up. 
 
-### Setting up a key for the Bristol SFTP server
+### Setting up a key for the Bristol sFTP server
 
 You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. 
 
