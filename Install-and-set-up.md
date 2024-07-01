@@ -40,7 +40,7 @@ Content of the repository:
 The first thing to do is create your `config` file. A template is provided in the repository in the `config.example` file. Your config file **should not** be created by editting this template directly. Instead you should make a copy of it for example as follows:
 
 ```
-    cp config.example config
+cp config.example config
 ```
 
 You can now modify the `config` file (**not** the `config.example` file!) to specify the location of your input data, software and the parameters that will be used for the analysis.
@@ -206,7 +206,7 @@ The pipeline assumes by default that your config file in located in your scripts
 If you want to run a config file that is not located in the `scripts_directory` you add the flag `-c` followed by the path to the config file you want to include on that execution. You need to do this for every script in the pipeline. For example in the setup script described below you can run: 
 
 ```
-./check_upload.sh 01 upload -c /path/to/config/file
+./00-setup_folders.sh -c /path/to/config/file
 ```
 
 By directly specifing the config file you want to use, you can easily run the same pipeline on different sets of data. 
