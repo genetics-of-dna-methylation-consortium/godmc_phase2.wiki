@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact: olivia.cast97@gmail.com **
+**Developers: Xiaopu Zhang and Olivia Castellini **
 
 **Scripts status:** In development 
 
