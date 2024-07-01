@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:**  Carlos Ruiz Arenas - email: [cruizarenas@unav.es](mailto:cruizarenas@unav.es)
+**Developer:**  Carlos Ruiz Arenas
 
 **Scripts status:** 
 - Scripts 8a and 8b (phase 1): ready
@@ -101,7 +101,7 @@ The second phase will be run after the results of phase 1 have been collected an
 IWAS results will be meta-analyzed to ensure that the selected phenotypes are associated with chromosomal inversions. Then, we will meta-analyzed only the results involving phenotypes and CpGs previously associated with chromosomal inversions.
 
 
-### Inclussion criteria 
+### Inclusion criteria 
 
 The phenotypes will be selected based on their availability on the cohorts. Importantly, each analysis is independent for each phenotype. Therefore, we will ask to cohorts to run all the analyses they have phenotype for. 
 
@@ -111,7 +111,7 @@ Current scripts has been tested locally. However, the scripts will be modified t
 
 ### Requirements
 
-- Same requirements than for phase 1
+- Same requirements as for phase 1
 - Phenotypes: A tabular file with phenotypes in columns. The format is the same than for the [covariate data](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiCovariate-data).
 
 ### IWAS - Inversion Wide Association Study
