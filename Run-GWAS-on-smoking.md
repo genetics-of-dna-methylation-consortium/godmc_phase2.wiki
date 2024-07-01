@@ -29,7 +29,7 @@ Please check the following graphs:
 2. `results/11/gwas_smoking_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
 
 
-# Hertiability on smoking
+# Heritability on smoking
 Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes.
 
 To initiate the analyses, execute the following script:
