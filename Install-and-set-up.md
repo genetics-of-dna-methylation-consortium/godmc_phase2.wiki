@@ -37,7 +37,7 @@ Please note, do not make any changes to the files cloned from GitHub into this f
 
 ## Setup your config file
 
-The first thing to do is create your `config` file. A template is provided in the repository in the `config.example` file. Your config file **should not** be created by editting this template directly. Instead you should make a copy of it for example as follows:
+The first thing to do is to create your `config` file. A template is provided in the repository in the `config.example` file. Your config file **should not** be created by editing this template directly. Instead you should make a copy of it for example as follows:
 
 ```
 cp config.example config
