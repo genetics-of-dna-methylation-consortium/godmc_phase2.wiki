@@ -25,10 +25,11 @@ In phase 2, we will send a list of SNP-CpG pairs and scripts to each cohort (scr
 ## Analysis
 We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/osca/#Overview)) for this analysis.
 
-## vmeQTL scripts description
+## Description on vmeQTL scripts
+
 ### 07a-vmeQTL_data_preparation.sh
 
-This script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format (`.bod`, `.opi`, `.oii`) here: `${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`. The CpG annotations are updated by OSCA.
+The first script converts genetic data and DNA methylation data to OSCA input. Genetic data tabfiles (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100]`) are converted to plink format: (`.bed`, `.fam`, `.bim`). DNA methylation data are divided into 22 chromosomes and then converted to OSCA format (`.bod`, `.opi`, `.oii`) here: `${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22]`. The CpG annotations are updated by OSCA.
 
 How to run script 07a:
 
@@ -37,10 +38,24 @@ bash 07a-vmeQTL_data_preparation.sh
 ```
 
 Note:
-- The option `–methylation-m` in script 07a does not mean that the DNA methylation data are M values. We use this option because the `–methylation-beta` option requires input methylation data ranging from 0 to 1, otherwise it reports errors. The adjusted DNA methylation data from the pipeline does not meet this requirement, so we use –methylation-m option instead.
-- Provided annotation files `{home_directory}/resources/methylation/vmeQTL/EPIC_annotation_autochr.opi` includes CpG annotation from EPIC array version1 and version2. 
+- The option `–methylation-m` in script 07a does not mean that the DNA methylation data are M values. We use this option because the `–methylation-beta` option requires input methylation data ranging from 0 to 1, otherwise it reports errors. The adjusted DNA methylation data from the pipeline does not meet this requirement, so we use the `–methylation-m` option instead.
+- The provided annotation files `{home_directory}/resources/methylation/vmeQTL/EPIC_annotation_autochr.opi` include CpG annotations from EPIC array version1 and version2. 
 
-After running 07a, please check if you have plink format genetic data tabfiles here: (`${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bed, .fam, .bim`) and 22 chromosomes and then converted to OSCA format (`${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr[1-22] .bod, .opi, .oii`).
+After running 07a, please check if you have plink format genetic data tabfiles here:
+
+```
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bed
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].bim
+ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.[1-100].fam
+
+Please check your data has been converted to OSCA format:
+
+```
+ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.bod
+ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.opi
+ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.chr*.oii
+```
+
 
 ### 07b-run_cis_vmeQTL.sh
 
