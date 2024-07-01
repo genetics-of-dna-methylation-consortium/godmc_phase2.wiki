@@ -1,10 +1,62 @@
-This page is designed to support those who are updating the pipeline or adding new analyses. To implement new analyses to the pipeline you will need an approved proposal. You can find [proposal forms here](http://www.godmc.org.uk/projects.html).
+
+
+This page is written for those who are part of the developing team that are updating the pipeline or adding new analyses. At present just the developer group are able to contribute to the pipeline - if you are interested in joining this group please contact either Josine Min (Josine.Min@bristol.ac.uk) or Eilis Hannon (E.J.Hannon@exeter.ac.uk). To implement new analyses to the pipeline you will need an approved proposal. You can find [proposal forms here](http://www.godmc.org.uk/projects.html).
+
+This page contains two levels of information. First it outlines how edits are to be made. Second it outlines the architecture of the code and provides some orientation to what is already included and where it can be found. 
+
+# Process for proposing changes to the pipeline
+
+To preserve code that has been tested and validated for release and is currently being run by cohort analysts, you are no longer able to make edits directly to the main branch. Instead we have implemented an approvals process. Please follow the process below to ensure that your changes are incorporated into the pipeline in a timely manner with minimim risk to the wider project.
+
+1. Log an issue. Issues are how we keep track of what is broken and needs attention and who is fixing something. The first before any changes are made is to log it as an issu on the [GitHub repository](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/issues). Please use the appropriate template and provide as much detail as possible. Perhaps you are fixing something that someone else has reported in which case you can bypass this step. 
+
+2. Assign the issue. Let everyone els eknow you are working on the issue by assigning it to yourself. This can be done on the issue web page. On the right had side at the top is a label **Assignees**. There is a link to __assign yourself__ or if you click the cogwheel you can assign someone else.
+
+3. Create a branch. Create a feature branch off of main to do your development on. This will take a copy of the scripts on main, and separate them so that you can make changes without impacting on the functionality of the main branch. Give your branch a meaningful name. You can fast track this process, by using the __Create a branch__ link further down the right hand side menu on the issue page, under the label **Development**. This is advisable becuase it  gives the branch a name that links to this issue, and creates a link between the issue and the code development for others to find easily.  
+
+4. Checkout the branch locally. On your local system, you are probably viewing the code base for the main branch. You can confirm this by running 
+
+```
+git status
+```
+
+The first line of this output will be a statement like `On branch main`. Before you make any changes to the code, i.e. try to fix the bug you need to switch to the development branch you created, you can do this as follows:
+
+```
+git checkout <insert branch name>
+```
+
+Rerunning `git status` will confirm successful switching. If you use the __Create a branch__ functionality described in step 3, GitHub will provide you with the correct commands to run on your local server. 
+
+5. Make and test your changes. You can now edit your local scripts. Commit changes as you usual would with a meaningful commit message. So long as you stay on the fetaure branch the local copy of the scripts will have any edits made on this branch, so you can test them by running the pipeline as you typically would. OThers can also contribute to this branch, by checking it out themselves. Just remember to `git push` and `git pull` regularly to ensure that the changes are uplaoded to GitHub to enable other sto mirror them on their systems and for you to download changes others make to the branch. 
+
+6. Submit a pull request. Once you are happy that you have fixed the issue you can submit your changes to be merged into the main pipeline. You can inform us that a change is ready to be merged by [submitting a pull request](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/pulls). Through this form please indicate which branch contains your fix, and details what changes are included. 
+
+7. Wait for your changes to be approved. To protect the pipeline, we are implementing a review of suggested changes prior to their merging. You can assign someone to review your proposed changes. 
+
+8. Merge changes. Once someone has approved your chnages you will be able to merge into the pipeline. Note that while you were working on your changes, othrs might have been made pushed to the main branch which conflict with yours. These will need to be resolved before you can merge successfully. If this occurs please reach out for further support if you need it. Once your branch is in a position to be merged, there will be a green merge button to click. 
+
+9. Clean up. Make sure the issue has been closed (this might happen automatiically if you link the pull request to the issue(s) you are dealing with), and delete the branch. 
+
+10. Inform analysts to run `git pull`. To get a local copy of these changes, which are no on the main branch, all analysts will need to run `git pull` to ensure they are working with the latest version. 
+
+As there are a lots of groups working on the pipeline we encourage you to push and pull regularly to ensure you are up to date, even if you are not actively developing. 
+
+## Releases of the pipeline
+
+In order to ensure analysts are using the latest version of the code, we are implementing versionning. This means that if you make an update to the code that is critical to your module, you can enforce a check that leads to an error if the scripts are behind where they should be. 
+
+There are two elements to get this to work. First we tag various points in the code history with [version numbers](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/releases). The initial release was version 1.0.0. If there is a critical upgrade to the pipeline that you need all cohorts to use, please contact either Eilis or Josine to tag a new release. The second element is to record in the `resources/logs/versions.txt` file the tag of the release that you require cohorts to use. We can advise you what to set this to if you need to update it. Note that this is the minimum release version that that module requires.
+
+
+
+# Design of the pipeline
 
 ## Background to the pipeline:
 
-We chose to set up a new github repository for the next phase of GoDMC. However, lots of scripts/instructions etc can be copied over from the [original repository](https://github.com/genetics-of-dna-methylation-consortium/godmc). It is worth taking a look there first to see if there is a previous script you can adapt. The pipeline is hosted on git as it is a fantastic tool for collaborative software development. If your never have used git before then you can look at some training pages here: [git course](https://www.udacity.com/course/version-control-with-git--ud123) and  [introducing git](https://chryswoods.com/introducing_git/). Please use the issues to functionality to report bugs, to document what you are working on and to keep up to date with the development status of the pipeline.
+We chose to set up a new github repository for the next phase of GoDMC. However, lots of the original scripts/instructions etc were copied over from the [original repository](https://github.com/genetics-of-dna-methylation-consortium/godmc). It is worth taking a look there first to see if there is a previous script you can adapt. The pipeline is hosted on git as it is a fantastic tool for collaborative software development. If your never have used git before then you can look at some training pages here: [git course](https://www.udacity.com/course/version-control-with-git--ud123) and  [introducing git](https://chryswoods.com/introducing_git/). Please use the issues to functionality to report bugs, to document what you are working on and to keep up to date with the development status of the pipeline.
 
-New analyses and changes should be developed on a feature branch and not the main branch. Once you are happy they can be merged into the main branch. As there are a lots of groups working on the pipeline we encourage you to push and pull regularly to ensure you are up to date. 
+
 
 ## Pipeline structure and logistics
 
