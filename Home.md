@@ -34,10 +34,10 @@ We will be performing a GWAS on:
 - MZ twinning
 
 ### EWAS of polygenic risk scores
-We will be conducting PRS EWASs on:
+We will be conducting PRS EWASs on a range of complex traits:
 - ADHD
 - Psoriasis and atopic dermatitis (BIOMAP)
-- range of complex traits (parkinson's, cleft)
+- Other traits (cleft, parkinson's etc.) in later releases 
 
 Please note, not all of these modules are ready to be run. Those that are have been included in this repository on the main branch. The others are being developed and will be released once they are ready. You will be notified when new analyses are ready for you to run. 
 
