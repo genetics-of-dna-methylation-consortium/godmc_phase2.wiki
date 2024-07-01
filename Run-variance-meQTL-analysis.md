@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer:** Ziaopu Zhang
+**Developer:** Xiaopu Zhang
 
 **Scripts status:** Ready
 
