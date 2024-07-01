@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** [Dr Eilis Hannon](E.J.Hannon@exeter.ac.uk), [Siyi Wang](s.w.wang@exeter.ac.uk)
+**Developers:** Dr Eilis Hannon and Siyi Wang
 
 **Scripts status:** Ready
 
@@ -10,7 +10,7 @@
 
 # Run GWAS on smoking
 A Genome-Wide Association Study (GWAS) will also be conducted for smoking using a DNA methylation derived phenotype for smoking exposure.
-The estimated smoking scores of cohort are the phenotype. If the cell count, sex and age are variable phenotype, the fastGWA will adjust smoking score by using the variable phenotype. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` and `./10a-gwas_aar.sh` and `./10b-hertability_aar.sh` before you run the following scripts.
+The estimated smoking scores of cohort are the phenotype. If the cell count, sex and age are variable phenotype, the fastGWA will adjust smoking score by using the variable phenotype. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` and `./10a-gwas_aar.sh` and `./10b-heritability_aar.sh` before you run the following scripts.
 
 To begin the analyses, run the following script:
 ```
@@ -29,7 +29,7 @@ Please check the following graphs:
 2. `results/11/gwas_smoking_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
 
 
-# Hertiability on smoking
+# Heritability on smoking
 Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes.
 
 To initiate the analyses, execute the following script:

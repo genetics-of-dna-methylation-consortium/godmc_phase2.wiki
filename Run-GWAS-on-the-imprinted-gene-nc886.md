@@ -1,7 +1,7 @@
 
 # MODULE STATUS
 
-**Developer contact:** Emma Raitoharju emma.raitoharju@tuni.fi, Sonja Rajic sonja.rajic@tuni.fi (code and technical issues)
+**Developers:** Emma Raitoharju and Sonja Rajic
 
 **Scripts status:** Ready
 
@@ -51,3 +51,22 @@ Instructions how to proceed will be given by emma.raitoharju@tuni.fi.
 **SAVING THE RESULTS**
 
 Scatter plot, frequency table and GWAS results get encrypted and uploaded to the sftp-server as a part of the check upload script
+
+### Check and upload the results
+
+To check that everything ran successfully, please run:
+
+```
+./check_upload.sh 14 check
+```
+
+This should tell you that `Section 14 has been successfully completed!`. Now please upload the results like this:
+
+```
+./check_upload.sh 14 upload
+```
+
+It will make sure everything looks correct and connect to the sftp server. Results from section 14 will be uploaded to CSC's allas server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 14.
+
+Note: In this section, you will have to introduce two passwords: the CSC's allas sftp password and the encryption password. Notice that the encryption password is the same password you used for the previous steps, while the CSC's allas sftp password will only be used for this analysis. 
+

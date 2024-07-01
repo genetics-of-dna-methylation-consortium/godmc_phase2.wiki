@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** [Dr Eilis Hannon](E.J.Hannon@exeter.ac.uk), [Siyi Wang](s.w.wang@exeter.ac.uk)
+**Developers:** Dr Eilis Hannon and Siyi Wang
 
 **Scripts status:** Ready
 

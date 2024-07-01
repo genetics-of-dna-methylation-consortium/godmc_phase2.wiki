@@ -35,7 +35,7 @@ set -e
 
 echo "Running on ${HOSTNAME}"
 
-cd /path/to/goDMC_phase2/
+cd /path/to/godmc_phase2/
 ./03b-methylation_adjustment1.sh ${SLURM_ARRAY_TASK_ID}
 
 ```
@@ -62,7 +62,7 @@ and then resubmit the failed job by running
 cd $home_directory
 ./03b-methylation_adjustment1.sh ${failed_task_id}
 ```
-After these jobs have completed, assuming there have been no errors, there will be multiple `.RData` files. You can check this by going to the goDMC_phase2 directory and type
+After these jobs have completed, assuming there have been no errors, there will be multiple `.RData` files. You can check this by going to the godmc_phase2 directory and type
 
 ```
 cd $home_directory
@@ -161,7 +161,7 @@ set -e
 
 echo "Running on ${HOSTNAME}"
 
-cd /path/to/goDMC_phase2/
+cd /path/to/godmc_phase2/
 ./03e-methylation_adjustment2.sh ${SLURM_ARRAY_TASK_ID}
 ```
 

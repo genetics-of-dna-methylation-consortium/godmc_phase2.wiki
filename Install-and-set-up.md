@@ -2,9 +2,9 @@
 
 To download the scripts you will need to run the following git command:
 
-    git clone https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2.git
+    git clone https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2.git
 
-This will create a new directory called `goDMC_phase2` in your current folder and contains the files needed to run the analysis, [i.e. those listed here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2). The location of this repository will be your `scripts_directory` variable that needs to be included in the config file below. 
+This will create a new directory called `godmc_phase2` in your current folder and contains the files needed to run the analysis, [i.e. those listed here](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2). The location of this repository will be your `scripts_directory` variable that needs to be included in the config file below. 
 
 Ideally you should clone the scripts to a location on your server that you can interact with and which is visible to your compute nodes. Please contact us if you have any questions about this.
 
@@ -28,7 +28,7 @@ Please note, do not make any changes to the files cloned from GitHub into this f
 
 **You do not need to manually change any of these files**.
 - `config.example` file: Your first task in setting up the pipeline is to create a `config` file. The `config.example` is a template for the config file that the pipeline relies on to specify your data and parameters. You wil need to customise this file to point to your input data files. Details for how to create this file are found below.
-- `*.sh` files: These are the scripts that you need to run in sequence to perform the analysis. They will be explained step-by-step on the [wiki](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wiki). 
+- `*.sh` files: These are the scripts that you need to run in sequence to perform the analysis. They will be explained step-by-step on the [wiki](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki). 
 - `LICENSE`: Details what you can and can't do with the code in this repository.
 - `README.md`: Overview of contents of repository.
 - `resources` directory: This contains a number of internal scripts, executables, and support files that will be used by the various `.sh` scripts to run the analyses. 
@@ -61,7 +61,7 @@ Open the file in a text editor, and change the entries for the following variabl
  
 - `home_directory`: This directory contains a folder called `input_data` where the genetic, methylation and covariate files are located. Within this folder the pipeline will create a `processed_data` and `results` folder for the intermediate and results files.  Please make sure you have enough space in this directory for all the output files and the correct permissions to create new files and folders.
 
-- `scripts_directory`: If you are in the `goDMC_phase2` folder then type `pwd` and set this variable to the path: eg `scripts_directory="path/to/godmc"`.
+- `scripts_directory`: If you are in the `godmc_phase2` folder then type `pwd` and set this variable to the path: eg `scripts_directory="path/to/godmc_phase2"`.
 
 - `R_directory`: Full path to the R directory if you can't use the "module load" command to open R. Otherwise leave blank. 
 

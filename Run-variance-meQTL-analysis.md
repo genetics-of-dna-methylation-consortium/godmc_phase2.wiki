@@ -61,7 +61,7 @@ ls ${home_directory}/processed_data/methylation_data/vmeQTL/meth_vmeQTL_input.ch
 
 To save storage and running time, we only identify cis-vmeQTLs. Three variables are required as input to 07b scripts - `$1` is the vQTL methods (BF, SVLM or DRM), `$2` is the chromosome (1-22), and `$3` is the genetic chunk. Because we only run cis-vmeQTL, we submit 07b jobs by each chromosome, i.e. when `$2` is 1, `$3` will be the genetic chunk index which contains SNPs from chromosome 1. 
 
-To do this, you can run example code from [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiExample-code-to-submit-07b-script). You can find a detailed description about the code below.
+To do this, you can run example code from [here](Example-code-to-submit-07b-script). You can find a detailed description about the code below.
 
 ```
 for i in $(seq 1 ${genetic_chunks})
@@ -155,7 +155,7 @@ This should tell you that `Section 07 has been successfully completed!`. Now ple
 cd results/07
 ```
 
-Now please go back to the godmc directory and upload the results like this:
+Now please go back to the godmc_phase2 directory and upload the results like this:
 
 ```
 ./check_upload.sh 07 upload
