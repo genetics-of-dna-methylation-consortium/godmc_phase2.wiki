@@ -14,7 +14,7 @@
 
 A PRS EWAS will be performed on a range of complex traits, although **you do not need any phenotypic data**. If you have cord blood samples, you don't need to run this script. 
 
-If your study has been part of any of the following GWAS meta-analyses, which will be used as the training data for the PRS calculations, it will not be included in the PRS analysis for that trait:
+If your study has been part of any of the following GWAS meta-analyses, which has been used as the training data for the PRS calculations, it will not be included in the PRS analysis for that trait:
 
 1. _Demontis, D., Walters, G.B., Athanasiadis, G. et al. Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains. Nat Genet 55, 198–208 (2023). [https://doi.org/10.1038/s41588-022-01285-8](https://doi.org/10.1038/s41588-022-01285-8)_
 
