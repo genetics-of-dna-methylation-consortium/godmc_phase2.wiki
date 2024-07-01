@@ -1,3 +1,5 @@
+[What to do if it goes wrong](What to do if it goes wrong)
+
 ## What to do if it goes wrong
 
 If you encounter any unexpected behaviour when you follow the instructions within this wiki please report this to us. We would like all communication about the pipeline to go through GitHub and this repository. If you email any of the developers they will direct you back to this repository. 
