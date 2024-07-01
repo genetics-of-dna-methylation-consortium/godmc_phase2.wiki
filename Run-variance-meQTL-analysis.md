@@ -131,7 +131,16 @@ using drm method to detect vmeQTLs is successful
 using svlm method to detect vmeQTLs is successful
 ```
 
+### 07d-tar_results.sh
+
+We will use `07d-tar_results.sh` for tarring the results file.
+
+```
+./07d-tar_results.sh
+```
+
 All required scripts are finished here. Thanks for your efforts!
+
 ### Now upload the results
 
 To check that everything ran successfully, please run:
@@ -141,10 +150,10 @@ To check that everything ran successfully, please run:
 ```
 
 This should tell you that `Section 07 has been successfully completed!`. Now please go to the Results directory and check your results.
+
 ```
 cd results/07
 ```
-
 
 Now please go back to the godmc directory and upload the results like this:
 
