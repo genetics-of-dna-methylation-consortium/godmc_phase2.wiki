@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contacts:** Olalekan Awoniran & Josine Min
+**Developers:** Olalekan Awoniran & Josine Min
 
 **Scripts status:** In development
 
