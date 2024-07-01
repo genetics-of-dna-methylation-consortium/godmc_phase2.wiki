@@ -112,10 +112,11 @@ done
 Note:
 - Running time for each array job is ~1-2 hours with 500 samples.
 - The total storage of summary statistics is expected to be <200G per cohort.
-- The cis-wind option in 07b script shows difference in OSCA between the BF method (-cis-wind 2000) and SVLM/DRM methods (-cis-wind 2000000). The reason is that SVLM and DRM are recently implemented in OSCA, so -cis-wind represents “bp”. The BF method was implemented in the old version and the -cis-wind represents “kb”. 
+- There is a difference in the OSCA `cis-wind` option in the 07b script. The BF method (`-cis-wind 2000`) was implemented with the old OSCA version and the `-cis-wind` option represents `kb`. For the SVLM/DRM methods (`-cis-wind 2000000`) we use a more recent OSCA version where the `-cis-wind` option represents `bp`. 
 
 ### 07c-run_cis_vmeQTL.sh
-We used 07c script to check whether all 07b jobs are successful and resubmit the failed jobs.
+We will use the 07c script to check whether all 07b jobs have successfully run and to resubmit failed jobs.
+
 Please run:
 ```
 bash ./07c-check_vmeQTL_results.sh BF
