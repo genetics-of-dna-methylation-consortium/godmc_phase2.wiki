@@ -88,7 +88,7 @@ This should tell you that `Section 08 has been successfully completed!`. Now ple
 ./check_upload.sh 08 upload
 ```
 
-It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the [install and set up] (Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 08.
+It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 08.
 
 
 ## Phase 2
