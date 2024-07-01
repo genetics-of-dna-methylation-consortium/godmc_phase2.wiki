@@ -1,8 +1,8 @@
 # MODULE STATUS
 
-**Developer:** ADHD: [Maria Soler] & [Natalia Llonga]
+**Developer:** ADHD: Maria Soler & Natalia Llonga
 
-**Developer:** AD and Psoriasis: [Josine Min]
+**Developer:** AD and Psoriasis: Josine Min
 
 **Scripts status:** Ready
 
