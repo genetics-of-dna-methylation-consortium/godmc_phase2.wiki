@@ -63,7 +63,7 @@ cd results/01
 ```
 
 
-Now please go back to the godmc directory and upload the results like this:
+Now please go back to the godmc_phase2 directory and upload the results like this:
 
 ```
 ./check_upload.sh 01 upload
