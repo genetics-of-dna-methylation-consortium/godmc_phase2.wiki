@@ -17,7 +17,7 @@ Module 03 processes DNA methylation data for the following modules, including:
 - scripts to adjust for covariates (scripts 03b-03e)
 - scripts to check positive controls (scripts 03f-03g)
 
-Please make sure you run the required scripts for the projects you are participating. A script flowchart is provided [here](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/wikiScript-Flowchart). 
+Please make sure you run the required scripts for the projects you are participating. A script flowchart is provided [here](Script-Flowchart). 
 
 Briefly,
 
