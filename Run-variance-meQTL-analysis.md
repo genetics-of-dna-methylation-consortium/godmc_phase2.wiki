@@ -155,7 +155,7 @@ This should tell you that `Section 07 has been successfully completed!`. Now ple
 cd results/07
 ```
 
-Now please go back to the godmc directory and upload the results like this:
+Now please go back to the godmc_phase2 directory and upload the results like this:
 
 ```
 ./check_upload.sh 07 upload
