@@ -22,9 +22,9 @@ We recommend that you do this frequently to ensure you are up to date. If you ar
 Already up to date.
 ```
 
-Please note, do not make any changes to the files cloned from GitHub into this folder. If you do, you won't be able to git pull very easily.
+Please note, do not make any changes to the files cloned from GitHub into this folder. If you do, you won't be able to `git pull` very easily.
 
-Content of the repository:
+### Content of the repository:
 
 **You do not need to manually change any of these files**.
 - `config.example` file: Your first task in setting up the pipeline is to create a `config` file. The `config.example` is a template for the config file that the pipeline relies on to specify your data and parameters. You wil need to customise this file to point to your input data files. Details for how to create this file are found below.
