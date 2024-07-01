@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** xiaopu.1.zhang@kcl.ac.uk
+**Developer:** Ziaopu Zhang
 
 **Scripts status:** Ready
 
