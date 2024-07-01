@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developer contact:** Dr Jenny van Dongen(j.van.dongen@vu.nl)
+**Developer:** Dr Jenny van Dongen
 
 **Scripts status:** Under development
 
