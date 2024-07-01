@@ -1,4 +1,4 @@
-[What to do if it goes wrong](What to do if it goes wrong)
+[What to do if it goes wrong](What-to-do-if-it-goes-wrong)
 
 ## What to do if it goes wrong
 
