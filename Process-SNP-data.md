@@ -10,7 +10,7 @@
 
 # Imputed Data
 
-Once the imputed genetic data is in the [correct format](Imputed-genetic-data) and in the [correct location](Install-and-setup), the following tasks need to be performed:
+Once the imputed genetic data is in the [correct format](Imputed-genetic-data) and in the [correct location](Install-and-set-up), the following tasks need to be performed:
 
 - Extract relevant IDs
 - HWE and MAF QC
