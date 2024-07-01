@@ -1,6 +1,6 @@
 [What to do if it goes wrong?](What-to-do-if-it-goes-wrong)
 
-[How do you submit an issue](Submitting-an-issue)
+[How do you submit an issue?](Submitting-an-issue)
 
 [What if I have multiple datasets to process?](What-if-I-have-multiple-datasets-to-process%3F)
 
