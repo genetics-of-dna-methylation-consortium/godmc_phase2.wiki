@@ -2,7 +2,7 @@ Thank you for helping improve our project! Before you submit an issue, please ta
 
 ### General Guidelines
 
-**Search Existing Issues:** Before submitting a new issue, please search the existing issues (including closed issues) to see if your problem has already been reported. This helps avoid duplicates and allows us to focus on a single thread of discussion for each issue.
+**Search Existing Issues:** Before submitting a new issue, please search the existing [issues](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/issues) (including closed issues) to see if your problem has already been reported. This helps avoid duplicates and allows us to focus on a single thread of discussion for each issue.
 
 **Use Clear and Descriptive Titles:** Provide a concise summary of the issue in the title. This helps others understand and search for similar issues.
 
