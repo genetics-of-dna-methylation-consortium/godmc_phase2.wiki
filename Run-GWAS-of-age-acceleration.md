@@ -26,13 +26,13 @@ The script will systematically process each phenotype, performing the following 
 
 1. Compute a sparse genetic relationship matrix (GRM) for autosome.
 2. Execute fastGWA.
-3. Generate Manhattan plots, QQ plots based on the GWAS result.
+3. Generate Manhattan plots, QQ-plots based on the GWAS result.
 
 
 Please check the following graphs:
 
-1. `results/10/*SD_manhattan.pdf` - This graph displays SNPs with a P-value greater than 0.01 on a genomic scale. The y-axis represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome.
-2. `results/10/*SD_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
+1. `results/10/*SD_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome.
+2. `results/10/*SD_qqplot.png` - Observed P-values for each SNP, sorted from largest to smallest are plotted against the expected values from a theoretical χ2-distribution. The genomic lambda may vary from 0.86 and 1.07, if the value is outside of this range this may indicate inflation. Please check the lambda score on the top of the each qq-plot.
 
 
 # Hertability of age acceleration
