@@ -29,7 +29,7 @@ flowchart TB
         inputdata("prepare input dataset")
     end
 
-    subgraph preprocessing["preprocessing"]
+    subgraph preprocessing["process SNP data and methylation data"]
         direction TB
         01("01-check_data.sh")
         00("00-setup_folders.sh")
@@ -37,59 +37,57 @@ flowchart TB
         02b("02b-convert_snp_format.sh")
         03a("03a-methylation_variables.sh")
     end
-    subgraph processMethB["processMethB"]
+    subgraph processMethB["process methylation data"]
         direction TB
+        03b("03b-methylation_adjustment1.sh ${meth_chunks}")
         03c("03c-methylation_pcs.sh")
-        03b("03b-methylation_adjustment1.sh")
         03d("03d-non_genetic_methylation_pcs.sh")
+    end
+    subgraph processMethC["process methylation data"]
+        direction TB
+        03e("03e-methylation_adjustment2.sh ${meth_chunks}")
+        03f("03f-convert_methylation_format.sh")
+        03g("03g-perform_positive_control.sh")
+    end
+    subgraph mQTL["mQTL analysis"]
+        direction TB
+        04a("04a-convert_snp_format.sh")
+        04b("04b-mapper-preparation.sh")
+        04c("04c-create_mapper_files.sh")
+        04d("04d-encoding.sh")
+        04e("04e-single-site-analysis.sh")
+        04f("04f-tar_results.sh")
+    end
+    subgraph varianceQTLs["variance meQTLs analysis"]
+        direction TB
+        07a("07a-vmeQTL_data_preparation.sh")
+        07b("07b-run_cis_vmeQTL.sh")
+        07c("07c-run_cis_vmeQTL.sh")
+        07d("07d-tar_results.sh")
+    end
+    subgraph inversionQTLs["inversion mQTLs analysis"]
+        direction TB
+        08b("08b-inversionmeQTL.sh")
+        08a("08a-genotypeInversion.sh")
+        08c("08c-IWAS_phenotype.sh phenotype")
+        08d("08d-mediation_inversion_CpG_phenotype.sh phenotype")
     end
     subgraph PRS_EWAS["PRS_EWAS"]
         09("09-PRS_EWAS.sh")
     end
-    subgraph processMethC["processMethC"]
-        direction TB
-        03f("03f-convert_methylation_format.sh")
-        03e("03e-methylation_adjustment2.sh")
-        03g("03g-perform_positive_control.sh")
-    end
-    subgraph mQTL["mQTL"]
-        direction TB
-        04bi("04b-i-mapper-preparation.sh")
-        04a("04a-convert_snp_format.sh")
-        04bii("04b-ii-mapper-preparation.sh")
-        04biii("04b-iii-create_mapper_files.sh")
-        04c("04c-encoding.sh")
-        04d("04d-single-site-analysis.sh")
-    end
-    subgraph varianceQTLs["varianceQTLs"]
-        direction TB
-        07b("07b-run_cis_vmeQTL.sh")
-        07a("07a-vmeQTL_data_preparation.sh")
-        07c("07c-check_vmeQTL_results.sh")
-    end
-    subgraph ageaccGWAS["ageaccGWAS"]
+    subgraph ageaccGWAS["GWAS of age acceleration"]
         direction TB
         10b("10b-hertability_aar.sh")
         10a("10a-gwas_aar.sh")
     end
-    subgraph epismokingGWAS["epismokingGWAS"]
+    subgraph epismokingGWAS["GWAS of smoking"]
         direction TB
         11b("11b-heritability_smoking.sh")
         11a("11a-gwas_smoking.sh")
         11c("11c-check_compress_data.sh")
     end
-    subgraph inversionQTLs["inversionQTLs"]
-        direction TB
-        08b("08b-inversionmeQTL.sh")
-        08a("08a-genotypeInversion.sh")
-        08c("08c-IWAS_phenotype.sh")
-        08d("08d-mediation_inversion_CpG_phenotype.sh")
-    end
-    subgraph nc886GWAS["nc886GWAS"]
+    subgraph nc886GWAS["GWAS of the imprinted gene nc886"]
         14("14-nc886_gwas.sh")
-    end
-    subgraph mzTwinning["mzTwinning"]
-        13["13"]
     end
     subgraph status["status"]
         direction TB
@@ -110,13 +108,14 @@ flowchart TB
     03c --> 03d
     03e --> 03f
     03f --> 03g
-    04a --> 04bi
-    04bi --> 04bii
-    04bii --> 04biii
-    04biii --> 04c
+    04a --> 04b
+    04b --> 04c
     04c --> 04d
+    04d --> 04e
+    04e --> 04f
     07a --> 07b
     07b --> 07c
+    07c --> 07d
     10a --> 10b
     11a --> 11b
     11b --> 11c
@@ -126,9 +125,9 @@ flowchart TB
     notready --> dev
     dev --> ready
     setup --> preprocessing
-    preprocessing -- <font size="5px">check_upload.sh</font> --> processMethB & nc886GWAS & mzTwinning & ageaccGWAS
-    processMethB -- <font size="5px">check_upload.sh</font> --> processMethC & PRS_EWAS
-    processMethC -- <font size="5px">check_upload.sh</font> --> mQTL & inversionQTLs
+    preprocessing -- <font size="5px">check_upload.sh 03a </font> --> processMethB & nc886GWAS & ageaccGWAS
+    processMethB -- <font size="5px">check_upload.sh 03d </font> --> processMethC & PRS_EWAS
+    processMethC -- <font size="5px">check_upload.sh 03 </font> --> mQTL & inversionQTLs
     mQTL -- <font size="5px">check_upload.sh</font> --> varianceQTLs
     ageaccGWAS --> epismokingGWAS
     epismokingGWAS --> googledrive("<font size="5px">Google Drive</font>")
@@ -138,7 +137,6 @@ flowchart TB
     nc886GWAS --> check_upload5("<font size="5px">check_upload.sh</font>")
 
     %%assign the style%%
-    13:::notready-red
     14:::ready-green
     01:::ready-green
     00:::ready-green
@@ -152,15 +150,16 @@ flowchart TB
     03f:::ready-green
     03e:::ready-green
     03g:::ready-green
-    04bi:::developing-yellow
     04a:::developing-yellow
-    04bii:::developing-yellow
-    04biii:::developing-yellow
+    04b:::developing-yellow
     04c:::developing-yellow
     04d:::developing-yellow
-    07b:::developing-yellow
-    07a:::developing-yellow
-    07c:::developing-yellow
+    04e:::developing-yellow
+    04f:::developing-yellow
+    07b:::ready-green
+    07a:::ready-green
+    07c:::ready-green
+    07d:::ready-green
     10b:::ready-green
     10a:::ready-green
     11b:::ready-green
@@ -168,8 +167,8 @@ flowchart TB
     11c:::ready-green
     08b:::ready-green
     08a:::ready-green
-    08c:::ready-green
-    08d:::ready-green
+    08c:::developing-yellow
+    08d:::developing-yellow
     gitclone:::ready-green
     config:::ready-green
     sftp:::ready-green
@@ -177,10 +176,10 @@ flowchart TB
     ready:::ready-green
     dev:::developing-yellow
     notready:::notready-red
-    check_upload2:::developing-yellow
-    check_upload3:::developing-yellow
-    check_upload4:::developing-yellow
-    check_upload5:::developing-yellow
+    check_upload2:::ready-green
+    check_upload3:::ready-green
+    check_upload4:::ready-green
+    check_upload5:::ready-green
 
     setup:::process-white
     preprocessing:::process-white
@@ -196,4 +195,4 @@ flowchart TB
     status:::process-white
 
 ```
-![image](https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/assets/5922995/debf48a9-ee90-47bd-ad19-d462fb53d5ab)
+<!--- ![image](https://github.com/MRCIEU/EPIC_mQTL/assets/5922995/debf48a9-ee90-47bd-ad19-d462fb53d5ab) ---!>
