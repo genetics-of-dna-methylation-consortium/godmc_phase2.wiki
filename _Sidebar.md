@@ -26,7 +26,7 @@
 8. [Run inversion meQTL analysis](Run-inversion-mQTL-analysis)
 9. [Run PRS EWAS](Run-PRS-EWAS)
 10. [Run GWAS on age acceleration](Run-GWAS-of-age-acceleration)
-11. [Run GWAS and heritability of smoking](Run-GWAS-of-smoking)
+11. [Run GWAS on smoking](Run-GWAS-of-smoking)
 12. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 13. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
 14. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
