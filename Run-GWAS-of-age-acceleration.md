@@ -31,8 +31,14 @@ The script will systematically process each phenotype, performing the following 
 
 Please check the following graphs:
 
-1. `results/10/*SD_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome.
-2. `results/10/*SD_qqplot.png` - Observed P-values for each SNP, sorted from largest to smallest are plotted against the expected values from a theoretical χ2-distribution. The genomic lambda may vary from 0.86 and 1.07, if the value is outside of this range this may indicate inflation. Please check the lambda score on the top of the each qq-plot.
+1. `results/10/*SD_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the manhatten plot did contains data points. Here is the example:
+
+![manhatten](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/6110c4c2-a6d9-45f4-9817-cac7d1e3527d)
+
+
+2. `results/10/*SD_qqplot.png` - Observed P-values for each SNP, sorted from largest to smallest are plotted against the expected values from a theoretical χ2-distribution. The genomic lambda may vary from 0.86 and 1.07, if the value is outside of this range this may indicate inflation. Please check the lambda score on the top of the each qq-plot. Here is the example:
+
+![qq](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/93479cd9-bf01-4f5d-b429-3f15c56f6bbb)
 
 
 # Hertability of age acceleration
@@ -57,3 +63,7 @@ In the .hsp file, there are 10 parameters:
 8. df is the degreed of freedom for chi-squared;
 9. Pval is the p value;
 10. n is the sample size;
+
+The .hsp file should looks like this:
+
+![her](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/2e4b14a4-35df-45b3-b497-6516daf37e61)
