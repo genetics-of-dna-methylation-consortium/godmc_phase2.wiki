@@ -27,8 +27,18 @@ The script will:
 
 Please check the following graphs:
 
-1. `results/11/gwas_smoking_manhattan.pdf` - This graph displays SNPs with a P-value greater than 0.01 on a genomic scale. The y-axis represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome.
+1. `results/11/gwas_smoking_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the manhatten plot did contains data points. Here is the example:
+
+<p align="center">
+  <img width="1000" height="225" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/540d528a-902c-4f0b-b393-529abc36f731">
+</p>
+
+
 2. `results/11/gwas_smoking_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
+
+<p align="center">
+  <img width="300" height="300" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/4c7c584c-592c-4ac2-8008-ad2df5e3048e">
+</p>
 
 
 # Heritability of smoking exposure
@@ -51,6 +61,12 @@ In the .hsp file, there are 10 parameters:
 8. df is the degreed of freedom for chi-squared;
 9. Pval is the p value;
 10. n is the sample size;
+
+Here is the example:
+
+<p align="center">
+  <img width="300" height="300" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/0ed615e9-c92e-487b-aa15-6417a8779496">
+</p>
 
 # Check, compress and encyrpt results files for upload
 
