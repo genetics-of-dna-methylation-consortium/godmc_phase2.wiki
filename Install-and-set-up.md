@@ -53,11 +53,11 @@ Open the file in a text editor, and change the entries for the following variabl
 
 - `analyst_email`: Analyst's email address
 
-- `sftp_username`: This should be provided to you from the GoDMC developers (along with a password) after registration (see below).
+- `sftp_username`: This should be provided to you from the GoDMC developers (along with a password) after registration (see "Upload of results for meta-analysis section" below).
 
-- `sftp_username_nc866`: This should be provided to you from the GoDMC developers (along with a password) after registration (see below).
+- `sftp_username_nc866`: This should be provided to you from the GoDMC developers (along with a password) after registration (see "Upload of results for meta-analysis section" below).
 
-- `key`: see instructions below on how to set up your key.
+- `key`: see "Upload of results for meta-analysis section" below on how to set up your key.
  
 - `home_directory`: This directory contains a folder called `input_data` where the genetic, methylation and covariate files are located. Within this folder the pipeline will create a `processed_data` and `results` folder for the intermediate and results files.  Please make sure you have enough space in this directory for all the output files and the correct permissions to create new files and folders.
 
