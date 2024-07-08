@@ -223,7 +223,7 @@ For some of these servers you need to ensure you have the correct files on your 
 
 ### Setting up a key for the Bristol sFTP server
 
-You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. Please email [Josine Min](mailto:josine.min@bristol.ac.uk) for project id.
+You must [register](http://data.bris.ac.uk/collaborator/) as a collaborator before you can upload or download any files to the Bristol sftp server. Please email [Josine Min](mailto:josine.min@bristol.ac.uk) for project id or if you have any issues with setting this up.
 
 To upload or download files from the Bristol server to your server/HPC you need to have a key pair on your server.
 
