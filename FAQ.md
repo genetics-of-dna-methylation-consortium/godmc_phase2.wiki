@@ -16,7 +16,7 @@
 
 [I don't have rights to install any software myself can I still run the pipeline?](sudo-rights)
 
-[How can I join GoDMC2 with my cohort](new-cohorts)
+[How can I join GoDMC2 with my cohort?](new-cohorts)
 
 
 
