@@ -1,0 +1,1 @@
+To be able to run the pipeline you will need to install a range of R packages from CRAN, bioconductor and github. In addition you will need to have a few other packages installed on your server. You can find more details here: [System requirements](System-requirements)
