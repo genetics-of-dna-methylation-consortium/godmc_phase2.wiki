@@ -1,3 +1,5 @@
+[How can I join GoDMC2 with my cohort?](new-cohorts)
+
 [What to do if it goes wrong?](What-to-do-if-it-goes-wrong)
 
 [How do you submit an issue?](Submitting-an-issue)
@@ -16,7 +18,7 @@
 
 [I don't have rights to install any software myself can I still run the pipeline?](sudo-rights)
 
-[How can I join GoDMC2 with my cohort?](new-cohorts)
+
 
 
 
