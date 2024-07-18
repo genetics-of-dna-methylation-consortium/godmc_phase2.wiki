@@ -1,1 +1,1 @@
-You can still join GoDMC2 if you have cohort with more than 200 individuals with genetic and DNA methylation data. We released the pipeline in July 2024. Please contact [Josine Min](mailto:josine.min@bristol.ac.uk) for more details.
+You can still join GoDMC2 if you have a cohort with more than 200 individuals with genetic and DNA methylation data. We released the pipeline in July 2024. Please contact [Josine Min](mailto:josine.min@bristol.ac.uk) for more details.
