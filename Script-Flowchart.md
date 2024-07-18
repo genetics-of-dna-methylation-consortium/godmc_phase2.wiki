@@ -150,12 +150,12 @@ flowchart TB
     03f:::ready-green
     03e:::ready-green
     03g:::ready-green
-    04a:::developing-yellow
-    04b:::developing-yellow
-    04c:::developing-yellow
-    04d:::developing-yellow
-    04e:::developing-yellow
-    04f:::developing-yellow
+    04a:::ready-green
+    04b:::ready-green
+    04c:::ready-green
+    04d:::ready-green
+    04e:::ready-green
+    04f:::ready-green
     07b:::ready-green
     07a:::ready-green
     07c:::ready-green
