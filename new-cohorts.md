@@ -1,0 +1,1 @@
+You can still join GoDMC2! We released the pipeline in July 2024. Please contact ![Josine Min](josine.min@bristol.ac.uk) for more details.
