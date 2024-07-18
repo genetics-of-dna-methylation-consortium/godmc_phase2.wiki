@@ -154,6 +154,12 @@ Open R and type
 ```
 png should be TRUE
 
+#### You need to make sure you have git installed
+
+```
+which git
+```
+
 #### You need to make sure you have encryption software installed
 
 We are encrypting and uploading the results with aes encryption using `gpg` and `pinentry` and `sshpass`. You can test whether the gpg, pinentry and sshpass linux packages have been installed with the following command:
