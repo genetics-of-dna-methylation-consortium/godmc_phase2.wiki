@@ -14,7 +14,7 @@
 
 [Can other collaborators download my results?](Encryption)
 
-[I don't have rights to install any software can I still run the pipeline?](sudo-rights)
+[I don't have rights to install any software myself can I still run the pipeline?](sudo-rights)
 
 
 
