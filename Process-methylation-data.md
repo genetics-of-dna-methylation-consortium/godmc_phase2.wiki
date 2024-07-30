@@ -71,9 +71,11 @@ We have two adjustment models to calculate proxies of accelerated aging from the
 
 Please note that the first and second epigenetic clocks will only be calculated for cohorts where age is a variable phenotype. However, the third epigenetic clock will be calculated regardless of whether age is a variable phenotype. 
 
-The warning message from DunedinPACE package won't broken the age prediction, please safely ignore it.
-`[1] "This looks like either 450k array or EPICv2 array data. If EPICv2, DunedinPACE will proceed with some missing probes. You may need to lower the proportionOfProbesRequired.`
-If you encounter an Error in `preprocessCore::normalize.quantiles.use.target`, please back to the section of [System requirements](System-requirements) and follow the instruction on installing the preprocessCore Rpackage.
+
+>[!WARNING]
+>The warning message from DunedinPACE package won't broken the age prediction, please safely ignore it.
+>`[1] "This looks like either 450k array or EPICv2 array data. If EPICv2, DunedinPACE will proceed with some missing probes. You may need to lower the >proportionOfProbesRequired.`
+>If you encounter an Error in `preprocessCore::normalize.quantiles.use.target`, please back to the section of [System requirements](System-requirements) >and follow the instruction on installing the preprocessCore Rpackage.
 
 
 
