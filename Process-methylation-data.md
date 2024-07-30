@@ -75,7 +75,8 @@ Please note that the first and second epigenetic clocks will only be calculated 
 >[!WARNING]
 >The warning message from DunedinPACE package won't broken the age prediction, please safely ignore it.
 >`[1] "This looks like either 450k array or EPICv2 array data. If EPICv2, DunedinPACE will proceed with some missing probes. You may need to lower the >proportionOfProbesRequired.`
->If you encounter an Error in `preprocessCore::normalize.quantiles.use.target`, please back to the section of [System requirements](System-requirements) >and follow the instruction on installing the preprocessCore Rpackage.
+>
+>If you encounter an Error in `preprocessCore::normalize.quantiles.use.target`, please back to the section of [System requirements](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/System-requirements#you-need-to-test-whether-the-preprocesscore-rpackage-multi-threading-works) and follow the instruction on installing the preprocessCore Rpackage.
 
 
 
