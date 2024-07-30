@@ -107,6 +107,12 @@ If `threading.ok()` returns TRUE, then you shouldn't have a problem. If it retur
 ```r
 BiocManager::install("preprocessCore", configure.args="--disable-threading", force=TRUE)
 ```
+If you still encounter the error about the `preprocessCore` and under the conda environment, please manually intsall it by following:
+```
+git clone https://github.com/bmbolstad/preprocessCore.git
+R CMD INSTALL --configure-args="--disable-threading" path/to/preprocessCore
+``` 
+
 
 #### You need to test whether R can find the path to your Rlibraries
 
