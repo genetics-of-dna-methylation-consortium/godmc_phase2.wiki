@@ -1,26 +1,18 @@
 # MODULE STATUS
 
-**Developer:** ADHD: Maria Soler & Natalia Llonga
+**Developer contacts:** ADHD: [Maria Soler](mailto:maria.soler@vhir.org) & [Natalia Llonga](mailto:natalia.llonga@vhir.org)
 
-**Developer:** AD and Psoriasis: Josine Min
+**Developer contact:** AD and Psoriasis: [Josine Min](mailto:josine.min@bristol.ac.uk)
 
 **Scripts status:** Ready
 
 **Prerequisite scripts:** _script 00, 01, 02, 03a-03d_
 
-**Data upload method:** Automatic upload to server
+**Data upload method:** Manual upload to GoogleDrive
 
 # PRS EWAS
 
 A PRS EWAS will be performed on a range of complex traits, although **you do not need any phenotypic data**. If you have cord blood samples, you don't need to run this script. 
-
-If your study has been part of any of the following GWAS meta-analyses, which has been used as the training data for the PRS calculations, it will not be included in the PRS analysis for that trait:
-
-1. _Demontis, D., Walters, G.B., Athanasiadis, G. et al. Genome-wide analyses of ADHD identify 27 risk loci, refine the genetic architecture and implicate several cognitive domains. Nat Genet 55, 198–208 (2023). [https://doi.org/10.1038/s41588-022-01285-8](https://doi.org/10.1038/s41588-022-01285-8)_
-
-2. _Budu-Aggrey A, Kilanowski A, Sobczyk MK et al. European and multi-ancestry genome-wide association meta-analysis of atopic dermatitis highlights importance of systemic immune regulation. Nature Comms, 14(1):6172 (2023) [https://doi.org/10.1038/s41467-023-41180-2](https://doi.org/10.1038/s41467-023-41180-2)_
-
-3. _Dand N, Stuart PE, Bowes J et al. GWAS meta-analysis of psoriasis identifies new susceptibility alleles impacting disease mechanisms and therapeutic targets. medRxiv 2023.10.04.23296543; [https://doi.org/10.1101/2023.10.04.23296543](https://doi.org/10.1101%2F2023.10.04.23296543)_
 
 Please run the following script to carry out the analyses:
 
@@ -31,9 +23,11 @@ Please run the following script to carry out the analyses:
 This script will loop through the different traits and for each trait it will:
 
 - Generate the PRS using the weights provided in the parameters file.
-- Standardise PRS to mean 0 and standard deviation of 1 and generate a histogram. When optional phenotype data are also provided additional plots will be generated to assess the relationship between the PRS and phenotypes provided.
+- Standardise PRS to mean 0 and standard deviation of 1 and generate a histogram. When optional phenotype data are also provided additional plots will be generated to assess the relationship between the PRS and phenotypes provided as a positive control.
 - For ADHD, run EWAS on untransformed methylation values adjusted for age, sex, cell counts, predicted smoking and genetic PCs, and relatedness for those studies with related individuals. A sensitivity analysis including also non-genetic methylation PCs will be implemented.
 - For AD and psoriasis, run EWAS on untransformed methylation values adjusted for age, sex, cell counts, predicted smoking and genetic PCs, and relatedness for those studies with related individuals. A sensitivity analysis including also non-genetic methylation PCs will be implemented.
+
+We are going to followup this analysis with [reverse gear Mendelian randomization](https://pubmed.ncbi.nlm.nih.gov/30692117/).
 
 Please note that the logfile may show the following error message:
 
@@ -44,4 +38,29 @@ Error in chol.default(K) :
 
 These errors are nothing to worry about. The function will simply omit these from the output and continue generating other outputs.  We have decided to retain the error messages to indicate that statistics for some associations may be missing from the report as the model failed to converge for some of the CpGs. 
 
-We are going to followup this analysis with [reverse gear Mendelian randomization](https://pubmed.ncbi.nlm.nih.gov/30692117/).
+# Check, compress and upload the results to GoogleDrive
+
+To check that everything has run successfully, please execute:
+
+```
+./check_upload.sh 09 check
+```
+
+To compress and encrypt the result files please run:
+
+```
+./check_upload.sh 09 upload
+```
+
+Note that here you will need to enter your encryption passphrase once for each of the traits analysed.
+
+At this point two compressed files would have been generated for each trait (`PRS_${trait}_${study_name}.tgz.gpg` and `PRS_${trait}_${study_name}.tgz.md5sum`) and saved in the results folder 09. 
+
+Please follow the steps below to upload these files into GoogleDrive:
+1.	Download them to your local machine first.
+2.	Then, upload them following this link: https://drive.google.com/drive/folders/1O6IYpJyLV2pu7AEy5sBvHN5aXBzsHV1S?usp=sharing
+3.	After that, please notify us by emailing [Maria Soler](mailto:maria.soler@vhir.org) & [Natalia Llonga](mailto:natalia.llonga@vhir.org) with the encryption passphrase.
+
+That is all! Thank you so much for completing the pipeline!
+
+
