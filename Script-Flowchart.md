@@ -106,9 +106,9 @@ flowchart TB
     01 --> 02a
     02a --> 02b
     02b --> 03a
-    03b --> 03c
+    03b --> 03b_aggregate
+    03b_aggregate --> 03c
     03c --> 03d
-    03d --> 03b_aggregate
     03e --> aggregate_adj2
     aggregate_adj2 --> 03f
     03f --> 03g
