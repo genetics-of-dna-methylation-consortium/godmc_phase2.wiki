@@ -40,6 +40,7 @@ flowchart TB
     subgraph processMethB["process methylation data"]
         direction TB
         03b("03b-methylation_adjustment1.sh ${meth_chunks}")
+        03b_aggregate("submission_scripts_template/godmc_03b_aggregate.sh")
         03c("03c-methylation_pcs.sh")
         03d("03d-non_genetic_methylation_pcs.sh")
     end
@@ -107,6 +108,7 @@ flowchart TB
     02b --> 03a
     03b --> 03c
     03c --> 03d
+    03d --> 03b_aggregate
     03e --> aggregate_adj2
     aggregate_adj2 --> 03f
     03f --> 03g
@@ -148,6 +150,7 @@ flowchart TB
     03c:::ready-green
     03b:::ready-green
     03d:::ready-green
+    03b_aggregate:::ready-green
     09:::ready-green
     03f:::ready-green
     03e:::ready-green
