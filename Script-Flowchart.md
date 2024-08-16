@@ -46,6 +46,7 @@ flowchart TB
     subgraph processMethC["process methylation data"]
         direction TB
         03e("03e-methylation_adjustment2.sh ${meth_chunks}")
+        aggregate_adj2("./resources/methylation/aggregate_adjustment2.sh")
         03f("03f-convert_methylation_format.sh")
         03g("03g-perform_positive_control.sh")
     end
@@ -106,7 +107,8 @@ flowchart TB
     02b --> 03a
     03b --> 03c
     03c --> 03d
-    03e --> 03f
+    03e --> aggregate_adj2
+    aggregate_adj2 --> 03f
     03f --> 03g
     04a --> 04b
     04b --> 04c
@@ -149,6 +151,7 @@ flowchart TB
     09:::ready-green
     03f:::ready-green
     03e:::ready-green
+    aggregate_adj2:::ready-green
     03g:::ready-green
     04a:::ready-green
     04b:::ready-green
