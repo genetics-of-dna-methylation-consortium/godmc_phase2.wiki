@@ -69,7 +69,7 @@ Open the file in a text editor, and change the entries for the following variabl
 
 - `methylation_array`: One of the following: 450k, epic, or epic2. Please note that names are case-sensitive.
 
-- `sorted_methylation`: please specify whether methylation has been obtained for sorted cell types or bulk tissue (yes if you have e.g DNA methylation from sorted cell types).
+- `sorted_methylation`: please specify whether methylation has been obtained for sorted cell types or bulk tissue (yes if you have e.g DNA methylation from sorted cell types. no if you don't).
 
 - `reference`: please specify 1000G or hrc. We have a strong preference for hrc. This is case-sensitive.
 
