@@ -22,7 +22,6 @@ install.packages("plyr")
 install.packages("Cairo")
 install.packages("plotrix")
 install.packages("EasyQC_9.2.tar.gz")
-install.packages("impute")
 install.packages("cluster")
 install.packages("RPMM")
 install.packages("tibble")
@@ -56,10 +55,11 @@ install.packages("remotes")
 Sys.setenv(R_REMOTES_NO_ERRORS_FROM_WARNINGS="true")
 remotes::install_github("perishky/ewaff")
 ```
-#### You need to install scoreInvHap from biocManager
+#### You need to install scoreInvHap and impute from biocManager
 ```r
 install.packages("BiocManager")
 BiocManager::install("scoreInvHap")
+BiocManager::install("impute")
 
 ```
 
