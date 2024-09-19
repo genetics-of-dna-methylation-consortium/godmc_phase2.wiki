@@ -129,21 +129,21 @@ quality_scores="${home_directory}/input_data/data.info"
 You do not need to provide cell counts proportions estimated from the DNA methylation data, as they will be predicted by the pipeline using the [Salas reference dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167998) using the [EpiDISH](https://github.com/sjczheng/EpiDISH) package. If your DNA methylation data were generated from a heterogeneous set of cell types (e.g. whole blood), then please set the following variables in the `config` file:
 
 ```
-cellcounts_required="yes"
+sorted_methylation="no"
 measured_cellcounts="NULL"
 ```
 
 If your DNA methylation data were generated from  a homogeneous cell type then set these to:
 
 ```
-cellcounts_required="no"
+sorted_methylation="yes"
 measured_cellcounts="NULL"
 ```
 
-If you have empirically measured cell counts available which can be used for comparison to the predicted cell counts for your methylation samples then set thes variables to:
+If you have empirically measured cell counts available which can be used for comparison to the predicted cell counts for your methylation samples then set these variables to:
 
 ```
-cellcounts_required="yes"
+sorted_methylation="no"
 measured_cellcounts="/path/to/measuredcellcounts.txt"
 ```
 
