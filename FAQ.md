@@ -16,6 +16,8 @@
 
 [Can other collaborators download my results?](Encryption)
 
+[Do I need to have chromosome X in my data?](chromosome-X)
+
 [I don't have rights to install any software myself can I still run the pipeline?](sudo-rights)
 
 
