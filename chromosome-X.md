@@ -1,0 +1,1 @@
+Ideally you contribute results for all chromosomes. We have a specific interest in chromosome X methylation (see module ). However we recognise that for some cohorts this is not always possible. If it is not possible to get access to chromosome X then you can't contribute to module.
