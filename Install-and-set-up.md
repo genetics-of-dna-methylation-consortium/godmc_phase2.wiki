@@ -121,7 +121,6 @@ where the first column is the SNP identifier (that matches the SNP identifiers i
 
 ```
 quality_scores="${home_directory}/input_data/data.info"
-quality_type="impute2"
 ```
 
 
