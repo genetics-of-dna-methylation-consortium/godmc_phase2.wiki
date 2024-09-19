@@ -155,6 +155,7 @@ IID mono tcell bcell eos neu baso
 2 0.23 0.81 0.21 0.02 0.41 0.02
 ```
 
+You don't need to have all cell counts from the example above in your file.
 Please note that we are not including data generated from cord blood samples at this time.
 
 ### Relatedness
