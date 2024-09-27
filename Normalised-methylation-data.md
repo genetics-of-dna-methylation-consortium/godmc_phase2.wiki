@@ -27,6 +27,7 @@ Regardless which normalisation method you use the following need to be adhered t
 
 - You should avoid spaces in your file name.
 - You should keep sites from chrX and chrY.
+- You should exclude the SNP probes with IDs that start with rsXXXX (65 on the 450K array and 59 on the EPIC array).
 - You should keep nonspecific binding probes, probes with SNPs in their sequence, multimapping probes. We will filter out these probes at the end.
 - Underscores should not be used in the sample IDs.
 - The pipeline removes outliers with the Tukey method in the processing methylation module so you shouldn't have NAs in your methylation dataset.
