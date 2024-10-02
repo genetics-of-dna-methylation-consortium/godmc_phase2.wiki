@@ -195,6 +195,13 @@ In order to run step 6, run the following:
 ```
 This should take roughly the same amount of time as the `03b-methylation_adjustment1.sh` script on unrelated data. Again, it can be split across multiple nodes on a cluster, see [here](Running-script-3b-and-3e-on-a-cluster) for instructions. The adjustment 2 of sex chromosomes will only be performed when the ${meth_chunks} is 1 because of the much smaller number of CpGs on sex chromosomes.
 
+**IMPORTANT**
+
+If none of your methylation PC of a certain dataset is non-genetic PCs. Here is what the pipeline does -
+Take ```untransformed_methylation_adjusted.RData``` as an example
+* 03e and aggregate_adjustment2.sh scripts will skip the PC adjustment and aggregation step for this dataset. 
+* ```untransformed_methylation_adjusted.RData``` will be copied to ```untransformed_methylation_adjusted_pcs.RData```
+
 ## Scripts 03f-03g - Perform positive control 
 We use CpG "cg07959070" as a positive control CpG which is supposed to give a cis-mQTL signal on chromosome 22. 
 
