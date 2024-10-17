@@ -30,6 +30,14 @@ conda activate hase_py2
 
 ### Convert to HASE format
 We need to generate the correct format for the MeQTL analysis software (HASE). To convert PLINK to HASE format you need to run the following script from your home directory:
+
+We first run a check
+```
+nX=`grep ^X ${bfile}.bim |wc -l`
+echo $nX 
+```
+If this gives you a number larger then zero then please contact us.
+
 ``` 
     ./04a-convert_snp_format.sh
 ```
