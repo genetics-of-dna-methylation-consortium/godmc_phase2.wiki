@@ -59,12 +59,14 @@ find . -type f -exec grep -L "Successfully adjusting covariates" {} +
 ```
 and then resubmit the failed job by running 
 ```
+source config
 cd $home_directory
 ./03b-methylation_adjustment1.sh ${failed_task_id}
 ```
 After these jobs have completed, assuming there have been no errors, there will be multiple `.RData` files. You can check this by going to the godmc_phase2 directory and type
 
 ```
+source config
 cd $home_directory
 ls ./processed_data/methylation_data/untransformed_methylation_adjusted.[0-9]* |wc -l
 ls ./processed_data/methylation_data/untransformed_methylation_adjusted.Male.chrX.[0-9]* |wc -l
