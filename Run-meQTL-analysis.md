@@ -33,6 +33,7 @@ We need to generate the correct format for the MeQTL analysis software (HASE). T
 
 We first run a check
 ```
+source config
 nX=`grep ^X ${bfile}.bim |wc -l`
 echo $nX 
 ```
@@ -68,6 +69,7 @@ Next we will map the files to the HRC reference file.
 This will generate the following files:
 
 ```
+source config
 ls -l ${hase_mapping}
 ```
 
