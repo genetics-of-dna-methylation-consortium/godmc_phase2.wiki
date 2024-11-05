@@ -184,6 +184,7 @@ and check the failed jobs by running
 ```
 and then resubmit the failed job by running 
 ```
+source config
 cd $home_directory
     ./03e-methylation_adjustment2.sh ${failed_task_id}
 ```
