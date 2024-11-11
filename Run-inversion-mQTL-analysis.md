@@ -22,7 +22,7 @@ The first phase will have two steps:
 
 ### Inclusion criteria 
 
-All cohorts are welcome to run this analysis.
+All cohorts are welcome to run this analysis. We are interested in both 450K and EPIC arrays.
 
 ### Status
 
