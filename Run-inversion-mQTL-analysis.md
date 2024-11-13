@@ -90,7 +90,54 @@ This should tell you that `Section 08 has been successfully completed!`. Now ple
 
 It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 08.
 
+Some cohorts have reported that they have received the following error: 
+
+```
+$ ./check_upload.sh 08 upload     
+Already up to date.
+-----------------------------------------------
+
+Using config located at: ./config
+
+-----------------------------------------------
+
+Checking log files for 08
+Version required: 1.0.0
+Version used: 1.0.0
+Correct script version
+08a-genotypeInversion completed successfully.
+Version required: 1.0.0
+Version used: 1.0.0
+Correct script version
+08b-inversionmeQTL.sh completed successfully.
+
+Checking results for 08
+Bad inversions file present
+Inversion frequency file present
+inversionmeQTL statistics file present
+
+Section 08 has been successfully completed!
+
+Enter SFTP password: Host key verification failed.
+```
+
+This error can appear the first time you try to connect to the UNAV sftp. You need to confirm that you trust the connection to our server. To solve this issue, please, run the following command:
+
+```
+sftp -P 22 -oBatchMode=no -b - godmc-pub-bristol@ftp.unav.es:/usr/local/etc2/ftp/godmc/pub/bristol
+```
+Then, you will be asked to enter your password. After that, the following message will appear:
+```
+The authenticity of host '[ftp.unav.es](http://ftp.unav.es/) (159.237.13.49)' can't be established.
+ECDSA key fingerprint is SHA256:RvWE+l5n76bikvRrLXp7gGRfaYt9LaYRiTLyw3VM6zA.
+ECDSA key fingerprint is MD5:ad:69:88:c6:e2:eb:7b:5a:7d:ec:9f:21:cf:07:71:67.
+Are you sure you want to continue connecting (yes/no)?
+```
+
+Answer yes and exit the sftp. The command `./check_upload.sh 08 upload` should now work.
+
 Note: In this section, you will have to introduce two passwords: the UNAV sftp password and the encryption password. Notice that the encryption password is the same password you used for the previous steps, while the UNAV sftp password will only be used for this analysis. 
+
 
 
 ## Phase 2
