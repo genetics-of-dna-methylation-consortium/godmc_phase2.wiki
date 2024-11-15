@@ -104,26 +104,23 @@ To do this simply run
 This script should run very quickly (e.g. less than 5 minutes for 100 individuals and 6 min on ~1800 samples), and generate the necessary files in the `processed_data/methylation_data` folder.
 
 >[!IMPORTANT]
-> Please check the following graphs:
-**IMPORTANT** Please check the following graphs:
-- `results/03/smoking_prediction.pdf` - shows smoking predictor distribution.
-- `results/03/age_prediction.pdf` - shows correlation between predicted and actual ages.
-- `results/03/age_prediction_correlation.png` - shows the correlations among every predicted age, age acceleration residuals, and chronological age.
-- `results/03/cellcounts_plot.pdf` - shows cell count distributions. Please note that there maybe zeros in the cell counts (CD8T and eosinophils) so the transformations don't look great. Please note we are not running a GWAS on eosinophils but only use the untransformed eosinophils as a covariate in the analysis.
-- `results/03/cor_plot.pdf` - shows correlation between directly measured cell counts and predicted cell counts.
-
-Please also check the following files with descriptives.
-- `results/03/age_prediction_stats.csv` - records the statistical values for each clock and their age acceleration modules.
-- `results/03/age_prediction_stats_corrsd.csv` - contains the correlation value and standard deviation for each pair of comparisons as depicted in the `results/03/age_prediction_correlation.png`.
-- `results/03/cellcounts_summary.txt` - comprises descriptives for each cell type proportion
-- `results/03/methylation_summary.RData` - comprises methylation means and outliers for each CpG site
-- `results/03/cohort_descriptives_commonids.RData` - comprises number of individuals, SNPs, CpGs, males/females and mean age
-
-Please also check the log file. The last sentence should say `Successfully created methylation-related variables`
-- `results/03/logs_a/log.txt`
-
-The script also generates a covariate file which you can see here 
-`head ${covariates_combined}.txt`
+> **Please check the following graphs:**
+> - `results/03/smoking_prediction.pdf` - shows smoking predictor distribution.
+> - `results/03/age_prediction.pdf` - shows correlation between predicted and actual ages.
+> - `results/03/age_prediction_correlation.png` - shows the correlations among every predicted age, age acceleration residuals, and chronological age.
+> - `results/03/cellcounts_plot.pdf` - shows cell count distributions. Please note that there maybe zeros in the cell counts (CD8T and eosinophils) so the transformations don't look great. Please note we are not running a GWAS on eosinophils but only use the untransformed eosinophils as a covariate in the analysis.
+> - `results/03/cor_plot.pdf` - shows correlation between directly measured cell counts and predicted cell counts.
+>
+> **Please also check the following files with descriptives:**
+> - `results/03/age_prediction_stats.csv` - records the statistical values for each clock and their age acceleration modules.
+> - `results/03/age_prediction_stats_corrsd.csv` - contains the correlation value and standard deviation for each pair of comparisons as depicted in the `results/03/age_prediction_correlation.png`.
+> - `results/03/cellcounts_summary.txt` - comprises descriptives for each cell type proportion
+> - `results/03/methylation_summary.RData` - comprises methylation means and outliers for each CpG site
+> - `results/03/cohort_descriptives_commonids.RData` - comprises number of individuals, SNPs, CpGs, males/females and mean age
+>
+> **Please also check the log file:** 
+> - `results/03/logs_a/log.txt` - The last sentence should say `Successfully created methylation-related variables`
+> - The script also generates a covariate file which you can see here `head ${covariates_combined}.txt`
 
 ## Scripts 03b-03e - Adjustment of methylation values 
 
@@ -197,12 +194,12 @@ In order to run step 6, run the following:
 ```
 This should take roughly the same amount of time as the `03b-methylation_adjustment1.sh` script on unrelated data. Again, it can be split across multiple nodes on a cluster, see [here](Running-script-3b-and-3e-on-a-cluster) for instructions. The adjustment 2 of sex chromosomes will only be performed when the ${meth_chunks} is 1 because of the much smaller number of CpGs on sex chromosomes.
 
-**IMPORTANT**
 
-If none of your methylation PC of a certain dataset is non-genetic PCs. Here is what the pipeline does -
+>[!IMPORTANT]
+> If none of your methylation PC of a certain dataset is non-genetic PCs. Here is what the pipeline does -
 Take ```untransformed_methylation_adjusted.RData``` as an example
-* 03e and aggregate_adjustment2.sh scripts will skip the PC adjustment and aggregation step for this dataset. 
-* ```untransformed_methylation_adjusted.RData``` will be copied to ```untransformed_methylation_adjusted_pcs.RData```
+> * 03e and aggregate_adjustment2.sh scripts will skip the PC adjustment and aggregation step for this dataset. 
+> * ```untransformed_methylation_adjusted.RData``` will be copied to ```untransformed_methylation_adjusted_pcs.RData```
 
 ## Scripts 03f-03g - Perform positive control 
 We use CpG "cg07959070" as a positive control CpG which is supposed to give a cis-mQTL signal on chromosome 22. 
@@ -218,9 +215,12 @@ Finally we run one CpG GWA as a positive control as a final check and generate p
     ./03g-perform_positive_control.sh
 ```
 
-**IMPORTANT please check**
-- `cg07959070` should give a signal on chromosome 22 as this cis methQTL was found in at least 3 cohorts (`p<1e-8`, index SNP `chr22:50053871:SNP`) and is profiled on 450k, EPIC and EPIC v2 arrays. This CpG survives stringent probe filtering based on Price et al, Chen et al and Naeem et al and no 1000 Genomes SNP was found in the probe sequence or CpG site. Obviously the strength of the association will depend on the sample size of your cohort and is currently set to a pvalue of 0.001.
-- In addition this GWA is used to check the lambda (inflation statistic) of your data. Please check the qqplots and lambdas (./results/03/) `positive_control_pcadjusted_interaction_cg07959070_qqplot.png` and `positive_control_pcadjusted_standard_cg07959070_qqplot.png`  in the results section. The difference between the two plots is the adjustment for methylation pcs. It is important to check lambda here before going on and any lambda above 1.08 is worrying. In general for a standard GWA you would expect to see a lambda below 1.08.
+>[!IMPORTANT]
+> **Please check**
+> - `cg07959070` should give a signal on chromosome 22 as this cis methQTL was found in at least 3 cohorts (`p<1e-8`, index SNP `chr22:50053871:SNP`) and is profiled on 450k, EPIC and EPIC v2 arrays. This CpG survives stringent probe filtering based on Price et al, Chen et al and Naeem et al and no 1000 Genomes SNP was found in the probe sequence or CpG site. Obviously the strength of the association will depend on the sample size of your cohort and is currently set to a pvalue of 0.001.
+> - In addition this GWA is used to check the lambda (inflation statistic) of your data. Please check the qqplots and lambdas (./results/03/) `positive_control_pcadjusted_interaction_cg07959070_qqplot.png` and `positive_control_pcadjusted_standard_cg07959070_qqplot.png`  in the results section. The difference between the two plots is the adjustment for methylation pcs. It is important to check lambda here before going on and any lambda above 1.08 is worrying. In general for a standard GWA you would expect to see a lambda below 1.08.
+
+
 
 ### Upload the results
 
