@@ -103,6 +103,8 @@ To do this simply run
 
 This script should run very quickly (e.g. less than 5 minutes for 100 individuals and 6 min on ~1800 samples), and generate the necessary files in the `processed_data/methylation_data` folder.
 
+>[!IMPORTANT]
+> Please check the following graphs:
 **IMPORTANT** Please check the following graphs:
 - `results/03/smoking_prediction.pdf` - shows smoking predictor distribution.
 - `results/03/age_prediction.pdf` - shows correlation between predicted and actual ages.
