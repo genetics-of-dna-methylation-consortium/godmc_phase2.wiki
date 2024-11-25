@@ -78,7 +78,8 @@ ls ./processed_data/methylation_data/transformed_methylation_adjusted.Male.chrY.
 ls ./processed_data/methylation_data/transformed_methylation_adjusted.Female.chrX.[0-9]* |wc -l
 ```
 
-Please note that `Male.chrX`, `Male.chrY`, or `Female.chrX` RData files won't be generated if you have a full female/male dataset. Please also note that we would expect 100 `untransformed_methylation_adjusted.[0-9]*` and 100 `transformed_methylation_adjusted.[0-9]*` RData files. If any DNAm subsets only have chrX or chrY CpGs, (un)transformed_methylation_adjusted.[0-9]*Rdata (including autosomal CpGs) won’t be generated but (un)transformed_methylation_adjusted.Male.chrX.[0-9]*Rdata (including sex chr CpGs) will be generated. This situation is more likely to occur with 450K data—fewer CpGs in each DNAm subset lead to a higher probability of all-sex chr CpGs.
+Please note that `Male.chrX`, `Male.chrY`, or `Female.chrX` RData files won't be generated if you have a full female/male dataset. Please also note that we would expect 100 `untransformed_methylation_adjusted.[0-9]*` and 100 `transformed_methylation_adjusted.[0-9]*` RData files. 
+If any DNAm subsets only have chrX or chrY CpGs, `(un)transformed_methylation_adjusted.[0-9]*Rdata` (including autosomal CpGs) won’t be generated but `(un)transformed_methylation_adjusted.Female.chrX.[0-9]*Rdata; (un)transformed_methylation_adjusted.Male.chrX.[0-9]*Rdata, and (un)transformed_methylation_adjusted.Male.chrY.[0-9]*Rdata` (including sex chr CpGs) will be generated. This situation is more likely to occur with 450K data—fewer CpGs in each DNAm subset lead to a higher probability of all-sex chr CpGs.
  
 The next step is to combine the `RData` files in a single file. An example of how a submission script, e.g. `godmc_03b_aggregate.sh` for our cluster would be written is as follows:
 
