@@ -90,6 +90,8 @@ This should tell you that `Section 08 has been successfully completed!`. Now ple
 
 It will make sure everything looks correct and connect to the sftp server. Results from section 08 will be uploaded to UNAV server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 08.
 
+NOTE: This module requires `sshpass` to upload the results to the UNAV server.
+
 Some cohorts have reported that they have received the following error: 
 
 ```
