@@ -28,9 +28,9 @@
 14. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
 
 ### Under development
-`5.` [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
-`6.` [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
-`12.` [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
-`13.` [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
+5. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
+6. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
+12. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
+13. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
 
 [Instructions for developers](Instructions-for-developers)
