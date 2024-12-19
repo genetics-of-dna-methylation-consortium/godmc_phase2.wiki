@@ -15,21 +15,21 @@
 
 ### The pipeline modules (ready)
 
-0\. [Set up folders](Set-up-folders)
+0\.  [Set up folders](Set-up-folders)
 <br>
-1\. [Check data](Check-data)
+1\.  [Check data](Check-data)
 <br> 
-2\. [Process SNP data](Process-SNP-data)
+2\.  [Process SNP data](Process-SNP-data)
 <br> 
-3\. [Process methylation data](Process-methylation-data)
+3\.  [Process methylation data](Process-methylation-data)
 <br> 
-4\. [Run meQTL analysis](Run-meQTL-analysis)
+4\.  [Run meQTL analysis](Run-meQTL-analysis)
 <br> 
-7\. [Run variance meQTL analysis](Run-variance-meQTL-analysis)
+7\.  [Run variance meQTL analysis](Run-variance-meQTL-analysis)
 <br>
-8\. [Run inversion meQTL analysis](Run-inversion-mQTL-analysis)
+8\.  [Run inversion meQTL analysis](Run-inversion-mQTL-analysis)
 <br>
-9\. [Run PRS EWAS](Run-PRS-EWAS)
+9\.  [Run PRS EWAS](Run-PRS-EWAS)
 <br>
 10\. [Run GWAS of age acceleration](Run-GWAS-of-age-acceleration)
 <br>
