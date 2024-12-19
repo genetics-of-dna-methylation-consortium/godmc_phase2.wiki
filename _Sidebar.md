@@ -14,7 +14,7 @@
 - [Install and set up](Install-and-set-up)
 
 ### The pipeline modules (ready)
-
+- [Pipeline Overview](Analyst-Quick-Start-Guide-to-Pipeline)
 0\.  [Set up folders](Set-up-folders)
 <br>
 1\.  [Check data](Check-data)
