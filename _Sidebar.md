@@ -16,20 +16,20 @@
 ### The pipeline modules
 
 0. [Set up folders](Set-up-folders)
-01. [Check data](Check-data)
-02. [Process SNP data](Process-SNP-data)
-03. [Process methylation data](Process-methylation-data)
-04. [Run meQTL analysis](Run-meQTL-analysis)
-07. [Run variance meQTL analysis](Run-variance-meQTL-analysis)
-08. [Run inversion meQTL analysis](Run-inversion-mQTL-analysis)
-09. [Run PRS EWAS](Run-PRS-EWAS)
+1. [Check data](Check-data)
+2. [Process SNP data](Process-SNP-data)
+3. [Process methylation data](Process-methylation-data)
+4. [Run meQTL analysis](Run-meQTL-analysis)
+7. [Run variance meQTL analysis](Run-variance-meQTL-analysis)
+8. [Run inversion meQTL analysis](Run-inversion-mQTL-analysis)
+9. [Run PRS EWAS](Run-PRS-EWAS)
 10. [Run GWAS of age acceleration](Run-GWAS-of-age-acceleration)
 11. [Run GWAS of smoking](Run-GWAS-of-smoking)
 14. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
 
 ### Under development
-05. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
-06. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
+5. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
+6. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
 12. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 13. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
 
