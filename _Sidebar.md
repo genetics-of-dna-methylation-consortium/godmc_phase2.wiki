@@ -29,6 +29,6 @@
 11. [Run GWAS of smoking](Run-GWAS-of-smoking)
 12. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 13. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
-14. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
+14. [Run GWAS of the imprinted gene nc886 ready](Run-GWAS-of-the-imprinted-gene-nc886)
 
 [Instructions for developers](Instructions-for-developers)
