@@ -68,5 +68,12 @@ This should tell you that `Section 14 has been successfully completed!`. Now ple
 
 It will make sure everything looks correct and connect to the sftp server. Results from section 14 will be uploaded to CSC's allas server. You have received your upload password during the [install and set up](Install-and-set-up) phase. Once you have entered your password it will upload the results files from section 14.
 
+### NOTE
+The server throws the following error message, though it still uploads results normally. If you get the same message, feel free to ignore it. However, please contact us if it is a different error. 
+
+`<s:exception>Internal Server Error</s:exception>
+<s:message>
+The server was unable to complete your request. If this happens again, please send the technical details below to the server administrator. More details can be found in the server log. </s:message>`
+
 Note: In this section, you will have to introduce two passwords: the CSC's allas sftp password and the encryption password. Notice that the encryption password is the same password you used for the previous steps, while the CSC's allas sftp password will only be used for this analysis. 
 
