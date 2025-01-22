@@ -110,7 +110,7 @@ done
 ```
 
 Note:
-- Running time for each array job is ~1-2 hours with 500 samples.
+- Running time for each job is ~1-2 hours with 500 samples.
 - The total storage of summary statistics is expected to be <200G per cohort.
 - There is a difference in the OSCA `cis-wind` option in the 07b script. The BF method (`-cis-wind 2000`) was implemented with the old OSCA version and the `-cis-wind` option represents `kb`. For the SVLM/DRM methods (`-cis-wind 2000000`) we use a more recent OSCA version where the `-cis-wind` option represents `bp`. 
 
