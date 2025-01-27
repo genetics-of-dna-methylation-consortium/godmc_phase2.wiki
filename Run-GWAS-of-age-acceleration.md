@@ -10,9 +10,9 @@
 
 # GWAS of age acceleration
 
-We will perform a number of genome-wide association anlayses of biological age biomarkers where epigenetic clocks are used to derive measures of biological aging. We have selected three epigenetic clocks to use as proxies for biological again: Horvath’s clock, Levine’s clock, and DunedinPACE clock. We have selected one example of each generation of epigenetic clock. Given the vast number of clocks available this could have been a never eneding list so we have made apractical decision to limit the quantity of data we generate. 
+We will perform a number of genome-wide association anlayses of biological age biomarkers where epigenetic clocks are used to derive measures of biological aging. We have selected three epigenetic clocks to use as proxies for biological again: Horvath’s clock, Levine’s clock, and DunedinPACE clock. We have selected one example of each generation of epigenetic clock. Given the vast number of clocks available, this could have been a never ending list so we have made a practical decision to limit the quantity of data we generate. 
 
-Generation of the biological aging measures will be performed by the pipeline. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` before you run the following script.
+Generation of the biological aging measures will be performed by the pipeline. Please make sure you've run the `./01-check_data.sh`, `./02-snp_data.sh` and `./03a-methylation_variables.sh` before you run the following script. For each cohort with sample size less than 1000, this script will take 10-30min to finish. 
 
 To initiate the analyses, execute the following script:
 
@@ -27,6 +27,7 @@ The script will systematically process each phenotype, performing the following 
 1. Compute a sparse genetic relationship matrix (GRM) for autosome.
 2. Execute fastGWA.
 3. Generate Manhattan plots, QQ-plots based on the GWAS result.
+4. There will be two sets of GWAS results. One is `${section_10_dir}/${clock_name}.fastGWA` and another one is `${section_10_dir}/${clock_name}_PCA.fastGWA`. 
 
 
 Please check the following graphs:
