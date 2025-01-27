@@ -9,9 +9,9 @@
 **Data upload method:** Manual upload to GoogleDrive
 
 # Run GWAS of smoking exposure
-A Genome-Wide Association Study (GWAS) will also be conducted for smoking using a DNA methylation derived phenotype for smoking exposure.
+A Genome-Wide Association Study (GWAS) will also be conducted for smoking using a DNA methylation-derived phenotype for smoking exposure.
 
-Smoking score will be estimated from the DNA methylation data that captures cumulative expsoure to smoking and used as a phenotypein a GWAS. Analyses will be adjusted for cell composition, sex and age where these covariates vary across your sample. Please make sure you've run the `01-check_data.sh`, `02-snp_data.sh` and `03a-methylation_variables.sh` and `10a-gwas_aar.sh` and `10b-heritability_aar.sh` before you run the following scripts.
+The smoking score will be estimated from the DNA methylation data that captures cumulative exposure to smoking and used as a phenotype in a GWAS. Analyses will be adjusted for cell composition, sex and age where these covariates vary across your sample. Please make sure you've run the `01-check_data.sh`, `02-snp_data.sh` and `03a-methylation_variables.sh` and `10a-gwas_aar.sh` and `10b-heritability_aar.sh` before you run the following scripts. This script might take 5-10 minutes to complete for a cohort with a sample size < 1000.
 
 To run the GWAS, run the following script:
 ```
@@ -27,7 +27,7 @@ The script will:
 
 Please check the following graphs:
 
-1. `results/11/gwas_smoking_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the manhatten plot did contains data points. Here is the example:
+1. `results/11/gwas_smoking_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the Manhatten plot contains data points. Here is an example:
 
 <p align="center">
   <img width="1000" height="225" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/540d528a-902c-4f0b-b393-529abc36f731">
