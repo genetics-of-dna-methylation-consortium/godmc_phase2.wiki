@@ -52,9 +52,9 @@ Since the SNP heritability measures the proportion of phenotypic variance expla
 
 To initiate the analyses, execute the following script:
 ```
-./10b-heritability_aar.sh
+./10b-heritability_aar.sh -c /path/to/your/config/file
 ```
-For each phenotype, the result will be saved in the .hsq file under the `results/10` folder.
+For each phenotype, the result will be saved in the .hsq file under the `results/10` folder. The script will take < 1 min.
 More details about .hsq file can be found in [GCTA](https://yanglab.westlake.edu.cn/software/gcta/#GREMLanalysis).
 
 In the .hsp file, there are 10 parameters:
