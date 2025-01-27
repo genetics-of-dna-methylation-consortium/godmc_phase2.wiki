@@ -15,7 +15,7 @@ The smoking score will be estimated from the DNA methylation data that captures 
 
 To run the GWAS, run the following script:
 ```
-./11a-gwas_smoking.sh
+./11a-gwas_smoking.sh -c /path/to/your/config/file
 ```
 
 The script will:
@@ -42,11 +42,11 @@ Please check the following graphs:
 
 
 # Heritability of smoking exposure
-Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes.
+Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes. The script will take < 30s.
 
 To run the heritability analyses, execute the following script:
 ```
-./11b-heritability_smoking.sh
+./11b-heritability_smoking.sh -c /path/to/your/config/file
 ```
 For each phenotype, the result will be saved in the .hsq file under the `results/11` folder. More details about .hsq file can be found in [GCTA](https://yanglab.westlake.edu.cn/software/gcta/#GREMLanalysis).
 
