@@ -73,7 +73,7 @@ Here is the example:
 To check that everything ran successfully and compress all the output files from 10 and 11, please run:
 
 ```
-./11c-check_compress_data.sh
+./11c-check_compress_data.sh -c /path/to/your/config/file
 ```
 
 This indicates that two compressed files, namely `AgeSmokGWAS_${study_name}.tgz.md5sum` and `AgeSmokGWAS_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
