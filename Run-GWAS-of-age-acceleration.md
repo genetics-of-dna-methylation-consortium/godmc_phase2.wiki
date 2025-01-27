@@ -17,7 +17,7 @@ Generation of the biological aging measures will be performed by the pipeline. P
 To initiate the analyses, execute the following script:
 
 ```
-./10a-gwas_aar.sh
+./10a-gwas_aar.sh -c /path/to/your/config/file
 ```
 
 In cohorts where age is a variable phenotype, there will be a total of six estimated "age acceleration" measures (two for each clock). These will be treated as phenotypes in separate GWAS. GCTA will be utilized for fastGWA computations.
