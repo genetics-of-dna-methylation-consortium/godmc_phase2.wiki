@@ -25,6 +25,8 @@ In phase 2, we will send a list of SNP-CpG pairs and scripts to each cohort (scr
 ## Analysis
 We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/osca/#Overview)) for this analysis.
 
+**We highly recommend cohorts setting `genetic_chunk` in config file to a small number, eg. 100 (default is 1000) to save their running time for module 07. If you need to change genetic_chunk, please rerun 02b and then run module 07. Please contact [Xiaopu Zhang](xiaopu.1.zhang@kcl.ac.uk) if you have any concerns.**
+
 ## Description on vmeQTL scripts
 
 ### 07a-vmeQTL_data_preparation.sh
