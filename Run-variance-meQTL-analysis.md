@@ -25,7 +25,7 @@ In phase 2, we will send a list of SNP-CpG pairs and scripts to each cohort (scr
 ## Analysis
 We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/osca/#Overview)) for this analysis.
 
-**We highly recommend cohorts setting `genetic_chunks` in config file to a small number, eg. 100 (default is 1000) to save their running time for module 07, because the number of array jobs is in proportion of genetic_chunks**
+**We highly recommend cohorts change setting `genetic_chunks` in config file to a small number, eg. 100 (default is 1000) to save their running time for module 07, because the number of array jobs is in the proportion of genetic_chunks**
 
 **If you need to change `genetic_chunks` here, please rerun 02b (takes ~2min) and then run module 07.**
 
