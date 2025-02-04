@@ -27,7 +27,8 @@ We will use a new version of ([OSCA](https://yanglab.westlake.edu.cn/software/os
 
 **We highly recommend cohorts setting `genetic_chunks` in config file to a small number, eg. 100 (default is 1000) to save their running time for module 07, because the number of array jobs is in proportion of genetic_chunks**
 
-**If you need to change `genetic_chunks` here, please rerun 02b and then run module 07.**
+**If you need to change `genetic_chunks` here, please rerun 02b (takes ~2min) and then run module 07.**
+
 
 **Please contact [Xiaopu Zhang](xiaopu.1.zhang@kcl.ac.uk) if you have any doubts before running.**
 
@@ -119,6 +120,7 @@ Note:
 - Running time for each job is ~1-2 hours with 500 samples.
 - The total storage of summary statistics is expected to be <200G per cohort.
 - There is a difference in the OSCA `cis-wind` option in the 07b script. The BF method (`-cis-wind 2000`) was implemented with the old OSCA version and the `-cis-wind` option represents `kb`. For the SVLM/DRM methods (`-cis-wind 2000000`) we use a more recent OSCA version where the `-cis-wind` option represents `bp`. 
+**Please contact [Xiaopu Zhang](xiaopu.1.zhang@kcl.ac.uk) if your 07b did not finish within 2 days!**
 
 ### 07c-run_cis_vmeQTL.sh
 We will use the 07c script to check whether all 07b jobs have successfully run and to resubmit failed jobs.
