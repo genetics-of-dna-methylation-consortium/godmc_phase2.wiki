@@ -100,12 +100,14 @@ covariates="${home_directory}/input_data/covariates.txt"
 ```
 
 Note that for the PRS analyses, phenotype files for each trait are set to NULL by default since they are optional; please add a path in the config file to your file only when you have the relevant information available. PRS covariate files are also set to NULL for traits that do not require additional covariates (e.g. ADHD).
+ADHD refers to Attention deficit hyperactivity disorder; AD refers to atopic dermatitis; Both Psoriasis and PsoriasisNOHLA refer to Psoriasis.
 
 ```
-covariates_ADHD="NULL"
 phenotypes_ADHD="NULL"
+phenotypes_AD="NULL"
+phenotypes_Psoriasis="NULL"
+phenotypes_PsoriasisNOHLA="NULL"
 ```
-
 
 #### Imputation quality
 
