@@ -39,6 +39,7 @@ install.packages("ggpubr")
 install.packages("parallel")
 install.packages("ggrepel")
 install.packages("magrittr")
+install.packages("R.utils")
 ```
 
 #### Please install EpiDISH and DunedinPACE from GitHub and not from bioconductor.
