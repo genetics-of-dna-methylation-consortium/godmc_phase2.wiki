@@ -8,6 +8,8 @@
 
 [What if I have a dataset with both 450k and EPIC?](Studies-with-both-450k-and-EPIC)
 
+[What if I have a dataset with both EPICv1 and EPICv2?](Studies-with-both-EPICv1-and-EPICv2)
+
 [What if I have a dataset with a case control design?](Case-control-studies)
 
 [What if I have a dataset where DNA methylation has been measured at multiple timepoints?](Longitudinal-studies)
