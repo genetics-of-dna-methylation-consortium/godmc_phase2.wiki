@@ -51,6 +51,7 @@ Note:
 After running 07a, please check if you have plink format genetic data tabfiles here:
 
 ```
+source config
 ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.bed
 ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.bim
 ls ${home_directory}/processed_data/genetic_data/tabfile/data.tab.*.fam
