@@ -133,7 +133,7 @@ bash ./07c-check_vmeQTL_results.sh drm
 bash ./07c-check_vmeQTL_results.sh svlm
 ```
 
-Please rerun 07c after all resubmitted jobs are finished to ensure you got output 
+Please rerun 07c after all resubmitted jobs are finished to ensure you got output for all chunk jobs
 ```
 using BF method to detect vmeQTLs of genetic chunk:[1-100] and chr: [1-22] is successful
 using drm method to detect vmeQTLs of genetic chunk:[1-100] and chr: [1-22] is successful
@@ -142,7 +142,7 @@ using svlm method to detect vmeQTLs of genetic chunk:[1-100] and chr: [1-22] is 
 
 ### 07d-tar_results.sh
 
-We will use `07d-tar_results.sh` for tarring the results file. Results of each chromosome will be tarred separately. Please submit this scripts in parallel of all chromosomes or use scripts submission_scripts_template/godmc_07c_template.sh directly.
+We will use `07d-tar_results.sh` for tarring the results file. Results of each chromosome will be tarred separately. Please submit this scripts in parallel of all chromosomes or use scripts submission_scripts_template/godmc_07d_template.sh directly.
 
 ```
 sbatch ./07d-tar_results.sh [1-22]
