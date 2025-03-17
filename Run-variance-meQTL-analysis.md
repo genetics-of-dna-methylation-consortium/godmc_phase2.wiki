@@ -135,17 +135,17 @@ bash ./07c-check_vmeQTL_results.sh svlm
 
 Please rerun 07c after all resubmitted jobs are finished to ensure you got output 
 ```
-using BF method to detect vmeQTLs is successful
-using drm method to detect vmeQTLs is successful
-using svlm method to detect vmeQTLs is successful
+using BF method to detect vmeQTLs of genetic chunk:[1-100] and chr: [1-22] is successful
+using drm method to detect vmeQTLs of genetic chunk:[1-100] and chr: [1-22] is successful
+using svlm method to detect vmeQTLs of genetic chunk:[1-100] and chr: [1-22] is successful
 ```
 
 ### 07d-tar_results.sh
 
-We will use `07d-tar_results.sh` for tarring the results file.
+We will use `07d-tar_results.sh` for tarring the results file. Results of each chromosome will be tarred separately. Please submit this scripts in parallel of all chromosomes or use scripts submission_scripts_template/godmc_07c_template.sh directly.
 
 ```
-./07d-tar_results.sh
+sbatch ./07d-tar_results.sh [1-22]
 ```
 
 All required scripts are finished here. Thanks for your efforts!
@@ -164,10 +164,11 @@ This should tell you that `Section 07 has been successfully completed!`. Now ple
 cd results/07
 ```
 
-Now please go back to the godmc_phase2 directory and upload the results like this:
+Now please go back to the godmc_phase2 directory and upload the results like this: 
 
 ```
 ./check_upload.sh 07 upload
 ```
 
+Please note it may take around 1-2 hours to upload the 07 module results
 It will make sure everything looks correct and connect to the sftp server. It will request your password (this should have been provided to you along with your username). Once you have entered your password it will upload the results files from `section 07`.
