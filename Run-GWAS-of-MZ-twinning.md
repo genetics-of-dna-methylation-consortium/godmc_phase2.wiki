@@ -10,7 +10,7 @@
 
 # Run GWAS of a DNA methylation signature of monozygotic twinning
 A Genome-Wide Association Study (GWAS) will be conducted using a DNA methylation-derived phenotype for monozygotic (MZ) twinning (https://www.nature.com/articles/s41467-021-25583-7). We hypothesize that this DNA methylation score might also be elevated in individuals with a vanished MZ twin or a propensity to MZ twinning, and aid in the detection of genetic variants associated with MZ twinning. Analyses will be adjusted for the first 10 Principal Components (PCs) derived from the genotype data. Please make sure you've run the `01-check_data.sh` and `02-snp_data.sh` before you run the following scripts. This script might take 5-10 minutes to complete for a cohort with a sample size < 3000.
-# Additional R-package required: glmnet. 
+# Additional R-package required: glmnet 
 To install the package, run:
 ```
 install.package(“glmnet”)
