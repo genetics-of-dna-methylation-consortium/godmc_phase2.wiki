@@ -56,12 +56,16 @@ The script will:
 Please check the following graphs:
 1.  `MZEpiscore_distribution.pdf`- This graph displays the continuous MZ-EpiScores against known zygosity of twins (for twin cohorts). For cohorts without twins, a boxplot showing the distribution in non-twins will be generated.
  
+<img width="504" alt="MZEpiscore_distribution" src="https://github.com/user-attachments/assets/177ad0c6-7f09-44af-abec-3ea5867c6dbb" />
 
 2. `results/13/ GWASepiMZ_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the Manhattan plot contains data points for each chromosome. Here is an example:
+<img width="3600" alt="GWASepiMZ_manhattan" src="https://github.com/user-attachments/assets/90b83100-6d97-4b4d-8906-5c2adceeca85" />
+
  
+
 3. `results/13/ GWASepiMZ_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
  
-![]("Z:\JvanDongen\2023_GODMC\2025_GWAS_MZsignature\results\450k\10PCs\GWASepiMZ_qqplot.jpeg")
+![GWASepiMZ_qqplot](https://github.com/user-attachments/assets/7cc06fd4-64d5-4c67-b5e2-c696fd49d3c6)
 
 
 # Check, compress and encyrpt results files for upload
