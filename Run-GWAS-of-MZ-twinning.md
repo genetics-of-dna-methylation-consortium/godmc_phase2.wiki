@@ -54,7 +54,7 @@ The script will:
 4. Generate Manhattan plots and QQ plots based on the GWAS results.
 
 Please check the following graphs:
-1.  `MZEpiscore_distribution.pdf`- This graph displays the continuous MZ-EpiScores against known zygosity of twins (for twin cohorts). For cohorts without twins, a boxplot showing the distribution in non-twins will be generated.
+1.  `MZEpiscore_distribution.pdf`- This graph displays the continuous MZ-EpiScores against known zygosity of twins (for twin cohorts). Two examples are provided below. For cohorts without twins, a boxplot showing the distribution in non-twins will be generated.
  <img width="504" alt="MZEpiscore_distribution" src="https://github.com/user-attachments/assets/177ad0c6-7f09-44af-abec-3ea5867c6dbb" />
 
 <img width="504" alt="MZEpiscore_distribution_EPIC-1_2" src="https://github.com/user-attachments/assets/389960dd-2f02-4be5-9129-4474b9ccf5d0" />
