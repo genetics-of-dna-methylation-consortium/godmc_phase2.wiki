@@ -68,7 +68,7 @@ Please check the following graphs:
 ![GWASepiMZ_qqplot](https://github.com/user-attachments/assets/7cc06fd4-64d5-4c67-b5e2-c696fd49d3c6)
 
 
-# Check, compress and encyrpt results files for upload
+# Check, compress and encrypt results files for upload
 
 To check that everything ran successfully and compress the output files from 13, please run:
 
