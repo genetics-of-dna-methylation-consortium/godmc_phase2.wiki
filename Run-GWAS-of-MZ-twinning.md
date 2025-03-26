@@ -16,7 +16,7 @@ To install the package, run:
 install.package(“glmnet”)
 ```
 # Optional phenotype file for MZ Twinning
-Only twin cohorts should provide a phenotype file, containing IID and Twinzygosity. The column Twinzygosity should contain values of “MZ” or “DZ” for all twins (including single twins from incomplete pairs). MZ means monozygotic. DZ means dizygotic. Any other individuals in the dataset from twin cohorts (for example, parents, siblings, unrelated individuals) should have “non-twin” in this column.
+Only cohorts that include twins should provide a phenotype file, containing IID and Twinzygosity. The column Twinzygosity should contain values of “MZ” or “DZ” or "UZ" for all twins (including single twins from incomplete pairs). MZ means monozygotic. DZ means dizygotic. UZ means unknown zygosity. Any other individuals in the dataset from twin cohorts (for example, parents, siblings, unrelated individuals) should have “non-twin” in this column.
 An example of the phenotype file that twin cohorts should put in their `input_data` directory is provided below.
 ```
 IID Twinzygosity
