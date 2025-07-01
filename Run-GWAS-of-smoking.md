@@ -76,10 +76,10 @@ To check that everything ran successfully and compress all the output files from
 ./11c-check_compress_data.sh -c /path/to/your/config/file
 ```
 
-This indicates that two compressed files, namely `AgeSmokGWAS_${study_name}.tgz.md5sum` and `AgeSmokGWAS_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
+This indicates that two compressed files, namely `AgeSmokGWAS2025_${study_name}.tgz.md5sum` and `AgeSmokGWAS2025_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
-2. Please upload the `AgeSmokGWAS_${study_name}.tgz.md5sum` and `AgeSmokGWAS_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/19T0aSzh7xX6rX17pe6HBNImMYjoZEGSW?usp=sharing`;
+2. Please upload the `AgeSmokGWAS2025_${study_name}.tgz.md5sum` and `AgeSmokGWAS2025_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1CvrU4qDNJSS2J8a_MtlGm33UCDzVby5Y?usp=drive_link`;
 
 
 Please note that this step replaces the need to use the `check_upload.sh` script. 
