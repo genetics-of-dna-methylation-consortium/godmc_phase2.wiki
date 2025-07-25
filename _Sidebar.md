@@ -40,7 +40,7 @@
 
 ### Under development
 
-1b\. [Run global pca by using loadings](Run-global-pca-by-using-loadings)
+1b\. [Run pca by using loadings](Run-pca-by-using-loadings)
 <br>
 5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
 <br>
