@@ -6,7 +6,7 @@
 
 **Prerequisite scripts:** 00-setup_folders.sh, 01-check_data.sh
 
-**Data upload method:**
+**Data upload method:** email
 
 ### Background
 Principal Component Analysis (PCA) is performed in script 02a, using only cohort-specific data. Some cohorts may exhibit a V-shaped or poorly clustered distribution of samples when plotting PC1 vs. PC2. To further investigate this issue, here we use PCA loadings built from the unrelated and qualified samples of gnomad v3.1.2. We use PCA loadings derived from unrelated and high-quality samples in gnomAD v3.1.2. SNPs used for loadings are based on the [Global Biobank PCA loadings](https://github.com/globalbiobankmeta/pca_projection), with stringent LD pruning (`r² = 0.1` and `window = 10,000,000`) and exclusion of [high-LD regions](https://github.com/GrindeLab/PCA). This module requires the [Hail](https://hail.is/docs/0.2/index.html) Python package.
