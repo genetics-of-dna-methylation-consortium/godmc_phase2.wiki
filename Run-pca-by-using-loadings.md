@@ -9,7 +9,7 @@
 **Data upload method:**
 
 ### Background
-Principal Component Analysis (PCA) is performed in script 02a, using only cohort-specific data. Some cohorts may exhibit a V-shaped or poorly clustered distribution of samples when plotting PC1 vs. PC2. To further investigate this issue, here we use PCA loadings built from the unrelated and qualified samples of gnomad v3.1.2. We use PCA loadings derived from unrelated and high-quality samples in gnomAD v3.1.2. SNPs used for loadings are based on the [Global Biobank PCA loadings](https://github.com/globalbiobankmeta/pca_projection), with stringent LD pruning (`r² = 0.1`, window = 10,000,000) and exclusion of [high-LD regions](https://github.com/GrindeLab/PCA). This module requires the [Hail](https://hail.is/docs/0.2/index.html) Python package.
+Principal Component Analysis (PCA) is performed in script 02a, using only cohort-specific data. Some cohorts may exhibit a V-shaped or poorly clustered distribution of samples when plotting PC1 vs. PC2. To further investigate this issue, here we use PCA loadings built from the unrelated and qualified samples of gnomad v3.1.2. We use PCA loadings derived from unrelated and high-quality samples in gnomAD v3.1.2. SNPs used for loadings are based on the [Global Biobank PCA loadings](https://github.com/globalbiobankmeta/pca_projection), with stringent LD pruning (`r² = 0.1` and `window = 10,000,000`) and exclusion of [high-LD regions](https://github.com/GrindeLab/PCA). This module requires the [Hail](https://hail.is/docs/0.2/index.html) Python package.
 
 ### The following files are required to conduct this module:
 - `hgdp_tgp_unrel_pass_filtGBMI_strictpruned_scores.tsv`  
@@ -28,7 +28,7 @@ We recommend you use mamba to create the environment. In your godmc_phase2 direc
 ```bash
 mamba env create -f ./resources/genetics/hail_env.yml
 ```
-If using conda, replace mamba with conda in the command.
+This will take ~4.1GB. If using conda, replace mamba with conda in the command.
 If using your own Python 3 environment, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
 
 ### To run pca by using loadings, execute the following script:
