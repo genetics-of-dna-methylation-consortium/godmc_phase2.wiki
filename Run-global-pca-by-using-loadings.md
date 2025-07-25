@@ -29,7 +29,5 @@ In your godmc_phase2 directory, please run:
 ```
 mamba env create -f ./resources/genetics/hail_env.yml
 ```
-If you are using your own Python 3, please ensure the version is at least Python 3.9 or later and specify the Python3 directory in your config file. Other requirement please refer to [hail installation](https://hail.is/docs/0.2/getting_started.html).
-```
-pip install hail
-```
+If you are using your own Python 3, please ensure the version is at least Python 3.9 or later and specify the Python3 directory in your config file. Please refer to [hail installation](https://hail.is/docs/0.2/getting_started.html).
+
