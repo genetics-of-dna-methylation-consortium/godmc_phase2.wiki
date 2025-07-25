@@ -35,7 +35,7 @@ If using your own Python 3 environment, ensure it is version 3.9 or later and sp
 ```
 ./01b-pca_loadings.sh
 ```
-Genetic data with ~3,000 samples and ~6,800,000 variants would take ~10 min to run this script.
+Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 75 GB of memory.
 
 ### Once PCA is complete, please compress and encrypt the results:
 ```bash
