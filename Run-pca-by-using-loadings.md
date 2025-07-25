@@ -35,3 +35,4 @@ If using your own Python 3 environment, ensure it is version 3.9 or later and sp
 ```
 ./01b-pca_loadings.sh
 ```
+Genetic data with ~3,000 samples and ~6,800,000 variants would take ~10 min to run this script.
