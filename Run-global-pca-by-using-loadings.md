@@ -18,11 +18,13 @@ references_grch37_to_grch38.over.chain.gz,
 hgdp_tgp_unrel_pass_filtGBMI_strictpruned_loadings.tsv
 hail_env.yml
 
-### create environment for (hail)[https://hail.is/docs/0.2/getting_started.html]
+### create environment for [hail](https://hail.is/docs/0.2/getting_started.html)
 If you use conda, please replace conda with mamba.
-In you Script directory, please run:
+In your Script directory, please run:
 ```
 mamba env create -f ./resources/genetics/hail_env.yml
 ```
-
-
+If you are using your own Python 3, please ensure the version is at least Python 3.9 or later and specify the Python3 directory in your config file
+```
+pip install hail
+```
