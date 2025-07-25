@@ -31,8 +31,16 @@ mamba env create -f ./resources/genetics/hail_env.yml
 This will take ~4.1GB. If using conda, replace mamba with conda in the command.
 If using your own Python 3 environment, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
 
-### To run pca by using loadings, execute the following script:
+### To run PCA by using loadings, execute the following script:
 ```
 ./01b-pca_loadings.sh
 ```
 Genetic data with ~3,000 samples and ~6,800,000 variants would take ~10 min to run this script.
+
+### After runing pca, please tar and encryption the results:
+```bash
+source config
+tar -zcf results/01/${study_name}_pcaloadings.tgz results/01/${study_name}_globalPCA.png results/01/logs_b/
+gpg --output ${study_name}_pcaloadings.tgz.gpg --symmetric --cipher-algo AES256 ${study_name}_pcaloadings.tgz
+```
+### Please download the tar file to your local machine and share it with Haotian Tang  with your encryption passphrase via email ((er20212@bristol.ac.uk)).
