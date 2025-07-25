@@ -9,7 +9,7 @@
 **Data upload method:**
 
 ### Background
-PCA is conducted in 02a by only using the cohort data itself. Some cohorts may show a V-shape cluster for their population. Here we use pca loadings from the unrelated and qualified samples from gnomad v3.1.2. The loadings SNPs are selected based on (the global biobank loadings)[https://github.com/globalbiobankmeta/pca_projection], but with a strict LD pruning process (r2 = 0.1, window = 10000000 and high LD regions removed[https://github.com/GrindeLab/PCA]).
+PCA is conducted in 02a by only using the cohort data itself. Some cohorts may show a V-shape cluster for their population. Here we use pca loadings from the unrelated and qualified samples from gnomad v3.1.2. The loadings SNPs are selected based on [the global biobank loadings](https://github.com/globalbiobankmeta/pca_projection), but with a strict LD pruning process (r2 = 0.1, window = 10000000 and [high LD regions removed](https://github.com/GrindeLab/PCA)).
 
 ### The following files are required to conduct this module:
 hgdp_tgp_unrel_pass_filtGBMI_strictpruned_scores.tsv, 
