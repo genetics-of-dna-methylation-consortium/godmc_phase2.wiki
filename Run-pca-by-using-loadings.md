@@ -43,4 +43,4 @@ source config
 tar -zcf results/01/${study_name}_pcaloadings.tgz results/01/${study_name}_globalPCA.png results/01/logs_b/
 gpg --output results/01/${study_name}_pcaloadings.tgz.gpg --symmetric --cipher-algo AES256 results/01/${study_name}_pcaloadings.tgz
 ```
-### Please download the tar file from the results/01 folder to your local machine and share it with Haotian Tang via email (er20212@bristol.ac.uk), along with your encryption passphrase.
+#### Please download the gpg file from `results/01` folder to your local machine and share it with Haotian Tang via email (er20212@bristol.ac.uk), along with your encryption passphrase.
