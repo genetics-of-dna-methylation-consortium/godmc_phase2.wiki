@@ -40,6 +40,7 @@ Genetic data with ~3,000 samples and ~6,800,000 variants would take ~10 min to r
 ### Once PCA is complete, please compress and encrypt the results:
 ```bash
 source config
+cd ${home_directory}
 tar -zcf results/01/${study_name}_pcaloadings.tgz results/01/${study_name}_globalPCA.png results/01/logs_b/
 gpg --output results/01/${study_name}_pcaloadings.tgz.gpg --symmetric --cipher-algo AES256 results/01/${study_name}_pcaloadings.tgz
 ```
