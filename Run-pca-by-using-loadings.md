@@ -24,8 +24,8 @@ git checkout pca_loadings
 ```
 
 ### Create environment for hail using mamba 
-We recommend you use mamba to create the environment. In your godmc_phase2 directory, please run:
-```bash
+We recommend using mamba to create the environment (see [mamba installation guide](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html) ). In your godmc_phase2 directory, please run:
+```basm
 mamba env create -f ./resources/genetics/hail_env.yml
 ```
 This environment will use ~4.1 GB of storage. If using conda, replace mamba with conda in the command.
@@ -35,7 +35,7 @@ If using your own Python 3 environment, ensure it is version 3.9 or later and sp
 ```
 ./01b-pca_loadings.sh
 ```
-Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 75 GB of memory.
+Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 65 GB of memory.
 
 ### Once PCA is complete, please compress and encrypt the results:
 ```bash
