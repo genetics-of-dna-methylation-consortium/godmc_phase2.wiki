@@ -29,7 +29,7 @@ We recommend using mamba to create the environment (see [mamba installation guid
 mamba env create -f ./resources/genetics/hail_env.yml
 ```
 This environment will use ~4.1 GB of storage. If using conda, replace mamba with conda in the command.\
-If using your own Python 3 environment, instead of conda/mamba env, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
+###If using your own Python 3 environment, instead of conda/mamba env, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
 
 ### To run PCA by using loadings, execute the following script:
 ```
