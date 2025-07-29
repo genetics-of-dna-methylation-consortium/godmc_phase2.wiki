@@ -23,13 +23,13 @@ git fetch origin
 git checkout pca_loadings
 ```
 
-### Create environment for hail using mamba 
+### Option1: Create environment for hail using mamba 
 We recommend using mamba to create the environment (see [mamba installation guide](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html) ). In your godmc_phase2 directory, please run:
 ```basm
 mamba env create -f ./resources/genetics/hail_env.yml
 ```
 This environment will use ~4.1 GB of storage. If using conda, replace mamba with conda in the command.
-### If using your own Python 3 environment, instead of conda/mamba env, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
+### Option2: If using your own Python 3 environment, instead of conda/mamba env, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
 
 ### To run PCA by using loadings, execute the following script:
 ```
