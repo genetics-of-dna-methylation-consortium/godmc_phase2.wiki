@@ -48,6 +48,7 @@ In cohorts where age is a variable phenotype, there will be a total of six estim
 
 The script will systematically process each phenotype, performing the following steps:
 
+0. Re-calculate the epi smoking score and the epi age accelerations by using the same scripts from 03a. (This is a necessary step for user who don't have to re-run the 03a after the bug fixed.)
 1. Compute a sparse genetic relationship matrix (GRM) for autosome.
 2. Execute fastGWA.
 3. Generate Manhattan plots, QQ-plots based on the GWAS result.
