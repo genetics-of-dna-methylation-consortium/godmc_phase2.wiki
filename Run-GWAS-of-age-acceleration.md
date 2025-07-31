@@ -19,16 +19,16 @@ To initiate the analyses, execute the following script:
 ```
 ./10a-gwas_aar.sh -c /path/to/your/config/file
 ```
-
-There is a possibility of encountering a memory allocation error when loading the methylation data, especially if the dataset exceeds the memory capacity of the login or compute node.
-If the system fails to allocate enough memory, you may see an error message like the following:
+>[!WARNING]
+>There is a possibility of encountering a memory allocation error when loading the methylation data, especially if the dataset exceeds the memory capacity >of the login or compute node.
+>If the system fails to allocate enough memory, you may see an error message like the following:
 
 ```
 Error：cannot allocate vector of size XX.XX Gb
 Execution halted
 ```
 
-To resolve this issue, please submit the script as a batch job using the SLURM. Below is an example of a job submission script:
+>To resolve this issue, please submit the script as a batch job using the SLURM. Below is an example of a job submission script:
 
 ```
 #!/bin/bash
