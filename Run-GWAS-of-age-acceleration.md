@@ -20,6 +20,31 @@ To initiate the analyses, execute the following script:
 ./10a-gwas_aar.sh -c /path/to/your/config/file
 ```
 
+There is a possibility of encountering a memory allocation error when loading the methylation data, especially if the dataset exceeds the memory capacity of the login or compute node.
+If the system fails to allocate enough memory, you may see an error message like the following:
+
+```
+Error：cannot allocate vector of size XX.XX Gb
+Execution halted
+```
+
+To resolve this issue, please submit the script as a batch job using the SLURM. Below is an example of a job submission script:
+
+```
+#!/bin/bash
+#SBATCH --export=ALL
+#SBATCH --mail-type=END
+#SBATCH --output=1011-%j.out
+#SBATCH --job-name=GoDMC_10a
+#SBATCH --nodes=1
+#SBATCH --mem=100G
+#SBATCH --ntasks=8
+#SBATCH --time=0-5:00:00
+
+./10a-gwas_aar.sh -c /path/to/your/config/file
+
+```
+
 In cohorts where age is a variable phenotype, there will be a total of six estimated "age acceleration" measures (two for each clock). These will be treated as phenotypes in separate GWAS. GCTA will be utilized for fastGWA computations.
 
 The script will systematically process each phenotype, performing the following steps:
