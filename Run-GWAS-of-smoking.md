@@ -25,21 +25,26 @@ The script will:
 3. Perform fastGWA on adjusted smoking score.
 4. Generate Manhattan plots, QQ plots based on the GWAS result.
 
-Please check the following graphs:
-
-1. `results/11/gwas_smoking_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the Manhatten plot contains data points. Here is an example:
-
-<p align="center">
-  <img width="1000" height="225" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/540d528a-902c-4f0b-b393-529abc36f731">
-</p>
-
-
-2. `results/11/gwas_smoking_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
-
-<p align="center">
-  <img width="300" height="300" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/4c7c584c-592c-4ac2-8008-ad2df5e3048e">
-</p>
-
+>[!IMPORTANT]
+>Please check the following graphs under the path of `results/11`:
+>1. `smoking_prediction.pdf` - shows smoking predictor distribution.
+>2. `smoking_stats_density.pdf` - shows distribution seperated by sex.
+><p align="center">
+><img width="306" height="225" alt="image" src="https://github.com/user-attachments/assets/8d1f6d6b-44c5-4dd0-8a07-61a82c6ede43" />
+><img width="306" height="225" alt="image" src="https://github.com/user-attachments/assets/a6a24999-1d33-446c-8c06-e99d0149c20a" />
+></p>
+>
+>3. `gwas_smoking_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the Manhatten plot contains data points. Here is an example:
+><p align="center">
+><img width="612" height="225" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/540d528a-902c-4f0b-b393-529abc36f731">
+></p>
+>
+>4. `gwas_smoking_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
+><p align="center">
+><img width="225" height="225" src="https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/assets/94650709/4c7c584c-592c-4ac2-8008-ad2df5e3048e">
+></p>
+>
+>5. `smoking_stats.csv` - contains statistic of epi somking score.
 
 # Heritability of smoking exposure
 Since the SNP heritability measures the proportion of phenotypic variance explained by all measured SNPs, accurate estimation of SNP heritability can help us better understand the degree to which measured genetic variants influence phenotypes. The script will take < 30s.
