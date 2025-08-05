@@ -4,7 +4,7 @@
 
 **Scripts status:** In development 
 
-**Prerequisite scripts:** 00-setup_folders.sh, 01-check_data.sh, 02-
+**Prerequisite scripts:** 00-setup_folders.sh, 01-check_data.sh, 02a-snp_data.sh
 
 **Data upload method:** email
 
