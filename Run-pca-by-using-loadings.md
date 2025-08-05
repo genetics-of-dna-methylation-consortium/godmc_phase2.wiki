@@ -45,7 +45,7 @@ pip install hail
 
 ### Finally, to run PCA by using loadings, execute the following script:
 ```
-./01b-pca_loadings.sh
+./02c-pca_loadings.sh
 ```
 Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 65 GB of memory.
 
