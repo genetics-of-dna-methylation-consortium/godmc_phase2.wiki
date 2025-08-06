@@ -36,8 +36,8 @@ This environment will use ~4.1 GB of storage. If using conda, replace `mamba` 
 mamba activate hail_env
 pip list | grep hail
 ```
-It would show:`hail 0.2.135`
-Otherwise, please run:
+It will show:`hail 0.2.135`
+Otherwise, please install hail mannually:
 
 ```
 pip install hail
