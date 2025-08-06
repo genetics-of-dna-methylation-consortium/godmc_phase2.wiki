@@ -47,7 +47,7 @@ pip install hail
 ```
 ./02c-pca_loadings.sh
 ```
-Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 20 minutes by using 65 GB of memory.
+Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 65 GB of memory.
 
 ### Once PCA is complete, please compress and encrypt the results:
 ```bash
