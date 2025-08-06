@@ -24,20 +24,20 @@ git checkout pca_loadings
 ```
 ## To set up your environment for running Hail, choose one of the following options:
 ### Option1: Create an environment for hail using mamba/conda
-We recommend using mamba/conda to create the environment (see [mamba installation guide](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html) and [conda installation guide](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)). In your godmc_phase2 directory, please run:
+We recommend using conda to create the environment, just like module 04 (see [conda installation guide](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)). In your godmc_phase2 directory, please run:
 ```bash
-mamba env create -f ./resources/genetics/hail_env.yml
+conda env create -f ./resources/genetics/hail_env.yml
 ```
 This environment will use ~4.1 GB of storage. If using conda, replace `mamba` with `conda` in the command.
 ### Option2: If using your own Python 3 environment, instead of conda/mamba env, ensure it is version 3.9 or later and specify the Python 3 path in your config file. Then, install hail through [hail installation instruction](https://hail.is/docs/0.2/getting_started.html).
 
 ### Then, to check if Hail has been installed successfully in the environment:
 ```
-mamba activate hail_env
+conda activate hail_env
 pip list | grep hail
 ```
 It will show:`hail 0.2.135`
-Otherwise, please install hail manually:
+Otherwise, please install Hail manually:
 
 ```
 pip install hail
