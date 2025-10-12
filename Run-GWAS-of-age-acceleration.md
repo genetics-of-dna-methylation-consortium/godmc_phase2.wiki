@@ -4,7 +4,7 @@
 
 **Scripts status:** Ready
 
-**Module status:** Closed
+**Module status:** Closed for submission, thank you very much for your contirbution
 
 **Prerequisite scripts:** `./00-setup_folders.sh`, `./01-check_data.sh`, `./02-snp_data.sh`, `./03a-methylation_variables.sh`
 
