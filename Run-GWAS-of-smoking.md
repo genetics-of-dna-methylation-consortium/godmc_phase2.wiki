@@ -4,6 +4,8 @@
 
 **Scripts status:** Ready
 
+**Module status:** Closed for submission, thank you very much for your contribution
+
 **Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, `03a-methylation_variables.sh` `10a-gwas_aar.sh` `10b-heritability_aar.sh`
 
 **Data upload method:** Manual upload to GoogleDrive
