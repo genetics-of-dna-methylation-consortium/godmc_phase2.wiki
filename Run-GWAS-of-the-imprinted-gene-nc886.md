@@ -9,6 +9,8 @@
 
 **Data upload method:** sftp to CSC's allas server
 
+**Module status:** Open for submission until the cut-off date - 31.01.2026.
+
 **Background**
 
 As successful genetic imprinting is crucial for embryonic development, genetic variations disturbing this process often leads to embryonic lethality. Thus, GWAS studies have not provided candidate genes for this process in humans.
