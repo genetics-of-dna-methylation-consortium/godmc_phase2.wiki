@@ -8,6 +8,8 @@
 
 **Prerequisite scripts:** _scripts 00, 01, 02 and 03_.
 
+** Deadline:** No additional cohorts will be accepted after January 31st.
+
 **Data upload method:** sftp to UNAV (Universidad de Navarra) server.
 
 # Introduction
