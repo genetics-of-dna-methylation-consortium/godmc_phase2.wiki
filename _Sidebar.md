@@ -42,6 +42,8 @@
 
 02c\. [Run pca by using loadings](Run-pca-by-using-loadings)
 <br>
+09\. [Run EWAS by using GLINT](Run-EWAS-by-using-glint)
+<br>
 5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
 <br>
 6\. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
