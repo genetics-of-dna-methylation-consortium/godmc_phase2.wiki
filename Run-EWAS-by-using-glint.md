@@ -1,4 +1,6 @@
-### 1. Clean conda cache to avoid old metadata conflicts
+### 1. Clean conda cache to avoid old metadata conflicts (Optional).
+The first step that ensures unused tar files and packages are cleaned out to avoid loading them instead of getting fresh ones). **You can skip this if you do not want it and are confident in your environment’s housekeeping.**
+
 ```
 echo "Cleaning Conda cache..."
 conda clean --all -y
