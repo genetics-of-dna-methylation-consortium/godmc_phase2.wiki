@@ -43,13 +43,14 @@ pip install --no-cache-dir \
     pycryptodomex==3.20.0
 ```
 
-# 6. Final Sanity Check
+### 6. Final Sanity Check
 ```
 source config
 python ${hase}/hase.py -h
 $glint
 ```
 
+### 7. Run EWAS
 ```
 conda activate hase_py2_glint
 ```
