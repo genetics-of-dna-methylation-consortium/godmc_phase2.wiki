@@ -50,4 +50,6 @@ python ${hase}/hase.py -h
 $glint
 ```
 
-echo "Setup complete. Use 'conda activate hase_py2_glint' to start working."
+```
+conda activate hase_py2_glint
+```
