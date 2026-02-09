@@ -52,6 +52,11 @@ python ${hase}/hase.py -h
 $glint
 ```
 
+### install Rpackages
+```
+install.packages("genio")
+```
+
 ### 7. Run EWAS
 ```
 conda activate hase_py2_glint
