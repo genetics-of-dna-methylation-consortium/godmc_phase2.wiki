@@ -6,6 +6,8 @@
 
 **Prerequisite scripts:** _scripts 00, 01, 02a-02b, 03a-03g, 04_
 
+** Deadline:** No additional cohorts will be accepted after Oct 15th 2025.
+
 **Data upload method:** automated upload to sftp to Bristol
 
 ## Background
