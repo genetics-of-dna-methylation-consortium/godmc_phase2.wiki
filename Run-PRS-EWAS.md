@@ -4,7 +4,7 @@
 
 **Developer contact:** AD and Psoriasis: [Josine Min](mailto:josine.min@bristol.ac.uk)
 
-**Module status:** Open for submission until the cut-off date: 30.04.2026.
+**Module status:** Submission closed.
 
 **Scripts status:** Ready
 
