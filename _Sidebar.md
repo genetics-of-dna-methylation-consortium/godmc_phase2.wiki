@@ -52,6 +52,6 @@
 <br>
 13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
 <br>
-15\. [Run in-sample LD calculation](Run-in-sample-LD-calculation)
+15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
 
 [Instructions for developers](Instructions-for-developers)
