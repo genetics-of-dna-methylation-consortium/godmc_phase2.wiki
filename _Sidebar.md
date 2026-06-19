@@ -51,5 +51,7 @@
 12\. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 <br>
 13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
+<br>
+15\. [Run in-sample LD calculation](Run-in-sample-ld-calculation)
 
 [Instructions for developers](Instructions-for-developers)
