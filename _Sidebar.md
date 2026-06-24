@@ -41,7 +41,7 @@
 <br>
 14\. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
 
-### Analysis modules (released July 2026)
+### Analysis modules (July 2026 release)
 5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
 <br>
 6\. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
