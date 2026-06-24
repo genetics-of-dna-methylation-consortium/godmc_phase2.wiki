@@ -105,7 +105,7 @@ To check that everything ran successfully, please run:
 ./check_upload.sh 16 check
 ```
 
-This should tell you that `Section 04 has been successfully completed!`. Now please upload the results like this:
+This should tell you that `Section 16 has been successfully completed!`. Now please upload the results like this:
 
 ```
 ./check_upload.sh 16 upload
