@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developers:** Bas Heijmans & Anh Nguyen
+**Developers:** Bas Heijmans & Anh Nguyen & Xiaopu Zhang
 
 **Scripts status:** Release in July 2026
 
