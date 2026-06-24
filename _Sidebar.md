@@ -41,16 +41,24 @@
 <br>
 14\. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
 
+### Analysis modules (released July 2026)
+5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
+<br>
+6\. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
+<br>
+13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
+<br>
+15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
+<br>
+16\. [chrX meQTL analysis]
+
 ### Under development
 
 02c\. [Run pca by using loadings](Run-pca-by-using-loadings)
 <br>
 09\. [Run EWAS by using GLINT](Run-EWAS-by-using-glint)
 <br>
-5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
-<br>
-6\. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
-<br>
+
 12\. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 <br>
 13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
