@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developers:** Bas Heijmans & Yunfeng Liu
+**Developers:** Bas Heijmans & Anh Nguyen
 
 **Scripts status:** In development
 
