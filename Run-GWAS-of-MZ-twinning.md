@@ -81,7 +81,7 @@ To check that everything ran successfully and compress the output files from 13,
 ./13b-check_compress_data.sh 
 ```
 
-You will be asked to supply the encryption password. Two compressed files, namely `MZepiGWAS_module13_${study_name}.tgz.md5sum` and `MZepiGWAS_module13 _${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
+You will be asked to supply the encryption password. If the module was completed successfully, 2 compressed files, namely `MZepiGWAS_module13_${study_name}.tgz.md5sum` and `MZepiGWAS_module13 _${study_name}.tgz.gpg` will be generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
 2. Please upload the ` MZepiGWAS_module13_${study_name}.tgz.md5sum` and `MZepiGWAS_module13_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1Bir6C8H6zh2Li6_6SCBz4LmqaTWvhrbH?usp=drive_link`;
