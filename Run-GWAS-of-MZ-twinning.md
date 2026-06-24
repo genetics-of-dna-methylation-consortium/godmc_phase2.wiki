@@ -2,7 +2,7 @@
 
 **Developers:** Dr Jenny van Dongen, j.van.dongen@vu.nl
 
-**Scripts status:** Under development
+**Scripts status:** Release in July 2026
 
 **Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`
 
