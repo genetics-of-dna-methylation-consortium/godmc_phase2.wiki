@@ -44,7 +44,7 @@
 ### Analysis modules (July 2026 release)
 5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
 <br>
-6\. [Run cell type interacting meQTL analysis](Run-cell-type-interacting-meQTL-analysis)
+6\. [Run interacting meQTL analysis and missing vmeQTLs](Run interacting meQTL analysis and missing vmeQTLs)
 <br>
 13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
 <br>
