@@ -24,6 +24,9 @@
 <br> 
 3\.  [Process methylation data](Process-methylation-data)
 <br> 
+
+
+### Analysis modules (closed)
 4\.  [Run meQTL analysis](Run-meQTL-analysis)
 <br> 
 7\.  [Run variance meQTL analysis](Run-variance-meQTL-analysis)
