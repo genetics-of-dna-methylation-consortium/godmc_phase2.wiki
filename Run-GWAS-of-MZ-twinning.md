@@ -6,7 +6,7 @@
 
 **Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`
 
-**Data upload method:** Manual upload to GoogleDrive
+**Data upload method:** Manual upload to GoogleDrive. Please contact [j.van.dongen@vu.nl](mailto:j.van.dongen@vu.nl) to receive access.
 
 # Run GWAS of a DNA methylation signature of monozygotic twinning
 A Genome-Wide Association Study (GWAS) will be conducted using a DNA methylation-derived phenotype for monozygotic (MZ) twinning (https://www.nature.com/articles/s41467-021-25583-7). We hypothesize that this DNA methylation score might also be elevated in individuals with a vanished MZ twin or a propensity to MZ twinning, and aid in the detection of genetic variants associated with MZ twinning. Analyses will be adjusted for the first 10 Principal Components (PCs) derived from the genotype data. Please make sure you've run the `01-check_data.sh` and `02-snp_data.sh` before you run the following scripts. This script might take 5-10 minutes to complete for a cohort with a sample size < 3000.
@@ -75,10 +75,10 @@ To check that everything ran successfully and compress the output files from 13,
 ./13b-check_compress_data.sh 
 ```
 
-This indicates that two compressed files, namely `MZtwinGWAS_${study_name}.tgz.md5sum` and `MZtwinGWAS _${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
+You will be asked to supply the encryption password. Two compressed files, namely `MZepiGWAS_module13_${study_name}.tgz.md5sum` and `MZepiGWAS_module13 _${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
-2. Please upload the ` MZtwinGWAS_${study_name}.tgz.md5sum` and `MZtwinGWAS_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1Bir6C8H6zh2Li6_6SCBz4LmqaTWvhrbH?usp=drive_link`;
+2. Please upload the ` MZepiGWAS_module13_${study_name}.tgz.md5sum` and `MZepiGWAS_module13_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1Bir6C8H6zh2Li6_6SCBz4LmqaTWvhrbH?usp=drive_link`;
 
 
 Please note that this step replaces the need to use the `check_upload.sh` script. 
