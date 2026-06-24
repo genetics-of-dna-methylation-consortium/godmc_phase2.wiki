@@ -10,10 +10,11 @@
 
 # Run GWAS of a DNA methylation signature of monozygotic twinning
 A Genome-Wide Association Study (GWAS) will be conducted using a DNA methylation-derived phenotype for monozygotic (MZ) twinning (https://www.nature.com/articles/s41467-021-25583-7). We hypothesize that this DNA methylation score might also be elevated in individuals with a vanished MZ twin or a propensity to MZ twinning, and aid in the detection of genetic variants associated with MZ twinning. Analyses will be adjusted for the first 10 Principal Components (PCs) derived from the genotype data, age, sex, and cohort-supplied batch covariates. Please make sure you've run the `01-check_data.sh` and `02-snp_data.sh` before you run the following scripts. Module 13 will take 5-10 minutes to run for a cohort with a sample size < 3000.
-# Additional R-package required: glmnet 
+# Additional R-packages required: glmnet and ROCR  
 To install the package, run:
 ```
 install.package(“glmnet”)
+install.packages("ROCR")
 ```
 # Optional phenotype file for MZ Twinning
 Only cohorts that include twins should provide a phenotype file, containing IID and Twinzygosity. The column Twinzygosity should contain values of “MZ” or “DZ” or "UZ" for all twins (including single twins from incomplete pairs). MZ means monozygotic. DZ means dizygotic. UZ means unknown zygosity. Any other individuals in the dataset from twin cohorts (for example, parents, siblings, unrelated individuals) should have “non-twin” in this column.
