@@ -81,7 +81,7 @@ Single site analysis means computing only partial derivatives for sharing with c
 
 HASE will create several numpy files in the `${hase_single_site_female}` and ${hase_single_site_male} folder. These files contain partial derivatives, which will be shared with central site for the meta-analysis.
 
-# Check, compress and encyrpt results files for upload
+# Check, compress and encrypt results files for upload
 
 To check that everything ran successfully and compress all the output files from 05, please run:
 
