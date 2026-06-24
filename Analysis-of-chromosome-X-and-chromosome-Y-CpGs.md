@@ -66,7 +66,7 @@ The script will print a summary with the overlap of the genotype data with the r
 So far it has not been possible to run a full surface mQTL meta-analysis across multiple cohorts due to the massive file sizes. Therefore HASE implemented the encode method (HD partial derivatives) to reduce file size. This method does not exchange private data. More details in [HASE paper](https://doi.org/10.1038/srep36076)
 
 ```
-05b-encoding_sexchr_CpG.sh
+./05b-encoding_sexchr_CpG.sh
 ```
 
 HASE will create several directories in `ls ${hase_encoding_female}` and `ls ${hase_encoding_male}` : `encode_genotype`, `encode_individuals`, `encode_phenotype`. Additionally it will save two numpy files `F.npy` and `F_inv.npy` - matrix, which were used to encode data.
