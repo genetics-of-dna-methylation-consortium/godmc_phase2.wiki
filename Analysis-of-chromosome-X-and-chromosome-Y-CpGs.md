@@ -23,7 +23,7 @@ To create a saturated catalog of genetic effects on DNA methylation of the sex c
 * Use HASE software to perform meQTL analysis of chrX and Y probes against all SNPs for males only
 
 ### Setup
-We have developed a new python 2.7 compatible version of HASE (light hase) for this project which you can find in the `./resources/bin/hase` folder.
+We have developed a new python 2.7 compatible version of HASE (light hase) for this project which you can find in the `./resources/bin/hase` folder. This is a different HASE version as used in module 04.
 
 ```
 #Create the Conda Environment
@@ -32,7 +32,7 @@ conda activate hase_py2
 ```
 
 ### Convert to HASE format
-We need to generate the correct format for the MeQTL analysis software (HASE). To convert PLINK to HASE format you need to run the following script from your home directory:
+We need to generate the correct format for the MeQTL analysis software (HASE). To convert PLINK to HASE format, you need to run the following script from your home directory:
 
 
 
@@ -44,7 +44,7 @@ This script will copy the PLINK files from script 02 to `/processed_data/hase/ha
 
 ### Create mapper files
 
-Next we need to run three scripts to map the converted data to the HRC reference panel. 
+Next we need to run two scripts to map the converted data to the HRC reference panel. 
 
 First we need to check that the reference panel files `ref-hrc.ref.gz` and `ref-hrc.ref_info.h5` have been downloaded in step 01:
 
@@ -67,7 +67,8 @@ This will generate the following files:
 
 ```
 source config
-ls -l ${hase_mapping}
+ls -l ${hase_mapping_female}
+ls -l ${hase_mapping_male}
 ```
 
 - `flip_{reference panel name}_{study name}.npy` - info about flipped alleles
@@ -82,7 +83,7 @@ So far it has not been possible to run a full surface mQTL meta-analysis across 
 ./05d-encoding.sh
 ```
 
-HASE will create several directories in `ls ${hase_encoding}`: `encode_genotype`, `encode_individuals`, `encode_phenotype`. Additionally it will save two numpy files `F.npy` and `F_inv.npy` - matrix, which were used to encode data.
+HASE will create several directories in `ls ${hase_encoding_female}` and `ls ${hase_encoding_male}` : `encode_genotype`, `encode_individuals`, `encode_phenotype`. Additionally it will save two numpy files `F.npy` and `F_inv.npy` - matrix, which were used to encode data.
 
 ### Single site analysis
 
@@ -92,7 +93,7 @@ Single site analysis means computing only partial derivatives for sharing with c
 ./05e-single-site-analysis.sh
 ```
 
-HASE will create several numpy files in the `${hase_single_site}` folder. These files contain partial derivatives, which will be shared with central site for the meta-analysis.
+HASE will create several numpy files in the `${hase_single_site_female}` and ${hase_single_site_male} folder. These files contain partial derivatives, which will be shared with central site for the meta-analysis.
 
 We will tar the results before uploading.
 
