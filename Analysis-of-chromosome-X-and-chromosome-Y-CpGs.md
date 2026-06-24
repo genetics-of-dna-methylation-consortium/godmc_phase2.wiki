@@ -83,7 +83,7 @@ HASE will create several numpy files in the `${hase_single_site_female}` and ${h
 
 # Check, compress and encyrpt results files for upload
 
-To check that everything ran successfully and compress all the output files from 10 and 11, please run:
+To check that everything ran successfully and compress all the output files from 05, please run:
 
 ```
 ./05d-check_compress_data.sh -c /path/to/your/config/file
