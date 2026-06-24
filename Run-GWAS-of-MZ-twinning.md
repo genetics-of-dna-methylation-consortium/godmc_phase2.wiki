@@ -59,11 +59,11 @@ Please check the following graphs:
 
 <img width="504" alt="MZEpiscore_distribution_EPIC-1_2" src="https://github.com/user-attachments/assets/389960dd-2f02-4be5-9129-4474b9ccf5d0" />
 
-2. `results/13/ GWASepiMZ_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the Manhattan plot contains data points for each chromosome. Here is an example:
+2. `results/13/ GWASepiMZ_*_manhattan.pdf` - This graph displays SNPs with a P-value less than 0.01. The y-axis(starts from 2) represents the -log10 of the P-value, while the x-axis indicates the position on the chromosome. Please make sure the Manhattan plot contains data points for each chromosome. Here is an example:
 <img width="3600" alt="GWASepiMZ_manhattan" src="https://github.com/user-attachments/assets/90b83100-6d97-4b4d-8906-5c2adceeca85" />
 
  
-3. `results/13/ GWASepiMZ_qqplot.png` - This plot showcases observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
+3. `results/13/ GWASepiMZ_*_qqplot.png` - This plot shows observed P-values for each SNP, sorted from largest to smallest and plotted against expected values from a theoretical χ2-distribution.
  
 ![GWASepiMZ_qqplot](https://github.com/user-attachments/assets/7cc06fd4-64d5-4c67-b5e2-c696fd49d3c6)
 
