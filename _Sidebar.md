@@ -39,12 +39,10 @@
 <br>
 11\. [Run GWAS of smoking](Run-GWAS-of-smoking)
 <br>
-14\. [Run GWAS of the imprinted gene nc886](Run-GWAS-of-the-imprinted-gene-nc886)
-
 ### Analysis modules (July 2026 release)
 5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
 <br>
-6\. [Run interacting meQTL analysis and missing vmeQTLs](Run interacting meQTL analysis and missing vmeQTLs)
+6\. [Run interacting meQTL analysis and missing vmeQTLs](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Run-interacting-meQTL-analysis-and-missing-vmeQTLs)
 <br>
 13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
 <br>
