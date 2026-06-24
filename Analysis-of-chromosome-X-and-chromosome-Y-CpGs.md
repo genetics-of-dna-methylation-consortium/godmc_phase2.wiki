@@ -19,12 +19,11 @@ A primary role for epigenetic mechanisms, and in particular DNA methylation, is 
 ### Strategy
 To create a saturated catalog of genetic effects on DNA methylation of the sex chromosomes, we will extend our analysis to an approximately ten-fold increased sample size and the EPIC array interrogating twice the number of CpGs in GoDMC phase 2. Also, we will include chromosome Y and include both trans- and cis-effects.
 
-### Process
-Use HASE software to perform meQTL analysis of chrX probes against all SNPs for females only
-Use HASE software to perform meQTL analysis of chrX and Y probes against all SNPs for males only
+* Use HASE software to perform meQTL analysis of chrX probes against all SNPs for females only
+* Use HASE software to perform meQTL analysis of chrX and Y probes against all SNPs for males only
 
 ### Setup
-We have developed a python 2.7 compatible version of HASE for this project which you can find in the `./resources/bin/hase` folder.
+We have developed a new python 2.7 compatible version of HASE (light hase) for this project which you can find in the `./resources/bin/hase` folder.
 
 ```
 #Create the Conda Environment
@@ -38,10 +37,10 @@ We need to generate the correct format for the MeQTL analysis software (HASE). T
 
 
 ``` 
-    ./04a-convert_snp_format.sh
+    ./05a-preparation.sh
 ```
 
-This script will copy the PLINK files from script 02 to `/processed_data/hase/hase_in`. It then converts the data into h5 files into "genotype", "individuals" and "probes" directory in `/processed_data/hase/hase_converting`.
+This script will copy the PLINK files from script 02 to `/processed_data/hase/hase_in_female` and `/processed_data/hase/hase_in_male`. It then converts the data into h5 files into "genotype", "individuals" and "probes" directory in `/processed_data/hase/hase_converting_female` and `/processed_data/hase/hase_converting_male`.
 
 ### Create mapper files
 
@@ -55,13 +54,13 @@ ls ./resources/bin/hase/data
 
 Then we need to run
 ```
-./04b-mapper-preparation.sh
+./05b-encoding_sexchr_CpG.sh
 ```
 to solve issues with variant names and flipped alleles.
 
 Next we will map the files to the HRC reference file.
 ```
-./04c-create_mapper_files.sh
+./05c-single-site-analysis.sh
 ```
 
 This will generate the following files:
@@ -80,7 +79,7 @@ ls -l ${hase_mapping}
 So far it has not been possible to run a full surface mQTL meta-analysis across multiple cohorts due to the massive file sizes. Therefore HASE implemented the encode method (HD partial derivatives) to reduce file size. This method does not exchange private data. More details in [HASE paper](https://doi.org/10.1038/srep36076)
 
 ```
-./04d-encoding.sh
+./05d-encoding.sh
 ```
 
 HASE will create several directories in `ls ${hase_encoding}`: `encode_genotype`, `encode_individuals`, `encode_phenotype`. Additionally it will save two numpy files `F.npy` and `F_inv.npy` - matrix, which were used to encode data.
@@ -90,7 +89,7 @@ HASE will create several directories in `ls ${hase_encoding}`: `encode_genotype`
 Single site analysis means computing only partial derivatives for sharing with central site, therefore significantly reduces computational time.
 
 ```
-./04e-single-site-analysis.sh
+./05e-single-site-analysis.sh
 ```
 
 HASE will create several numpy files in the `${hase_single_site}` folder. These files contain partial derivatives, which will be shared with central site for the meta-analysis.
@@ -98,7 +97,7 @@ HASE will create several numpy files in the `${hase_single_site}` folder. These 
 We will tar the results before uploading.
 
 ```
-./04f-tar_results.sh
+./05f-tar_results.sh
 ```
 
 ### Upload the results
@@ -106,7 +105,7 @@ We will tar the results before uploading.
 To check that everything ran successfully, please run:
 
 ```
-./check_upload.sh 04 check
+./check_upload.sh 05 check
 ```
 
 This should tell you that `Section 04 has been successfully completed!`. Now please upload the results like this:
