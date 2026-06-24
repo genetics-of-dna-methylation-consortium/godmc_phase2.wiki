@@ -2,7 +2,7 @@
 
 **Developers:** Bas Heijmans & Anh Nguyen
 
-**Scripts status:** In development
+**Scripts status:** Release in July 2026
 
 **Prerequisite scripts:** _scripts 00, 01, 02, 03_
 
