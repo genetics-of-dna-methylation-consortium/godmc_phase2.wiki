@@ -50,7 +50,7 @@
 <br>
 15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
 <br>
-16\. [chrX meQTL analysis]
+16\. [chrX meQTL analysis](Run-chrX-meQTL-analysis)
 
 ### Under development
 
@@ -58,11 +58,7 @@
 <br>
 09\. [Run EWAS by using GLINT](Run-EWAS-by-using-glint)
 <br>
-
 12\. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 <br>
-13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
-<br>
-15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
 
 [Instructions for developers](Instructions-for-developers)
