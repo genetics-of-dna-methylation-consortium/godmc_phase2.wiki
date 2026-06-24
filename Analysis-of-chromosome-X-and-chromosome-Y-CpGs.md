@@ -31,45 +31,31 @@ conda env create -f ./resources/bin/hase/environment.yml
 conda activate hase_py2
 ```
 
-### Convert to HASE format
-We need to generate the correct format for the MeQTL analysis software (HASE). To convert PLINK to HASE format, you need to run the following script from your home directory:
+### Convert to HASE format and create mapper files
+First we need to check that the reference panel files `ref-hrc.ref.gz` and `ref-hrc.ref_info.h5` have been downloaded in step 01:
+```
+ls ./resources/bin/hase/data
+```
 
+We need to generate the correct format for the MeQTL analysis software (HASE) and map the converted data to the HRC reference panel.
 
+To do this, you need to run the following script from your home directory:
 
 ``` 
     ./05a-preparation.sh
 ```
 
-This script will copy the PLINK files from script 02 to `/processed_data/hase/hase_in_female` and `/processed_data/hase/hase_in_male`. It then converts the data into h5 files into "genotype", "individuals" and "probes" directory in `/processed_data/hase/hase_converting_female` and `/processed_data/hase/hase_converting_male`.
+This script will copy the PLINK files from script 02 to `/processed_data/hase/hase_in_female` and `/processed_data/hase/hase_in_male`. It then converts the data into h5 files into "genotype", "individuals" and "probes" directory in `/processed_data/hase/hase_converting_female` and `/processed_data/hase/hase_converting_male`.  
 
-### Create mapper files
-
-Next we need to run two scripts to map the converted data to the HRC reference panel. 
-
-First we need to check that the reference panel files `ref-hrc.ref.gz` and `ref-hrc.ref_info.h5` have been downloaded in step 01:
-
-```
-ls ./resources/bin/hase/data
-```
-
-Then we need to run
-```
-./05b-encoding_sexchr_CpG.sh
-```
-to solve issues with variant names and flipped alleles.
-
-Next we will map the files to the HRC reference file.
-```
-./05c-single-site-analysis.sh
-```
-
-This will generate the following files:
+It will save information about mapping here:
 
 ```
 source config
 ls -l ${hase_mapping_female}
 ls -l ${hase_mapping_male}
 ```
+
+The script will print a summary with the overlap of the genotype data with the reference panel and will create three files:
 
 - `flip_{reference panel name}_{study name}.npy` - info about flipped alleles
 - `keys_{reference panel name}_{study name}.npy` - reference variants names
@@ -80,7 +66,7 @@ ls -l ${hase_mapping_male}
 So far it has not been possible to run a full surface mQTL meta-analysis across multiple cohorts due to the massive file sizes. Therefore HASE implemented the encode method (HD partial derivatives) to reduce file size. This method does not exchange private data. More details in [HASE paper](https://doi.org/10.1038/srep36076)
 
 ```
-./05d-encoding.sh
+05b-encoding_sexchr_CpG.sh
 ```
 
 HASE will create several directories in `ls ${hase_encoding_female}` and `ls ${hase_encoding_male}` : `encode_genotype`, `encode_individuals`, `encode_phenotype`. Additionally it will save two numpy files `F.npy` and `F_inv.npy` - matrix, which were used to encode data.
@@ -90,30 +76,25 @@ HASE will create several directories in `ls ${hase_encoding_female}` and `ls ${h
 Single site analysis means computing only partial derivatives for sharing with central site, therefore significantly reduces computational time.
 
 ```
-./05e-single-site-analysis.sh
+./05c-single-site-analysis.sh
 ```
 
 HASE will create several numpy files in the `${hase_single_site_female}` and ${hase_single_site_male} folder. These files contain partial derivatives, which will be shared with central site for the meta-analysis.
 
-We will tar the results before uploading.
+# Check, compress and encyrpt results files for upload
+
+To check that everything ran successfully and compress all the output files from 10 and 11, please run:
 
 ```
-./05f-tar_results.sh
+./05d-check_compress_data.sh -c /path/to/your/config/file
 ```
 
-### Upload the results
+This indicates that two compressed files, namely `XXX_${study_name}.tgz.md5sum` and `XXX_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to the GoogleDrive. Please follow the steps below to finish the upload:
 
-To check that everything ran successfully, please run:
+1. Please download them to your local machine first;
+2. Please upload the `XXX_${study_name}.tgz.md5sum` and `XXX_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`;
 
-```
-./check_upload.sh 05 check
-```
+Please note that this step replaces the need to use the `check_upload.sh` script. 
 
-This should tell you that `Section 04 has been successfully completed!`. Now please upload the results like this:
-
-```
-./check_upload.sh 04 upload
-```
-
-It will make sure everything looks correct and connect to the sftp server. It will request your password (this should have been provided to you along with your username). Once you have entered your password it will upload the results files from section 04.
+Thank you so much. We hope you've enjoyed running our pipeline.
 
