@@ -44,7 +44,7 @@
 <br>
 6\. [Run interacting meQTL analysis and missing vmeQTLs](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Run-interacting-meQTL-analysis-and-missing-vmeQTLs)
 <br>
-13\. [Run GWAS of MZ twinning](Run-GWAS-of-MZ-twinning)
+13\. [Run GWAS of MZ twinning epigenetic signature](Run-GWAS-of-MZ-twinning)
 <br>
 15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
 <br>
