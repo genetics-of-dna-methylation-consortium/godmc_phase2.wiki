@@ -4,6 +4,8 @@
 
 **Scripts status:** Ready
 
+**Branch name:** pca_loadings
+
 **Prerequisite scripts:** 00-setup_folders.sh, 01-check_data.sh, 02a-snp_data.sh
 
 **Data report method:** email
@@ -49,11 +51,4 @@ pip install hail
 ```
 Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 65 GB of memory.
 
-### Once PCA is complete, please compress and encrypt the results:
-```bash
-source config
-cd ${home_directory}
-tar -zcf results/02/${study_name}_pcaloadings.tgz results/02/${study_name}_globalPCA.png results/02/logs_c/
-gpg --output results/02/${study_name}_pcaloadings.tgz.gpg --symmetric --cipher-algo AES256 results/02/${study_name}_pcaloadings.tgz
-```
-#### Please download the gpg file from `results/02` folder to your local machine and share it with Haotian Tang via email (er20212@bristol.ac.uk), along with your encryption passphrase.
+### Once PCA projection is complete, please download the file named ${study_name}_globalPCA_cleandat.png from the results/02 folder to your local machine and share it with Haotian Tang and Josine Min by email at [haotian.tang@bristol.ac.uk](mailto:haotian.tang@bristol.ac.uk) and [Josine.Min@bristol.ac.uk](mailto:Josine.Min@bristol.ac.uk).
