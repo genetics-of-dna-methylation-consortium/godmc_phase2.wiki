@@ -22,7 +22,7 @@
 
 [I don't have rights to install any software myself can I still run the pipeline?](sudo-rights)
 
-[](pca-loadings)
+[Unclustered PCA plot](pca-loadings)
 
 
 
