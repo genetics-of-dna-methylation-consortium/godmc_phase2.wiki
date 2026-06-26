@@ -51,4 +51,5 @@ pip install hail
 ```
 Running this script on genetic data with ~3,000 samples and ~6.8 million variants takes approximately 10 minutes by using 65 GB of memory.
 
-### Once PCA projection is complete, please download the file named ${study_name}_globalPCA_cleandat.png from the results/02 folder to your local machine and share it with Haotian Tang and Josine Min by email at [haotian.tang@bristol.ac.uk](mailto:haotian.tang@bristol.ac.uk) and [Josine.Min@bristol.ac.uk](mailto:Josine.Min@bristol.ac.uk).
+### Once PCA projection is complete
+Please download the file named ${study_name}_globalPCA_cleandat.png from the results/02 folder to your local machine and share it with Haotian Tang and Josine Min by email at [haotian.tang@bristol.ac.uk](mailto:haotian.tang@bristol.ac.uk) and [Josine.Min@bristol.ac.uk](mailto:Josine.Min@bristol.ac.uk).
