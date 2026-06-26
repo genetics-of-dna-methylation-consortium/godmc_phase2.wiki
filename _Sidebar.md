@@ -52,8 +52,6 @@
 
 ### Under development
 
-02c\. [Run pca by using loadings](Run-pca-by-using-loadings)
-<br>
 09\. [Run EWAS by using GLINT](Run-EWAS-by-using-glint)
 <br>
 12\. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
