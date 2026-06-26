@@ -22,7 +22,7 @@
 
 [I don't have rights to install any software myself can I still run the pipeline?](sudo-rights)
 
-[Unclustered PCA plot](Run-pca-by-using-loadings)
+[How to investigate an unclustered or V-shaped PCA plot](Run-pca-by-using-loadings)
 
 
 
