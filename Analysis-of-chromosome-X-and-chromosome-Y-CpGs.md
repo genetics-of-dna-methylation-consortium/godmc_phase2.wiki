@@ -8,6 +8,20 @@
 
 **Data upload method:** Manual upload to GoogleDrive.
 
+## Summary
+
+Module 05 performs sex-stratified meQTL analysis for sex-chromosome methylation probes using HRC-imputed SNPs.
+
+The analysis is split by sex because chromosome X genotype data have sex-specific ploidy and coding considerations. Female and male samples are therefore processed separately from the genotype preparation step onwards.
+
+In this module:
+
+- Female samples are analysed for chrX methylation probes.
+- Male samples are analysed for chrX and chrY methylation probes.
+- Genetic variants are mapped to the HRC reference panel.
+- HASE is used to generate encoded single-site meta-analysis inputs.
+- Optional positive-control validation scripts compare HASE output against a PLINK-based GWAS for one selected CpG.
+
 ### Background 
 A primary role for epigenetic mechanisms, and in particular DNA methylation, is the inactivation of one copy of the X chromosome in females to maintain dosage equivalence between females who carry two copies of the X chromosome, and males who carry a single copy. The identification of autosomal genetic variants affecting chromosome X methylation in females can shed light on the genes and processes involved in X inactivation. Indeed, an analysis of 1867 female and 1398 male samples profiled using the 450k array identified three female-specific loci associated with DNA methylation in regions variably escaping X-chromosome inactivation ([Luijk et al. Nature Communications 2018](https://doi.org/10.1038/s41467-018-05714-3)).
 
