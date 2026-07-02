@@ -20,7 +20,7 @@ The analysis is split by sex because chromosome X genotype data have sex-specifi
 - Male samples are analysed for chrX and chrY methylation probes.
 - Genetic variants are mapped to the HRC reference panel.
 - HASE is used to generate encoded single-site meta-analysis inputs.
-- Optional positive-control validation scripts compare HASE output against a PLINK-based GWAS for one selected CpG.
+- Optional positive-control validation scripts compare HASE output against a PLINK-based GWAS for cg06307153.
 
 ### Inclusion criteria
 1. We include all chrX and Y DNA methylation sites covered by the EPIC array. 
