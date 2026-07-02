@@ -1,6 +1,6 @@
 # MODULE STATUS
 
-**Developers:** Bas Heijmans & Anh Nguyen & Xiaopu Zhang
+**Developers:** Bas Heijmans & Anh Nguyen & Xiaopu Zhang & Haotian Tang & Josine Min
 
 **Scripts status:** Release in July 2026
 
@@ -23,7 +23,7 @@ To create a saturated catalog of genetic effects on DNA methylation of the sex c
 * Use HASE software to perform meQTL analysis of chrX and Y probes against all SNPs for males only
 
 ### Setup
-We have developed a new python 2.7 compatible version of HASE (light hase) for this project which you can find in the `./resources/bin/hase` folder. This is a different HASE version as used in module 04.
+We have developed a new Python 2.7-compatible version of HASE (light hase) for this project, which you can find in the `./resources/bin/light_hase` folder. This is a different HASE version, as used in module 04.
 
 ```
 #Create the Conda Environment
@@ -32,7 +32,7 @@ conda activate hase_py2
 ```
 
 ### Convert to HASE format and create mapper files
-First we need to check that the reference panel files `ref-hrc.ref.gz` and `ref-hrc.ref_info.h5` have been downloaded in step 01:
+First, we need to check that the reference panel files `ref-hrc.ref.gz` and `ref-hrc.ref_info.h5` have been downloaded in step 01:
 ```
 ls ./resources/bin/hase/data
 ```
@@ -42,10 +42,13 @@ We need to generate the correct format for the MeQTL analysis software (HASE) an
 To do this, you need to run the following script from your home directory:
 
 ``` 
-    ./05a-preparation.sh
+./05a-preparation.sh
 ```
-
-This script will copy the PLINK files from script 02 to `/processed_data/hase/hase_in_female` and `/processed_data/hase/hase_in_male`. It then converts the data into h5 files into "genotype", "individuals" and "probes" directory in `/processed_data/hase/hase_converting_female` and `/processed_data/hase/hase_converting_male`.  
+If your config file is not in the home directory, please use (this also applies to other scripts in Module 05):
+```
+./05a-preparation.sh -c /path/to/your/config
+```
+This script will copy the PLINK files from script 02 to `/processed_data/hase/hase_in_female` and `/processed_data/hase/hase_in_male`. It then converts the data into H5 files into "genotype", "individuals,", and "probes" directories in `/processed_data/hase/hase_converting_female` and `/processed_data/hase/hase_converting_male`.  
 
 It will save information about mapping here:
 
@@ -55,7 +58,7 @@ ls -l ${hase_mapping_female}
 ls -l ${hase_mapping_male}
 ```
 
-The script will print a summary with the overlap of the genotype data with the reference panel and will create three files:
+The script will print a summary of the overlap of the genotype data with the reference panel and will create three files:
 
 - `flip_{reference panel name}_{study name}.npy` - info about flipped alleles
 - `keys_{reference panel name}_{study name}.npy` - reference variants names
