@@ -172,7 +172,7 @@ To check that everything ran successfully and compress all the output files from
 This indicates that two compressed files, namely `XXX_${study_name}.tgz.md5sum` and `XXX_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
-2. Please upload the `XXX_${study_name}.tgz.md5sum` and `XXX_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`;
+2. Please upload the `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`;
 
 Please note that this step replaces the need to use the `check_upload.sh` script. 
 
