@@ -169,7 +169,7 @@ To check that everything ran successfully and compress all the output files from
 ./05f-check_compress_data.sh -c /path/to/your/config/file
 ```
 
-This indicates that two compressed files in your `${home_directory}`, namely `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
+This indicates that two compressed files in your `${home_directory}/results`, namely `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
 2. Please upload the `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg` via this link `https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`;
