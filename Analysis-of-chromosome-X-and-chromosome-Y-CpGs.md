@@ -166,7 +166,7 @@ ${home_directory}/results/05/sexchr_positive_control_validation
 To check that everything ran successfully and compress all the output files from 05, please run:
 
 ```
-./05d-check_compress_data.sh -c /path/to/your/config/file
+./05f-check_compress_data.sh -c /path/to/your/config/file
 ```
 
 This indicates that two compressed files, namely `XXX_${study_name}.tgz.md5sum` and `XXX_${study_name}.tgz.gpg`, have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
