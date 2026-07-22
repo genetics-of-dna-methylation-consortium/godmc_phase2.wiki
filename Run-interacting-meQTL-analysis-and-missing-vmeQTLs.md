@@ -23,6 +23,7 @@ Interaction analysis is conducted using a [modified version of tensorQTL](https:
 
 As a reference for running time, we have recorded how long to run each script in a dataset (N=1325)
 <img width="772" height="406" alt="Screenshot 2026-07-22 at 22 42 46" src="https://github.com/user-attachments/assets/db8d4e71-6cfd-46a0-b049-bb1266140ad6" />
+
 For all scripts, you can find submission templates in ./submission_scripts_template/.
 
 ## Setup
