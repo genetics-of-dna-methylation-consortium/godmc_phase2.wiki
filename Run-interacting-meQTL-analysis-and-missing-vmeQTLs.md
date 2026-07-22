@@ -11,23 +11,143 @@
 Please contact Xiaopu Zhang (xiaopu.1.zhang@kcl.ac.uk) if you have any queries.
 
 ## Background
-Genetic associations may change under certain conditions, for example, there may be sex-specific, age-specific, or cell type-specific effects. We can test this by fitting interactions between age/sex/cell-type and genotype. Given that the genome-wide interaction analysis brings a heavy computational burden, we focused on a candidate list of genetic variants and CpGs detected from module 07.
+Genetic associations may change under certain conditions, for example, there may be sex-specific, age-specific, or cell type-specific effects. We can test this by fitting interactions between age/sex/cell-type and genotype. Given that the genome-wide interaction analysis brings a heavy computational burden, we used the approach to identify vmeQTLs ([Zhang et al., 2026](https://link.springer.com/article/10.1186/s13059-026-03947-w))  to shortlist a candidate list of SNPs and CpGs involved in interaction analysis from [module 07](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Run-variance-meQTL-analysis).
 
 ## Inclusion criteria
-Cohorts with **EPIC v1** data are encouraged to participate; prior participation in Module 07 (now closed) is **NOT** mandatory.
+Cohorts with **EPIC v1** data are encouraged to participate; prior participation in module 07 (now closed) is **NOT** mandatory.
 
 ## Strategy
-Module 07 applied the vmeQTL approach ([Zhang et al., 2026](https://link.springer.com/article/10.1186/s13059-026-03947-w)) to identify genetic variants and CpGs which might be involved in gene-environment interactions. Meta-analysis of module 07 has generated the list to carry out interaction analysis for module 06.
+Meta-analysis of module 07 has generated the list of cis-vmeQTLs and CpGs to carry out interaction analysis for module 06. In addition to that, a list of SNPs and CpGs of interests are included to explore the trans-vmeQTL effects.
 
-Interaction analysis will be conducted using a [modified version of tensorQTL](https://github.com/ZXiaopu/tensorqtl_godmc)(the original version of tensorQTL can be found [here](https://github.com/broadinstitute/tensorqtl/tree/master)).
+Interaction analysis is conducted using a [modified version of tensorQTL](https://github.com/ZXiaopu/tensorqtl_godmc)(the original version of tensorQTL can be found [here](https://github.com/broadinstitute/tensorqtl/tree/master)), on both cis- and trans- vmeQTLs and related CpGs
+
+As a reference for running time, we have recorded how long to run each script in a dataset (N=1325)
+<img width="1075" height="359" alt="Screenshot 2026-07-22 at 22 40 34" src="https://github.com/user-attachments/assets/022ab9e6-5ab2-44fd-b25b-8b858808a7ff" />
+
+## Setup
+1/ We have developed an environment of modified tensorqtl for this module, you can find it in `./resources/bin/tensorqtl/` folder. Please create this environment.
+```bash
+mamba env create -f ./resources/bin/tensorqtl/tensorqtl_env.yml
+mamba activate tensorqtl_godmc
+```
+2/ Add a tab-delimited BMI file “BMI.txt” in input_data, two columns (IID, BMI) as the example below shows. 
+```
+IID BMI
+1 25
+2 27.1
+...
+```
+If you do not have BMI information, keep the header and leave it empty like below.
+```
+IID BMI
+```
+3/ Please add `BMI=”input_data/BMI.txt”` to your ./config file
 
 ### 06a-prepare_phase2_requirements.sh
-This script checks if all required data are ready and converted genotype and DNA methylation data to the required formats.
+This script prepares and processes the input data for the whole module 06, including genotype, DNA methylation, and environmental factor data.
+Please run the script as 
+`bash ./06a-prepare_phase2_requirements.sh`
+Please check if you have the following files and also log file
+```
+ls ./processed_data/genetic_data/tabfile/data.tab.[1-genetic_chunk].bed | wc -l # should be the same number as ${genetic_chunk}
+ls ./processed_data/genetic_data/tabfile/data.chr.[1-22].bed | wc -l # should be 22
+ls ./processed_data/genetic_data/tabfile/data.prunedSNPs.chr[1-22].bed # should be 22
+ls ./processed_data/genetic_data/tabfile/data.vQTLs.bed 
+ls ./results/06/E_summary.csv
+ls ./results/06/E_plots.pdf
+grep "successfully" results/06/logs_a/log.txt
+```
 
 ### 06b-missing_association.sh
-This script is **ONLY** required to run by cohorts participated into module 07.
-Module 07 ran 3 methods (BF, DRM, and SVLM) to identify vmeQTLs using the software OSCA. Due to the implementation of OSCA, 34,137 CpGs were only detected by BF but not by DRM and SVLM. These CpGs will be rerun in this script
+Module 07 ran 3 methods (BF, DRM, and SVLM) to identify vmeQTLs using the software OSCA. Due to the implementation of OSCA, 34,137 CpGs were only detected by BF but not by DRM and SVLM. These CpGs will be rerun with DRM and SVLM methods implemented in updated OSCA in this script
+
+Please skip 06b if your cohort has not been included in the module 07 meta-analysis. This script includes a step to check if your cohort is included. If you have any doubts, please contact [Xiaopu](xiaopu.1.zhang@kcl.ac.uk).
+
+Please run it as
+`bash 06b-missing_associations.sh [chr]`
+These 34k CpGs were not on chromosome 13-15,21-22, so the input [chr] should be the number between 1-12 and 16-20.
+You can find a template to run 06b at ./submission_scripts_template/godmc_06b_template.sh
+
+Please check
+- No temporary folders called “oscatmp_[digits]_1_1” in ${scripts_directory}. 06b generates these temporary folders, which will be deleted after 06b runs successfully. If they were not deleted, the 06b job might still be running or have failed.
+- Check the log file `results/06/logs_b/log.txt` has reported “06b chr[chr] has been done successfully at [time]”
 
 ### 06c-GEinteraction.sh
-This script runs GE interaction analysis with both CPU and GPU options.
+This script runs GxE interaction analysis on candidate SNPs and CpGs from module 07 meta-analysis results (~128K CpGs). It conducts the interaction analysis with age, sex, age*sex, age^2, age^2*sex, smoking, BMI, cell component, and genetic PCs. Except for BMI, all other factors were already generated in module 03.
 
+Only P<5e-8 G-genetic PC results will be saved while P=1 is the threshold for interaction analysis with other Es. We hypothesised that vmeQTLs interacted with genetic PCs might be the genetic variants interacted with genetic contexts, which might refer to epistasis. However, it’s impossible to run meta-analysis on G-genetic PC interactions; therefore, follow-up analysis will only focus on vmeQTLs and CpGs repeatedly detected to significantly interact with genetic PCs in multiple cohorts.
+
+Because this script performs cis-analysis only, we will submit jobs by chromosome, ensuring that the input genotype and DNA methylation data are on the same chromosome for each job to save time. To do that, please use or modify `./submission_scripts_template/godmc_06c_template.sh`
+
+Please check –
+```
+cd results/06/logs_c
+grep “successfully” log.txt*
+```
+
+- To find out which log file does not print “successfully” run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
+`sbatch 06c.interaction_cis.sh $genetic_chunk $chr`
+eg. if you see log.txt_genetic9_chr2 is failed, resubmit sbatch `06c.interaction_cis.sh 9 2`
+
+###06d.vmeQTL_detection_candidateSNPs.sh
+We have collected the summary statistics from 14 previous variance QTL analyses, observing 1,375 vQTLs. 06d runs the vmeQTL detection on the 1,375 genetic variants against all EPIC probes. vmeQTL detection used BF, DRM, and SVLM methods, implemented in OSCA.
+Please run 06d as
+```
+bash 06d.vmeQTL_detection_candidateSNPs.sh BF [chr]
+bash 06d.vmeQTL_detection_candidateSNPs.sh drm [chr]
+bash 06d.vmeQTL_detection_candidateSNPs.sh svlm [chr]
+```
+You can find a template to run 06d at `./submission_scripts_template/ godmc_06d_template.sh`
+Please check 
+```
+cd results/06/logs_d
+grep “successfully” results/06/logs_d/log.txt*
+```
+- To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
+`sbatch 06c.interaction_cis.sh $genetic_chunk $chr`
+eg. if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
+
+###06e.vmeQTL_detection_candidateCpGs.sh
+06e runs the vmeQTL detection on the 457 CpGs against genome-wide pruned SNPs using BF, DRM, and SVLM methods
+Please run 06e as
+```
+bash 06e.vmeQTL_detection_candidateCpGs.sh BF [chr]
+bash 06e.vmeQTL_detection_candidateCpGs.sh drm [chr]
+bash 06e.vmeQTL_detection_candidateCpGs.sh svlm [chr]
+```
+You can find a template to run 06e at `./submission_scripts_template/godmc_06e_template.sh`
+Please check 
+```
+cd results/06/logs_e
+grep “successfully” results/06/logs_e/log.txt*
+```
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e.vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
+eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
+
+###06f.interaction_trans_candidateSNPs.sh
+As a follow-up analysis of 06d, this script runs the interaction analysis on the 1,375 vQTLs and all EPIC probes. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
+Please run 06f as 
+```
+bash 06f.interaction_trans_candidateSNPs.sh [1-meth_chunks] # ${meth_chunks} is in config file, default is 100
+```
+You can find a template to run 06f at `./submission_scripts_template/godmc_06f_template.sh`
+
+Please check –
+```
+cd results/06/logs_f/
+grep “successfully” log.txt*
+```
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06f.interaction_trans_candidateSNPs.sh $chunk`
+
+06g.interaction_trans_candidateCpGs.sh
+As a follow-up analysis of 06g, this script runs the interaction analysis on the 457 CpGs and genome-wide pruned SNPs. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
+Please run 06g as 
+`bash 06g.interaction_trans_candidateCpGs.sh [1-22]` 
+You can find a template to run 06g at ./submission_scripts_template/godmc_06g_template.sh
+
+Please check 
+```
+cd results/06/logs_g/
+grep “successfully” log.txt*
+```
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06g.interaction_trans_candidateCpGs.sh $chr`
