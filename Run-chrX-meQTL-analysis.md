@@ -6,7 +6,7 @@
 
 **Prerequisite scripts:** _scripts 00, 01, 02, 03_
 
-**Data upload method:** Automated upload to the Bristol SFTP server; interactive authentication may be required.
+**Data upload method:** Automated upload to the Bristol SFTP server
 
 ## Summary
 
@@ -15,7 +15,7 @@ Module 16 runs sex-stratified meQTL analyses of sex-chromosome variants against 
 - Females: chrX methylation probes and autosomal methylation probes are tested against the available sex-chromosome variants.
 - Males: chrX, chrY and autosomal methylation probes are tested against the available sex-chromosome variants.
 - Genotypes and methylation phenotypes are split by sex before HASE processing.
-- The genotype preparation requests `X`, `Y`, `XY`, `PAR1` and `PAR2`; the variants retained depend on what is available in the cohort data.
+- Available sex-chromosome variants are required for this module.
 - Female-only, male-only and mixed-sex cohorts are supported.
 - `16e` and `16f` are required positive-control validation steps.
 
@@ -23,16 +23,16 @@ Module 16 runs sex-stratified meQTL analyses of sex-chromosome variants against 
 
 - Sex-specific, all-probe methylation phenotype files are prepared in PLINK `.fam` sample order.
 - Sex-chromosome variants are extracted separately for females and males and mapped to the HRC reference panel.
-- HASE is used to generate shareable, sex-specific meta-analysis inputs without sharing raw individual-level genotype or methylation data.
-- A HASE `meta-classic` analysis and an independent PLINK2 GWAS are run for the positive-control CpG `cg02883100`.
+- HASE is used to generate shareable, sex-specific meta-analysis inputs without sharing raw individual-level genotype or methylation data. PAR regions are not recoded in the reference file, leading to loss of chr 25 in HASE steps.
+- A HASE single-cohort analysis and an independent PLINK2 GWAS are run for the positive-control CpG `cg02883100`.
 - HASE and PLINK effect estimates are aligned by allele and compared using beta and standard-error plots.
 - The meta-analysis inputs and validation outputs are archived for upload to the central SFTP site in Bristol.
 
 ### Inclusion criteria
 
-1. We include all methylation probes available after cohort-level quality control. Female analyses include autosomal and female chrX probes; male analyses include autosomal, male chrX and male chrY probes.
-2. We use sex-chromosome variants imputed using the HRC reference panel (build 37) to provide high resolution of QTL signals. The pipeline requests chrX, chrY, XY and pseudoautosomal-region variants where available.
-3. We use [HASE](https://github.com/roshchupkin/hase) to analyse and meta-analyse the full surface of sex-chromosome variant associations with methylation.
+1. We include all methylation probes available after cohort-level quality control. Female analyses include autosomal and female chrX probes; male analyses include autosomal, male chrX, and male chrY probes.
+2. We use sex-chromosome variants imputed using the HRC reference panel (build 37) to provide high resolution of QTL signals. The pipeline can deal with both chrX and chrY.
+3. We use adapted [HASE (light branch)](https://github.com/CAWarmerdam/hase/tree/light) to analyse and meta-analyse the full surface of sex-chromosome variant associations with methylation.
 
 ### Background
 
@@ -52,11 +52,7 @@ If the HASE environment has not already been created, create it using:
 conda env create -f ./resources/bin/hase/environment.yml
 ```
 
-Activate it when instructed below:
-
-```bash
-conda activate hase_py2
-```
+Activate it when instructed (see the **Run Order** section)
 
 The HRC build 37 reference files prepared in Module 01 must be present before running `16b`:
 
