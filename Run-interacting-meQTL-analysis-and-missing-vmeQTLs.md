@@ -91,7 +91,7 @@ grep “successfully” log.txt*
 `sbatch 06c.interaction_cis.sh $genetic_chunk $chr`
 eg. if you see log.txt_genetic9_chr2 is failed, resubmit sbatch `06c.interaction_cis.sh 9 2`
 
-###06d.vmeQTL_detection_candidateSNPs.sh
+### 06d.vmeQTL_detection_candidateSNPs.sh
 We have collected the summary statistics from 14 previous variance QTL analyses, observing 1,375 vQTLs. 06d runs the vmeQTL detection on the 1,375 genetic variants against all EPIC probes. vmeQTL detection used BF, DRM, and SVLM methods, implemented in OSCA.
 Please run 06d as
 ```
@@ -109,7 +109,7 @@ grep “successfully” results/06/logs_d/log.txt*
 `sbatch 06c.interaction_cis.sh $genetic_chunk $chr`
 eg. if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
 
-###06e.vmeQTL_detection_candidateCpGs.sh
+### 06e.vmeQTL_detection_candidateCpGs.sh
 06e runs the vmeQTL detection on the 457 CpGs against genome-wide pruned SNPs using BF, DRM, and SVLM methods
 Please run 06e as
 ```
@@ -126,7 +126,7 @@ grep “successfully” results/06/logs_e/log.txt*
 To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e.vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
 eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
 
-###06f.interaction_trans_candidateSNPs.sh
+### 06f.interaction_trans_candidateSNPs.sh
 As a follow-up analysis of 06d, this script runs the interaction analysis on the 1,375 vQTLs and all EPIC probes. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
 Please run 06f as 
 ```
@@ -141,7 +141,7 @@ grep “successfully” log.txt*
 ```
 To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06f.interaction_trans_candidateSNPs.sh $chunk`
 
-06g.interaction_trans_candidateCpGs.sh
+### 06g.interaction_trans_candidateCpGs.sh
 As a follow-up analysis of 06g, this script runs the interaction analysis on the 457 CpGs and genome-wide pruned SNPs. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
 Please run 06g as 
 `bash 06g.interaction_trans_candidateCpGs.sh [1-22]` 
