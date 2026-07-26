@@ -74,14 +74,19 @@ Please check
 - No temporary folders called “oscatmp_[digits]_1_1” in ${scripts_directory}. 06b generates these temporary folders, which will be deleted after 06b runs successfully. If they were not deleted, the 06b job might still be running or have failed.
 - Check the log file `results/06/logs_b/log.txt` has reported “06b chr[chr] has been done successfully at [time]”
 
-### 06c-GEinteraction.sh
+### 06c-interaction_cis.sh
 This script runs GxE interaction analysis on candidate SNPs and CpGs from module 07 meta-analysis results (~128K CpGs). It conducts the interaction analysis with age, sex, age*sex, age^2, age^2*sex, smoking, BMI, cell component, and genetic PCs. Except for BMI, all other factors were already generated in module 03.
 
-Only P<5e-8 G-genetic PC results will be saved while P=1 is the threshold for interaction analysis with other Es. We hypothesised that vmeQTLs interacted with genetic PCs might be the genetic variants interacted with genetic contexts, which might refer to epistasis. However, it’s impossible to run meta-analysis on G-genetic PC interactions; therefore, follow-up analysis will only focus on vmeQTLs and CpGs repeatedly detected to significantly interact with genetic PCs in multiple cohorts.
+Only P<5e-8 G-genetic PC results will be saved while P=1 is the threshold for interaction analysis with other Es. We hypothesised that vmeQTLs interacting with genetic PCs might represent genetic variants interacting with genetic contexts, which could refer to epistasis. However, it’s impossible to run meta-analysis on G-genetic PC interactions; therefore, follow-up analysis will only focus on vmeQTLs and CpGs repeatedly detected to significantly interact with genetic PCs in multiple cohorts.
+
+06c needs to use the tensorqtl_godmc environment. Please activate the environment before running 06c. 
+```
+mamba activate tensorqtl_godmc
+```
 
 Because this script performs cis-analysis only, we will submit jobs by chromosome, ensuring that the input genotype and DNA methylation data are on the same chromosome for each job to save time. To do that, please use or modify `./submission_scripts_template/godmc_06c_template.sh`
 
-Please check –
+After running 06c, please check –
 ```
 cd results/06/logs_c
 grep “successfully” log.txt*
@@ -106,7 +111,7 @@ cd results/06/logs_d
 grep “successfully” results/06/logs_d/log.txt*
 ```
 - To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
-`sbatch 06c.interaction_cis.sh $genetic_chunk $chr`
+`sbatch 06d.vmeQTL_detection_candidateSNPs.sh $method $chr`
 eg. if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
 
 ### 06e.vmeQTL_detection_candidateCpGs.sh
@@ -128,13 +133,15 @@ eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by ru
 
 ### 06f.interaction_trans_candidateSNPs.sh
 As a follow-up analysis of 06d, this script runs the interaction analysis on the 1,375 vQTLs and all EPIC probes. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
-Please run 06f as 
+
+06f needs to use the tensorqtl_godmc environment. Please activate the environment before running 06f. 
 ```
+mamba activate tensorqtl_godmc
 bash 06f.interaction_trans_candidateSNPs.sh [1-meth_chunks] # ${meth_chunks} is in config file, default is 100
 ```
 You can find a template to run 06f at `./submission_scripts_template/godmc_06f_template.sh`
 
-Please check –
+After running 06f, please check –
 ```
 cd results/06/logs_f/
 grep “successfully” log.txt*
@@ -143,9 +150,13 @@ To find out which log file does not print “successfully”, run `find . -type 
 
 ### 06g.interaction_trans_candidateCpGs.sh
 As a follow-up analysis of 06g, this script runs the interaction analysis on the 457 CpGs and genome-wide pruned SNPs. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
-Please run 06g as 
-`bash 06g.interaction_trans_candidateCpGs.sh [1-22]` 
-You can find a template to run 06g at ./submission_scripts_template/godmc_06g_template.sh
+
+06g needs to use the tensorqtl_godmc environment. Please activate the environment before running 06g. 
+```
+mamba activate tensorqtl_godmc
+bash 06g.interaction_trans_candidateCpGs.sh [1-22]
+``` 
+You can find a template to run 06g at `./submission_scripts_template/godmc_06g_template.sh`
 
 Please check 
 ```
