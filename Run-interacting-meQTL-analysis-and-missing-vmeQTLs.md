@@ -43,7 +43,7 @@ If you do not have BMI information, keep the header and leave it empty like belo
 ```
 IID BMI
 ```
-3/ Please add `BMI=”input_data/BMI.txt”` to your ./config file
+3/ Please add `BMI=”input_data/BMI.txt”` to ./config; Please fill R_directory in ./config - 06c will report a bug if leaving it empty. To find your R_directory, run ```which R```
 
 ### 06a-prepare_phase2_requirements.sh
 This script prepares and processes the input data for the whole module 06, including genotype, DNA methylation, and environmental factor data.
