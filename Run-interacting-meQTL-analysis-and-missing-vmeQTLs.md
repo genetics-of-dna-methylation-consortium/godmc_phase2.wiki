@@ -45,6 +45,20 @@ IID BMI
 ```
 3/ Please add `BMI=”input_data/BMI.txt”` to ./config; Please fill R_directory in ./config - 06c/06f/06g will report a bug if leaving it empty. To find your R_directory, run ```which R```
 
+4/ Install the R packages below if they were not available
+```
+install.packages("future.apply")
+install.packages("data.table")
+install.packages("arrow")
+if (!require("BiocManager", quietly = TRUE))
+	install.packages("BiocManager")
+if (!require("remotes"))
+	install.packages("remotes") 
+remotes::install_github("perishky/meffil")
+```
+
+5/ Download files from Google Drive (https://drive.google.com/drive/folders/1axQSvRwnExo_KuKNZMGbfA1o3K_IhMls). Put vmeQTL_phase1_cohort_list.txt and vmeQTL_list[1-5].txt to ```./resources/methylation/vmeQTL```, and put pruned_snps_vmeQTL_phase2_chr[1-22] to ```./resources/genetics```
+
 ### 06a-prepare_phase2_requirements.sh
 This script prepares and processes the input data for the whole module 06, including genotype, DNA methylation, and environmental factor data.
 Please run the script as 
