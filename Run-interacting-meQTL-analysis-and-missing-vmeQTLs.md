@@ -59,10 +59,10 @@ remotes::install_github("perishky/meffil")
 
 5/ Download files from Google Drive (https://drive.google.com/drive/folders/1axQSvRwnExo_KuKNZMGbfA1o3K_IhMls). Put vmeQTL_phase1_cohort_list.txt and vmeQTL_list[1-5].txt to ```./resources/methylation/vmeQTL```, and put pruned_snps_vmeQTL_phase2_chr[1-22] to ```./resources/genetics```
 
-### 06a-prepare_phase2_requirements.sh
+### 06a-process_input_data.sh
 This script prepares and processes the input data for the whole module 06, including genotype, DNA methylation, and environmental factor data.
 Please run the script as 
-`bash ./06a-prepare_phase2_requirements.sh`
+`bash ./06a-process_input_data.sh`
 Please check if you have the following files and also log file
 ```
 ls ./processed_data/genetic_data/tabfile/data.tab.[1-genetic_chunk].bed | wc -l # should be the same number as ${genetic_chunk}
@@ -122,7 +122,7 @@ You can find a template to run 06d at `./submission_scripts_template/ godmc_06d_
 Please check 
 ```
 cd results/06/logs_d
-grep “successfully” results/06/logs_d/log.txt*
+grep “successfully” log.txt*
 ```
 - To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
 `sbatch 06d.vmeQTL_detection_candidateSNPs.sh $method $chr`
@@ -140,7 +140,7 @@ You can find a template to run 06e at `./submission_scripts_template/godmc_06e_t
 Please check 
 ```
 cd results/06/logs_e
-grep “successfully” results/06/logs_e/log.txt*
+grep “successfully” log.txt*
 ```
 To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e.vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
 eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
