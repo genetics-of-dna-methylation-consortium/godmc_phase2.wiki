@@ -39,13 +39,16 @@ IID BMI
 2 27.1
 ...
 ```
-If you do not have BMI information, keep the header and leave it empty like below.
+* If only part of the samples with BMI information, fill NA to the missing samples.
+* If you do not have BMI information, keep the header and leave it empty, as shown below.
 ```
 IID BMI
 ```
-3/ Please add `BMI=”input_data/BMI.txt”` to ./config; Please fill R_directory in ./config - 06c/06f/06g will report a bug if leaving it empty. To find your R_directory, run ```which R```
+3/ Add `BMI=”input_data/BMI.txt”` to ./config; 
 
-4/ Install the R packages below if they were not available
+4/ Fill R_directory in ./config - 06c/06f/06g will report a bug if leaving it empty. To find your R_directory, run ```which R```
+
+5/ Install the R packages below if they were not available
 ```
 install.packages("future.apply")
 install.packages("data.table")
