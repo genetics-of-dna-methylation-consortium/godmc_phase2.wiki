@@ -2,7 +2,7 @@
 
 **Developers:** Xiaopu Zhang (xiaopu.1.zhang@kcl.ac.uk)
 
-**Scripts status:** In development, scripts are expected to be released in **July 2026**
+**Scripts status:** Ready. Please upload your results before **Sep 30th, 2026**
 
 **Prerequisite scripts:** 01, 02, 03
 
