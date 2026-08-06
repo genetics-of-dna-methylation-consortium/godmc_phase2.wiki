@@ -57,8 +57,6 @@ if (!require("remotes"))
 remotes::install_github("perishky/meffil")
 ```
 
-5/ Download files from Google Drive (https://drive.google.com/drive/folders/1axQSvRwnExo_KuKNZMGbfA1o3K_IhMls). Put vmeQTL_phase1_cohort_list.txt and vmeQTL_list[1-5].txt to ```./resources/methylation/vmeQTL```, and put pruned_snps_vmeQTL_phase2_chr[1-22] to ```./resources/genetics```
-
 ### 06a-process_input_data.sh
 This script prepares and processes the input data for the whole module 06, including genotype, DNA methylation, and environmental factor data.
 Please run the script as 
