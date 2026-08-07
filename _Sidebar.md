@@ -39,14 +39,12 @@
 <br>
 11\. [Run GWAS of smoking](Run-GWAS-of-smoking)
 <br>
-### Analysis modules (July 2026 release)
+### Analysis modules (August 2026 release)
 5\. [meQTL analysis of chromosome X and Y CpGs](Analysis-of-chromosome-X-and-chromosome-Y-CpGs)
 <br>
 6\. [Run interacting meQTL analysis and missing vmeQTLs](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Run-interacting-meQTL-analysis-and-missing-vmeQTLs)
 <br>
 13\. [Run GWAS of MZ twinning epigenetic signature](Run-GWAS-of-MZ-twinning-epigenetic-signature)
-<br>
-15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
 <br>
 16\. [chrX meQTL analysis](Run-chrX-meQTL-analysis)
 
@@ -55,6 +53,8 @@
 09\. [Run EWAS by using GLINT](Run-EWAS-by-using-glint)
 <br>
 12\. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
+<br>
+15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
 <br>
 
 [Instructions for developers](Instructions-for-developers)
