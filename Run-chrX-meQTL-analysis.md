@@ -2,7 +2,7 @@
 
 **Developers:** Xiaopu Zhang and Haotian Tang
 
-**Scripts status:** Release in July 2026
+**Scripts status:** Ready. Please upload your results before Sep 30th, 2026
 
 **Prerequisite scripts:** _scripts 00, 01, 02, 03_
 
