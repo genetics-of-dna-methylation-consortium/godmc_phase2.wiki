@@ -4,7 +4,7 @@
 
 **Scripts status:** Ready. Please upload your results before **October 31, 2026**
 
-**Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, '10a-gwas_aar.sh'
+**Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, `10a-gwas_aar.sh`
 
 **Data upload method:** Manual upload to GoogleDrive. Please contact [j.van.dongen@vu.nl](mailto:j.van.dongen@vu.nl) to receive access.
 
