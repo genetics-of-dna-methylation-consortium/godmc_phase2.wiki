@@ -8,8 +8,11 @@
 
 **Data upload method:** Automated upload to the Bristol SFTP server
 
-## Summary
+## Inclusion criteria
 
+Cohorts with EPIC (v1 or v2) data only.
+
+## Summary
 Module 16 runs sex-stratified meQTL analyses of sex-chromosome variants against all methylation probes available after cohort-level quality control.
 
 - Females: chrX methylation probes and autosomal methylation probes are tested against the available sex-chromosome variants.
