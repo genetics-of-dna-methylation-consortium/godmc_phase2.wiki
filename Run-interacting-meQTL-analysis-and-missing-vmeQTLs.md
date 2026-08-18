@@ -44,9 +44,14 @@ IID BMI
 ```
 IID BMI
 ```
-3/ Add `BMI=”input_data/BMI.txt”` to ./config; 
+3/ Add below parameters to ./config
+```
+BMI=”input_data/BMI.txt”
+prune_sub="5"
+``` 
+* prune_sub=5 works well for cohorts with around 1500 samples. We suggest setting prune_sub=50 for a cohort with more than 7000 samples. Please adjust the prune_sub parameter for your own cohorts.
 
-4/ Fill R_directory in ./config - 06c/06f/06g will report a bug if leaving it empty. To find your R_directory, run ```which R```
+4/ Fill R_directory in ./config - 06c/06f/06g will report a bug if left empty. To find your R_directory, run ```which R```
 
 5/ Install the R packages below if they were not available
 ```
