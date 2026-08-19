@@ -6,18 +6,16 @@
 
 **Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, `10a-gwas_aar.sh`
 
-**Inclusion:** **ALL COHORTS** (minimum sample size 100). 450k, EPICv1, and EPICv2. 
+**INCLUSION CRITERIA** All cohorts, all array versions: EPIC (v1 or v2) or 450K data.
 
-Also for cohorts that do NOT include twins.
+**EXCLUSION CRITERIA** Sample size < 100.
+
+**Please also participate if your cohort does not include twins.**
 
 **Data upload method:** Manual upload to GoogleDrive. Please contact [j.van.dongen@vu.nl](mailto:j.van.dongen@vu.nl) to receive access.
 
 # Run GWAS of a DNA methylation signature of monozygotic twinning
 A Genome-Wide Association Study (GWAS) will be conducted using a DNA methylation-derived phenotype for monozygotic (MZ) twinning (https://www.nature.com/articles/s41467-021-25583-7). We hypothesize that this DNA methylation score might also be elevated in individuals with a vanished MZ twin or a propensity to MZ twinning, and aid in the detection of genetic variants associated with MZ twinning. Analyses will be adjusted for the first 10 Principal Components (PCs) derived from the genotype data, age, sex, and cohort-supplied batch covariates. Please make sure you've run the `01-check_data.sh` and `02-snp_data.sh` before you run the following scripts. Module 13 will take 5-10 minutes to run for a cohort with a sample size < 3000.
-
-**INCLUSION CRITERIA** EPIC (v1 or v2) or 450K data.
-
-**EXCLUSION CRITERIA** Sample size < 100.
 
 # Additional R-packages required: glmnet and ROCR  
 To install the package, run:
