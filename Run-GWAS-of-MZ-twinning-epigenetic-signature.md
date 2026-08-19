@@ -6,6 +6,8 @@
 
 **Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, `10a-gwas_aar.sh`
 
+**Inclusion:** ALL COHORTS (minimum sample size 100). 450k, EPICv1, and EPICv2. ALSO FOR COHORTS THAT DO NOT INCLUDE TWINS!
+
 **Data upload method:** Manual upload to GoogleDrive. Please contact [j.van.dongen@vu.nl](mailto:j.van.dongen@vu.nl) to receive access.
 
 # Run GWAS of a DNA methylation signature of monozygotic twinning
