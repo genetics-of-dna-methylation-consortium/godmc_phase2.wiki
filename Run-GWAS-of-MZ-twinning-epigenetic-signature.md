@@ -10,7 +10,7 @@
 
 **Exclusion criteria** Sample size < 100.
 
-**Please also participate if your cohort does not include twins.**
+**We invite both twin cohorts and cohorts without twins to participate in this module**
 
 **Data upload method:** Manual upload to GoogleDrive. Please contact [j.van.dongen@vu.nl](mailto:j.van.dongen@vu.nl) to receive access.
 
