@@ -6,9 +6,9 @@
 
 **Prerequisite scripts:** `00-setup_folders.sh`, `01-check_data.sh`, `02-snp_data.sh`, `10a-gwas_aar.sh`
 
-**INCLUSION CRITERIA** All cohorts, all array versions: EPIC (v1 or v2) or 450K data.
+**Inclusion criteria** All cohorts, all array versions: EPIC (v1 or v2) or 450K data.
 
-**EXCLUSION CRITERIA** Sample size < 100.
+**Exclusion criteria** Sample size < 100.
 
 **Please also participate if your cohort does not include twins.**
 
