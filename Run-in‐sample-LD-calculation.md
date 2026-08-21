@@ -35,6 +35,16 @@ pip list | grep hail
 ```
 This should show: `hail 0.2.135`
 
-### Set run parameters
+### Set up GpG key
+As this section of the pipeline uploads multiple files, it's easiest to store your GpG key so that encryption can be run within the pipeline. Save the same key as you've used in other stages of the pipeline to somewhere outside the GoDMC directory, and add the location to your config file.
 
-For Section 15 runs, we recommend setting `ld_hail_driver_memory_gb="32"` in your config and requesting at least 48-64 GB total job memory. If you are able to increase job memory, you can increase driver memory accordingly. The default core count `ld_hail_local_cores` is set to 8, only try increasing this if you have additional memory as it increases memory pressure and may not increase speed in some settings.
+```bash
+mkdir -p "${HOME}/.godmc"
+chmod 700 "${HOME}/.godmc"
+printf '%s\n' '<existing GPG passphrase>' > "${HOME}/.godmc/gpg.pass"
+chmod 600 "${HOME}/.godmc/gpg.pass"
+```
+Then, add the file location to your config:
+```bash
+ld_gpg_passphrase_file="${HOME}/.godmc/gpg.pass"
+```
