@@ -6,7 +6,7 @@
 
 **Prerequisite scripts:** _scripts 00, 01, 02a, 03a
 
-**Data upload method:** pending
+**Data upload method:** https upload to Imperial DSI
 
 ## Background
 
@@ -35,16 +35,44 @@ pip list | grep hail
 ```
 This should show: `hail 0.2.135`
 
-### Set up GpG key
-As this section of the pipeline uploads multiple files, it's easiest to store your GpG key so that encryption can be run within the pipeline. Save the same key as you've used in other stages of the pipeline to somewhere outside the GoDMC directory, and add the location to your config file.
+### Set up GpG passphrase
+As this section of the pipeline uploads multiple files, it's easiest to store your GpG passphrase so that encryption can be run within the pipeline. Save the same key as you've used in other stages of the pipeline to somewhere outside the GoDMC directory, and add the location to your config file.
 
 ```bash
 mkdir -p "${HOME}/.godmc"
-chmod 700 "${HOME}/.godmc"
-printf '%s\n' '<existing GPG passphrase>' > "${HOME}/.godmc/gpg.pass"
-chmod 600 "${HOME}/.godmc/gpg.pass"
+nano "${HOME}/.godmc/gpg.pass"
 ```
-Then, add the file location to your config:
+Add your GpG passphrase to the first line of the file, then add the file location to your config:
 ```bash
 ld_gpg_passphrase_file="${HOME}/.godmc/gpg.pass"
+```
+
+### Set up upload password
+We can store the upload password (which you should have been given by email) in the same way:
+```bash
+nano "${HOME}/.godmc/godmc15_upload.pass"
+```
+Add the password to the first line of the file, then update permissions of both passwords:
+```bash
+chmod 600 "${HOME}/godmc_gpg.pass" "${HOME}/godmc15_upload.pass"
+```
+Now, add the file location to your config.
+```bash
+ld_upload_password_file="${HOME}/.godmc/godmc15_upload.pass"
+```
+
+## Run order
+
+As running may create large files in larger cohorts, we recommend running the pipeline per chromosome before cleaning up disk. Example below is for chromosome 1:
+
+```bash
+conda activate hail_env
+
+export ld_chromosome=1
+
+./15a_ld_prepare_stats.sh
+./15b_ld_compress_data.sh
+./check_upload.sh 15 check
+./check_upload.sh 15 upload
+./check_upload.sh 15 cleanup
 ```
