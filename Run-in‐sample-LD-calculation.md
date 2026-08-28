@@ -10,7 +10,7 @@
 
 ## Inclusion Criteria
 
-Cohorts with EPIC array data which contributed to the meQTL dataset.
+Cohorts with EPIC array data which contributed to the meQTL dataset with over 300 participants.
 
 ## Background
 
@@ -87,7 +87,21 @@ After running chromosome 1, change to chromosome 2 and repeat, continuing for al
 ## Script Details
 
 ### 15a-ld_prepare_stats.sh
+```bash
+./15a_ld_prepare_stats.sh -c /path/to/your/config
+```
 
 This script prepares the cohort-level LD stats for a single chromosome.
 
-The
+The script:
+ - Reads the cleaned PLINK genotype files and aligns to the meQTL sample set.
+ - Selects suitable biallelic SNPs from the requested chromosome.
+ - Imputes missing genotype calls using the cohort mean.
+ - Calculates the cohort-level LD sufficient statistics with a 1 Mb radius in chunks.
+ - Saves sufficient statistics to disk.
+
+The output files are written to `results/15/cohort_stats/chrC`, and are:
+```bash
+manifest.json
+variants.tsv.gz
+A_
