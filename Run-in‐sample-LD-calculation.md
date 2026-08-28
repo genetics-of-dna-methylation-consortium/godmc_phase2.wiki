@@ -10,7 +10,7 @@
 
 ## Inclusion Criteria
 
-Cohorts with EPIC array data **which contributed to the meQTL dataset**.
+Cohorts with EPIC array data which contributed to the meQTL dataset.
 
 ## Background
 
