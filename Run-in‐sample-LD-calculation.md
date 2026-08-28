@@ -106,4 +106,16 @@ The output files are written to `results/15/cohort_stats/chrC`, and are:
 ```bash
 manifest.json
 variants.tsv.gz
-A_
+A_blocks/
+B.npy
+D.npy
+checksums.json
+qc_report.txt
+.prepared
+```
+`A_blocks/` contains the chunks of the large cross-product matrix, `B.npy` contains the per-variant sample sizes and `D.npy` contains the overall sample size. `.prepared` is written to confirm the chromosome has completed successfully.
+
+## 15b-ld_compress_data.sh
+```bash
+./15b_ld_compress_data.sh -c /path/to/your/config
+```
