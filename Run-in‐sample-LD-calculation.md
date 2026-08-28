@@ -20,6 +20,8 @@ Linkage disequilibrium (LD) is the non-random association of alleles at differen
 
 By creating sufficient statistics from each cohort, we will be able to create a true federated LD object centrally without access to individual cohort genotypes. Specifically, within a 1Mb window around each variant, we export the relevant entries of $\text{X}^\top \text{X}$, the cross-product of the genotype matrix $\text{X}$, which can be summed centrally across cohorts and converted into correlation to give a pooled LD matrix.
 
+The collected cohort-level statistics have no identifiers or participant-level genotype data. The original genotype matrix is not recoverable from these statistics alone. Cohort-level files will only be accessed centrally to combine them into the main matrix, at which point they will be deleted.
+
 The first release is autosomal only, using the cleaned genotype data from module 02. As LD files are very large, we break them into chunks and calculate statistics per chromosome before uploading and deleting to reduce disk requirements.
 
 ## Setup
