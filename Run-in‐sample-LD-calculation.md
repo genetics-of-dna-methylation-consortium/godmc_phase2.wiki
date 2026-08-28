@@ -8,6 +8,10 @@
 
 **Data upload method:** https upload to Imperial DSI server
 
+## Inclusion Criteria
+
+Cohorts with EPIC array data **which contributed to the meQTL dataset**.
+
 ## Background
 
 Linkage disequilibrium (LD) is the non-random association of alleles at different loci within the population. A consequence of LD is that meQTLs from module 04 are not necessarily causal for changes in methylation at their target CpGs - they may just be in LD with the true causal SNP. Calculating federated in-sample LD across the cohorts will enable us to more accurately determine causal meQTLs across cohorts.
