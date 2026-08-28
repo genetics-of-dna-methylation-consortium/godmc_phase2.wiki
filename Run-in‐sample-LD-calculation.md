@@ -67,6 +67,8 @@ ld_upload_password_file="${HOME}/.godmc/godmc15_upload.pass"
 
 ## Run order
 
+Use -c /path/to/your/config if your config file is not ./config.
+
 As running may create large files in larger cohorts, we recommend running the pipeline per chromosome before cleaning up disk. Example below is for chromosome 1:
 
 ```bash
@@ -74,9 +76,18 @@ conda activate hail_env
 
 export ld_chromosome=1
 
-./15a_ld_prepare_stats.sh
-./15b_ld_compress_data.sh
-./check_upload.sh 15 check
-./check_upload.sh 15 upload
-./check_upload.sh 15 cleanup
+./15a_ld_prepare_stats.sh -c /path/to/your/config
+./15b_ld_compress_data.sh -c /path/to/your/config
+./check_upload.sh 15  -c /path/to/your/config check
+./check_upload.sh 15  -c /path/to/your/config upload
+./check_upload.sh 15  -c /path/to/your/config cleanup
 ```
+After running chromosome 1, change to chromosome 2 and repeat, continuing for all 22 autosomes.
+
+## Script Details
+
+### 15a-ld_prepare_stats.sh
+
+This script prepares the cohort-level LD stats for a single chromosome.
+
+The
