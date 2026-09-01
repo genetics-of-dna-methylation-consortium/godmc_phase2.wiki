@@ -54,7 +54,7 @@ ld_gpg_passphrase_file="${HOME}/.godmc/gpg.pass"
 ```
 
 ### Set up upload password
-We can store the upload password (which you should have been given by email) in the same way:
+We can store the upload password for the Imperial server (which you should have been given by email) in the same way:
 ```bash
 nano "${HOME}/.godmc/godmc15_upload.pass"
 ```
