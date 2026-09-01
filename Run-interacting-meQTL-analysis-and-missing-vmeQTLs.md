@@ -174,7 +174,7 @@ As a follow-up analysis of 06g, this script runs the interaction analysis on the
 06g needs to use the tensorqtl_godmc environment. Please activate the environment before running 06g. 
 ```
 mamba activate tensorqtl_godmc
-bash 06g-interaction_trans_candidateCpGs.sh [1-22]
+bash 06g-interaction_trans_candidateCpGs.sh [1-22] [1-${prune_sub}] # prune_sub was set in ./config file
 ``` 
 You can find a template to run 06g at `./submission_scripts_template/godmc_06g_template.sh`
 
@@ -183,4 +183,4 @@ Please check
 cd results/06/logs_g/
 grep “successfully” log.txt*
 ```
-To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06g-interaction_trans_candidateCpGs.sh $chr`
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06g-interaction_trans_candidateCpGs.sh $chr $chunk`
