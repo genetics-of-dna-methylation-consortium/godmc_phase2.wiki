@@ -113,16 +113,16 @@ grep “successfully” log.txt*
 ```
 
 - To find out which log file does not print “successfully” run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
-`sbatch 06c.interaction_cis.sh $genetic_chunk $chr`
+`sbatch 06c-interaction_cis.sh $genetic_chunk $chr`
 eg. if you see log.txt_genetic9_chr2 is failed, resubmit sbatch `06c.interaction_cis.sh 9 2`
 
 ### 06d.vmeQTL_detection_candidateSNPs.sh
 We have collected the summary statistics from 14 previous variance QTL analyses, observing 1,375 vQTLs. 06d runs the vmeQTL detection on the 1,375 genetic variants against all EPIC probes. vmeQTL detection used BF, DRM, and SVLM methods, implemented in OSCA.
 Please run 06d as
 ```
-bash 06d.vmeQTL_detection_candidateSNPs.sh BF [chr]
-bash 06d.vmeQTL_detection_candidateSNPs.sh drm [chr]
-bash 06d.vmeQTL_detection_candidateSNPs.sh svlm [chr]
+bash 06d-vmeQTL_detection_candidateSNPs.sh BF [chr]
+bash 06d-vmeQTL_detection_candidateSNPs.sh drm [chr]
+bash 06d-vmeQTL_detection_candidateSNPs.sh svlm [chr]
 ```
 You can find a template to run 06d at `./submission_scripts_template/ godmc_06d_template.sh`
 Please check 
@@ -131,16 +131,16 @@ cd results/06/logs_d
 grep “successfully” log.txt*
 ```
 - To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
-`sbatch 06d.vmeQTL_detection_candidateSNPs.sh $method $chr`
-eg. if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
+`sbatch 06d-vmeQTL_detection_candidateSNPs.sh $method $chr`
+eg. if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d-vmeQTL_detection_candidateSNPs.sh svlm 19`
 
-### 06e.vmeQTL_detection_candidateCpGs.sh
-06e runs the vmeQTL detection on the 457 CpGs against genome-wide pruned SNPs using BF, DRM, and SVLM methods
+### 06e-vmeQTL_detection_candidateCpGs.sh
+06e runs the vmeQTL detection on the 2,278 CpGs against genome-wide pruned SNPs using BF, DRM, and SVLM methods
 Please run 06e as
 ```
-bash 06e.vmeQTL_detection_candidateCpGs.sh BF [chr]
-bash 06e.vmeQTL_detection_candidateCpGs.sh drm [chr]
-bash 06e.vmeQTL_detection_candidateCpGs.sh svlm [chr]
+bash 06e-vmeQTL_detection_candidateCpGs.sh BF [chr]
+bash 06e-vmeQTL_detection_candidateCpGs.sh drm [chr]
+bash 06e-vmeQTL_detection_candidateCpGs.sh svlm [chr]
 ```
 You can find a template to run 06e at `./submission_scripts_template/godmc_06e_template.sh`
 Please check 
@@ -148,16 +148,16 @@ Please check
 cd results/06/logs_e
 grep “successfully” log.txt*
 ```
-To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e.vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
-eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06d.vmeQTL_detection_candidateSNPs.sh svlm 19`
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e-vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
+eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06e-vmeQTL_detection_candidateCpGs.sh svlm 19`
 
-### 06f.interaction_trans_candidateSNPs.sh
+### 06f-interaction_trans_candidateSNPs.sh
 As a follow-up analysis of 06d, this script runs the interaction analysis on the 1,375 vQTLs and all EPIC probes. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
 
 06f needs to use the tensorqtl_godmc environment. Please activate the environment before running 06f. 
 ```
 mamba activate tensorqtl_godmc
-bash 06f.interaction_trans_candidateSNPs.sh [1-meth_chunks] # ${meth_chunks} is in config file, default is 100
+bash 06f-interaction_trans_candidateSNPs.sh [1-meth_chunks] # ${meth_chunks} is in config file, default is 100
 ```
 You can find a template to run 06f at `./submission_scripts_template/godmc_06f_template.sh`
 
@@ -166,15 +166,15 @@ After running 06f, please check –
 cd results/06/logs_f/
 grep “successfully” log.txt*
 ```
-To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06f.interaction_trans_candidateSNPs.sh $chunk`
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06f-interaction_trans_candidateSNPs.sh $chunk`
 
-### 06g.interaction_trans_candidateCpGs.sh
-As a follow-up analysis of 06g, this script runs the interaction analysis on the 457 CpGs and genome-wide pruned SNPs. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
+### 06g-interaction_trans_candidateCpGs.sh
+As a follow-up analysis of 06g, this script runs the interaction analysis on the 2,278 CpGs and genome-wide pruned SNPs. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
 
 06g needs to use the tensorqtl_godmc environment. Please activate the environment before running 06g. 
 ```
 mamba activate tensorqtl_godmc
-bash 06g.interaction_trans_candidateCpGs.sh [1-22]
+bash 06g-interaction_trans_candidateCpGs.sh [1-22]
 ``` 
 You can find a template to run 06g at `./submission_scripts_template/godmc_06g_template.sh`
 
@@ -183,4 +183,4 @@ Please check
 cd results/06/logs_g/
 grep “successfully” log.txt*
 ```
-To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06g.interaction_trans_candidateCpGs.sh $chr`
+To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06g-interaction_trans_candidateCpGs.sh $chr`
