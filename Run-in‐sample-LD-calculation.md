@@ -78,8 +78,8 @@ conda activate hail_env
 
 export ld_chromosome=1
 
-./15a_ld_prepare_stats.sh -c /path/to/your/config
-./15b_ld_compress_data.sh -c /path/to/your/config
+./15a-ld_prepare_stats.sh -c /path/to/your/config
+./15b-ld_compress_data.sh -c /path/to/your/config
 ./check_upload.sh 15  -c /path/to/your/config check
 ./check_upload.sh 15  -c /path/to/your/config upload
 ./check_upload.sh 15  -c /path/to/your/config cleanup
@@ -90,7 +90,7 @@ After running chromosome 1, change to chromosome 2 and repeat, continuing for al
 
 ### 15a-ld_prepare_stats.sh
 ```bash
-./15a_ld_prepare_stats.sh -c /path/to/your/config
+./15a-ld_prepare_stats.sh -c /path/to/your/config
 ```
 
 This script prepares the cohort-level LD stats for a single chromosome.
@@ -117,5 +117,5 @@ qc_report.txt
 
 ## 15b-ld_compress_data.sh
 ```bash
-./15b_ld_compress_data.sh -c /path/to/your/config
+./15b-ld_compress_data.sh -c /path/to/your/config
 ```
