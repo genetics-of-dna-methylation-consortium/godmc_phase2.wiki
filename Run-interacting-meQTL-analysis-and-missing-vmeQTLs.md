@@ -46,7 +46,7 @@ IID BMI
 ```
 3/ Add below parameters to ./config
 ```
-BMI="input_data/BMI.txt"
+BMI="${home_directory}/input_data/BMI.txt"
 prune_sub="5"
 ``` 
 * prune_sub=5 works well for cohorts with around 1500 samples. We suggest setting prune_sub=50 for a cohort with more than 7000 samples. Please adjust the prune_sub parameter for your own cohorts.
