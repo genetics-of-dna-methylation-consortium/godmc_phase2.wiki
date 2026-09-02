@@ -22,7 +22,7 @@ By creating sufficient statistics from each cohort, we will be able to create a 
 
 The collected cohort-level statistics have no identifiers or participant-level genotype data. The original genotype matrix is not recoverable from these statistics alone. Cohort-level files will only be accessed centrally to combine them into the main matrix, at which point they will be deleted.
 
-The first release is autosomal only, using the cleaned genotype data from module 02. As LD files are very large, we break them into chunks and calculate statistics per chromosome before uploading and deleting to reduce disk requirements.
+The first release is autosomal only, using the cleaned genotype data from module 02. As LD files are very large, we break them into chunks and calculate statistics per chromosome before uploading and deleting to reduce disk requirements. For the largest cohorts, per-chromosome files may exceed 100GB, so please ensure there is sufficient storage space before running. If chr1 runs successfully, the other chromosomes should have smaller files.
 
 ## Setup
 
@@ -130,4 +130,36 @@ The encrypted files are placed in `results/15/upload`, with each `.tgz.aes` file
 
 ## Checking and uploading results
 
+To check that all scripts have been completed successfully, run (with `ld_chromosome=<chromosome>` set):
+
+```bash
+./check_upload.sh 15 check
+```
+If you used a non-default config, add your config file after the script name:
+```bash
+./check_upload.sh -c /path/to/your/config 15 check
+```
+Successful completion will print:
+```bash
+Section 15 has been successfully completed!
+```
+Then, upload per-chromosome results:
+```bash
+./check_upload.sh 15 upload
+```
+Or with a non-default config:
+```bash
+./check_upload.sh -c /path/to/your/config 15 upload
+```
+Finally, if you have storage constraints, you can optionally clean up the uploaded files:
+```bash
+./check_upload.sh 15 cleanup
+```
+Or with a non-default config:
+```bash
+./check_upload.sh -c /path/to/your/config 15 cleanup
+```
+Together, this will check results, upload statistics to the Imperial server (using the password you previously saved) then clean up potentially large leftover files.
+
+Thank you for running this module!
 
