@@ -10,7 +10,7 @@
 
 ## Inclusion Criteria
 
-Cohorts with EPIC array data which contributed to the meQTL dataset with over 300 participants.
+Cohorts with EPIC array data and over 300 participants which contributed to the meQTL dataset.
 
 ## Background
 
@@ -115,7 +115,7 @@ qc_report.txt
 ```
 `A_blocks/` contains the chunks of the large cross-product matrix, `B.npy` contains the per-variant sample sizes and `D.npy` contains the overall sample size. `.prepared` is written to confirm the chromosome has completed successfully.
 
-## 15b-ld_compress_data.sh
+### 15b-ld_compress_data.sh
 ```bash
 ./15b-ld_compress_data.sh -c /path/to/your/config
 ```
