@@ -18,7 +18,7 @@ Linkage disequilibrium (LD) is the non-random association of alleles at differen
 
 ## Strategy
 
-By creating sufficient statistics from each cohort, we will be able to create a true LD matrix centrally without access to individual cohort genotypes. Specifically, within a 1Mb window around each variant, we export the relevant entries of $\text{X}^\top \text{X}$, the cross-product of the genotype matrix $\text{X}$, which can be summed centrally across cohorts and converted into correlation to give a pooled LD matrix.
+By creating sufficient statistics from each cohort, we will be able to create a true LD matrix centrally without access to individual cohort genotypes. Specifically, within a 1Mb window around each variant, we export the relevant entries of $\text{X}^\top \text{X}$, the cross-product of the genotype matrix $\text{X}$, which can be summed centrally across cohorts and converted into correlation to give a pooled LD matrix. We will also collect the counts of each variant in the cohort to enable us to mean-centre the final central LD matrix.
 
 The collected cohort-level statistics have no identifiers or participant-level genotype data. The original genotype matrix is not recoverable from these statistics alone. Cohort-level files will only be accessed centrally to combine them into the main matrix, at which point they will be deleted.
 
