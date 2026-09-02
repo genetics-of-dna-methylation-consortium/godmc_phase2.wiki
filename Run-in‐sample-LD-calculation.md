@@ -119,3 +119,12 @@ qc_report.txt
 ```bash
 ./15b-ld_compress_data.sh -c /path/to/your/config
 ```
+This script checks, packages and encrypts the outputs from 15a.
+
+The script:
+ - Checks all expected files are present and verifies checksums.
+ - Packages and encrypts LD chunks and scaffold files.
+ - Cleans up the unencrypted files.
+
+The encrypted files are placed in `results/15/upload`, with each `.tgz.aes` file having a corresponding `.md5sum` checksum. Each LD chunk is stored separately so that individual file uploads are manageable.
+
