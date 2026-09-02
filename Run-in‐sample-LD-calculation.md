@@ -128,3 +128,6 @@ The script:
 
 The encrypted files are placed in `results/15/upload`, with each `.tgz.aes` file having a corresponding `.md5sum` checksum. Each LD chunk is stored separately so that individual file uploads are manageable.
 
+## Checking and uploading results
+
+
