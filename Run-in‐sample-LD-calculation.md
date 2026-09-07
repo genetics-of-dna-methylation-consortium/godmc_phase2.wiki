@@ -2,7 +2,7 @@
 
 **Developer:** Toby Clark
 
-**Scripts status:** In development
+**Scripts status:** Ready. Please upload your results before Oct 31th, 2026
 
 **Prerequisite scripts:** _scripts 00, 01, 02a, 03a
 
