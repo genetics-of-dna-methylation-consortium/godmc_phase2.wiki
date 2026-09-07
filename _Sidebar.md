@@ -46,7 +46,10 @@
 <br>
 13\. [Run GWAS of MZ twinning epigenetic signature](Run-GWAS-of-MZ-twinning-epigenetic-signature)
 <br>
+15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
+<br>
 16\. [chrX meQTL analysis](Run-chrX-meQTL-analysis)
+<br>
 
 ### Under development
 
@@ -54,7 +57,6 @@
 <br>
 12\. [Run GWAS of cell counts](Run-GWAS-of-cell-counts)
 <br>
-15\. [Run in-sample LD calculation](Run-in%E2%80%90sample-LD-calculation)
-<br>
+
 
 [Instructions for developers](Instructions-for-developers)
