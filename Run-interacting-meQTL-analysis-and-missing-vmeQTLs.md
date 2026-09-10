@@ -21,7 +21,7 @@ Meta-analysis of module 07 has generated the list of cis-vmeQTLs and CpGs to car
 
 Interaction analysis is conducted using a [modified version of tensorQTL](https://github.com/ZXiaopu/tensorqtl_godmc)(the original version of tensorQTL can be found [here](https://github.com/broadinstitute/tensorqtl/tree/master)), on both cis- and trans- vmeQTLs and related CpGs
 
-As a reference for running time, we have recorded how long to run each script in a dataset (N=1325)
+As a reference for running time, we have recorded how long it took to run each script in a dataset (N=1325, 5.2M SNPs)
 <img width="772" height="406" alt="Screenshot 2026-07-22 at 22 42 46" src="https://github.com/user-attachments/assets/db8d4e71-6cfd-46a0-b049-bb1266140ad6" />
 
 For all scripts, you can find submission templates in ./submission_scripts_template/.
@@ -73,7 +73,7 @@ Please check if you have the following files and also log file
 ```
 ls ./processed_data/genetic_data/tabfile/data.tab.[1-genetic_chunk].bed | wc -l # should be the same number as ${genetic_chunk}
 ls ./processed_data/genetic_data/tabfile/data.chr.[1-22].bed | wc -l # should be 22
-ls ./processed_data/genetic_data/tabfile/data.prunedSNPs.chr[1-22].bed # should be 22
+ls ./processed_data/genetic_data/tabfile/data.prunedSNPs.chr[1-22].chunk[1-prune_sub].bed # should be 22*${prune_sub}
 ls ./processed_data/genetic_data/tabfile/data.vQTLs.bed 
 ls ./results/06/E_summary.csv
 ls ./results/06/E_plots.pdf
@@ -109,12 +109,12 @@ Because this script performs cis-analysis only, we will submit jobs by chromosom
 After running 06c, please check –
 ```
 cd results/06/logs_c
-grep “successfully” log.txt*
+grep "successfully" log.txt*
 ```
 
 - To find out which log file does not print “successfully” run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
 `sbatch 06c-interaction_cis.sh $genetic_chunk $chr`
-eg. if you see log.txt_genetic9_chr2 is failed, resubmit sbatch `06c.interaction_cis.sh 9 2`
+eg. if you see log.txt_genetic9_chr2 is failed, resubmit `sbatch 06c.interaction_cis.sh 9 2`
 
 ### 06d.vmeQTL_detection_candidateSNPs.sh
 We have collected the summary statistics from 14 previous variance QTL analyses, observing 1,375 vQTLs. 06d runs the vmeQTL detection on the 1,375 genetic variants against all EPIC probes. vmeQTL detection used BF, DRM, and SVLM methods, implemented in OSCA.
@@ -128,7 +128,7 @@ You can find a template to run 06d at `./submission_scripts_template/ godmc_06d_
 Please check 
 ```
 cd results/06/logs_d
-grep “successfully” log.txt*
+grep "successfully" log.txt*
 ```
 - To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +` and resubmit the failed jobs by running 
 `sbatch 06d-vmeQTL_detection_candidateSNPs.sh $method $chr`
@@ -146,11 +146,13 @@ You can find a template to run 06e at `./submission_scripts_template/godmc_06e_t
 Please check 
 ```
 cd results/06/logs_e
-grep “successfully” log.txt*
+grep "successfully" log.txt*
 ```
-To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e-vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
+To find out which log file does not print "successfully", run `find . -type f -exec grep -L "successfully" {} + `, and resubmit the failed jobs by running `sbatch 06e-vmeQTL_detection_candidateCpGs.sh ${method} ${chr}`
 eg if ./log.txt_methodsvlm_chr19 file shows the array job failed, resubmit by running `sbatch 06e-vmeQTL_detection_candidateCpGs.sh svlm 19`
 
+The BF method on chromosomes 1-6 may take more than 24 hours to run for cohorts using the HRC imputation panel and with sample sizes>1000. If there is a limitation on running time on HPC or you want to run 06e faster, we provided [alternative approach to customize 06e submission](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Run-06e-in-chunks) 
+ 
 ### 06f-interaction_trans_candidateSNPs.sh
 As a follow-up analysis of 06d, this script runs the interaction analysis on the 1,375 vQTLs and all EPIC probes. The involved environmental factors are age, sex, age*sex, age^2, age^2*sex, smoking, BMI, and cell component. Interaction analysis results surpassing P<0.05 are retained.
 
@@ -164,7 +166,7 @@ You can find a template to run 06f at `./submission_scripts_template/godmc_06f_t
 After running 06f, please check –
 ```
 cd results/06/logs_f/
-grep “successfully” log.txt*
+grep "successfully" log.txt*
 ```
 To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06f-interaction_trans_candidateSNPs.sh $chunk`
 
@@ -181,6 +183,6 @@ You can find a template to run 06g at `./submission_scripts_template/godmc_06g_t
 Please check 
 ```
 cd results/06/logs_g/
-grep “successfully” log.txt*
+grep "successfully" log.txt*
 ```
 To find out which log file does not print “successfully”, run `find . -type f -exec grep -L "successfully" {} +`, and resubmit the failed jobs by running `sbatch 06g-interaction_trans_candidateCpGs.sh $chr $chunk`
