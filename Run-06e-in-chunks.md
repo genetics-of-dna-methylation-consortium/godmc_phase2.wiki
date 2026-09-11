@@ -1,1 +1,0 @@
-This page provides an alternative approach to run 06e to ensure it runs efficiently. 
