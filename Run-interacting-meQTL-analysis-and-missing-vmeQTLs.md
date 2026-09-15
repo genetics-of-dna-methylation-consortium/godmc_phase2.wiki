@@ -171,11 +171,11 @@ sbatch 06d-vmeQTL_detection_candidateSNPs.sh svlm 19
 ### 06e-vmeQTL_detection_candidateCpGs.sh / 06e-vmeQTL_detection_candidateCpGs_largeCohort.sh
 06e runs the vmeQTL detection on the 2,278 CpGs against genome-wide pruned SNPs using BF, DRM, and SVLM methods
 
-*Performance tips: For cohorts with N>1400 and using an HRC imputation panel, or with limited computational resources, BF will run slowly using 06e-vmeQTL_detection_candidateCpGs.sh. Use 06e-vmeQTL_detection_candidateCpGs_largeCohort.sh to chunk jobs. For more details, see [here](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Module-06-troubleshooting-&-User-Guide)
+*Performance tips: For cohorts with N>1400 and using an HRC imputation panel, or with limited computational resources, BF will run slowly using 06e-vmeQTL_detection_candidateCpGs.sh. Use 06e-vmeQTL_detection_candidateCpGs_largeCohort.sh to chunk jobs for BF. Using 06e-vmeQTL_detection_candidateCpGs.sh for DRM and SVLM. For more details, see [here](https://github.com/genetics-of-dna-methylation-consortium/godmc_phase2/wiki/Module-06-troubleshooting-&-User-Guide)
 
 **Execution**
 ```
-bash 06e-vmeQTL_detection_candidateCpGs.sh BF [chr]
+bash 06e-vmeQTL_detection_candidateCpGs.sh BF [chr] [1-prune_sub]
 bash 06e-vmeQTL_detection_candidateCpGs.sh drm [chr]
 bash 06e-vmeQTL_detection_candidateCpGs.sh svlm [chr]
 ```
