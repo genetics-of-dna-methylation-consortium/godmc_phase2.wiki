@@ -57,9 +57,9 @@ Example2. Cohort 2 (N=7,261, HRC panel, free cluster resources)
 
 ***
 ## **Q4. Can I adapt module 06 scripts into array jobs?** ##
-***
-Yes. Script templates provided in the `submission_scripts_template/` folder are formatted for straightforward conversion into SLURM or SGE job arrays.
 
+Yes. Script templates provided in the `submission_scripts_template/` folder are formatted for straightforward conversion into SLURM or SGE job arrays.
+***
 
 
 
