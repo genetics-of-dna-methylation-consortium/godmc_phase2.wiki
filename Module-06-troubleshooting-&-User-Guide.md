@@ -1,4 +1,16 @@
-### **Q1. Error in `06c`: "vmeQTL list 1 is not updated; please redownload it"**
+### **Q1. What does prune_sub do?**
+prune_sub is used in 06e and 06g to save running time and computational resources in large cohorts. Prune_sub refers to the chunks of genotype data for each chromosome. For example, if prune_sub = 5, genotype data of each chromosome are split into 5 chunks.
+
+The number of prune_sub affects the job numbers of 06e and 06g. The total number of 06e for BF method is 22*prune_sub if you choose to run 06e-vmeQTL_detection_candidateCpGs_largeCohort.sh. The total number of 06g is 22*prune_sub.
+
+A large prune_sub leads to more job to run. However, a small prune_sub requires more memory and runs longer for 06e/06g.
+
+Suggestions for setting prune_sub. N(samples) ~ 1500, set prune_sub=5. N (samples) > 7000, set prune_sub=50
+
+***
+
+
+### **Q2. Error in `06c`: "vmeQTL list 1 is not updated; please redownload it"**
 
 **Cause**: An updated version of vmeQTL_list1.txt was released.
 
@@ -16,9 +28,9 @@ ${R_directory}Rscript ${scripts_directory}/resources/methylation/vmeQTL_process_
     ${vmeQTL_list1} \
     TRUE
 ```
+***
 
-
-## **Q2. Which 06e script should I run?**
+## **Q3. Which 06e script should I run?**
 Two script choices are depending on cohort size, statistical method, and HPC limits:
 * Standard (06e-vmeQTL_detection_candidateCpGs.sh): Processes 1 job per chromosome (22 jobs total per method).
 * Large Cohort (06e-vmeQTL_detection_candidateCpGs_largeCohort.sh): Splits each chromosome into prune_sub chunks to parallelize execution (e.g., if prune_sub=5, total jobs = 22 x 5 = 110).
@@ -43,9 +55,9 @@ Example2. Cohort 2 (N=7,261, HRC panel, free cluster resources)
 * BF: 22*50=1100 jobs. DRM and SVLM: 22 jobs per method.
 * BF: 30min-2.5hours per job. DRM/SVLM: 10min-2hours per job.
 
-
-## **Q3. Can I adapt module 06 scripts into array jobs?** ##
-
+***
+## **Q4. Can I adapt module 06 scripts into array jobs?** ##
+***
 Yes. Script templates provided in the `submission_scripts_template/` folder are formatted for straightforward conversion into SLURM or SGE job arrays.
 
 
