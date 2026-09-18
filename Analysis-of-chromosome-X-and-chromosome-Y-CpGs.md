@@ -173,7 +173,7 @@ As you run this script, an encryption password will be requested. Please enter y
 Once this script finishes running, two compressed files in your `${home_directory}/results`, namely `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg`, will have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
-2. Please request access to the Google Drive (`https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`) or contact Anh Nguyen (h.a.nguyen@lumc.nl) for access.
+2. Please request access to the Google Drive (`https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`) directly or contact Anh Nguyen (h.a.nguyen@lumc.nl) for access.
 3. Once access is granted, please upload the `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg`.
 
 Please note that this step replaces the need to use the `check_upload.sh` script. 
