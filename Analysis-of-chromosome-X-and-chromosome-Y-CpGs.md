@@ -6,6 +6,8 @@
 
 **Prerequisite scripts:** _scripts 00, 01, 02, 03_
 
+**Input data requirement:** EPICv1 & EPICv2
+
 **Data upload method:** Manual upload to GoogleDrive.
 
 ## Summary
