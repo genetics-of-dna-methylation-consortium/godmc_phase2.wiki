@@ -170,7 +170,7 @@ To check that everything ran successfully and compress all the output files from
 ```
 As you run this script, an encryption password will be requested. Please enter your encryption password (provided along with your username). 
 
-Once this script is run successfully, two compressed files in your `${home_directory}/results`, namely `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg`, will have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
+Once this script finishes running, two compressed files in your `${home_directory}/results`, namely `05_${study_name}.tgz.md5sum` and `05_${study_name}.tgz.gpg`, will have been successfully generated and are now ready for upload to Google Drive. Please follow the steps below to finish the upload:
 
 1. Please download them to your local machine first;
 2. Please request access to the Google Drive (`https://drive.google.com/drive/folders/1q1djBVG5ms-Ud3btZmIf_YHHnjgphxem?usp=share_link`) or contact Anh Nguyen (h.a.nguyen@lumc) for access.
