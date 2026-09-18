@@ -48,12 +48,13 @@ As this section of the pipeline uploads multiple files, it's easiest to store yo
 mkdir -p "${HOME}/.godmc"
 nano "${HOME}/.godmc/gpg.pass"
 ```
-Add your GpG passphrase to the first line of the file, then add the file location to your config:
+Add your GpG passphrase (the encryption password sent to you when you registered your cohort) to the first line of the file, then add the file location to your config:
 ```bash
 ld_gpg_passphrase_file="${HOME}/.godmc/gpg.pass"
 ```
 
 ### Set up upload password
+
 We can store the upload password for the Imperial server (which you should have been given by email) in the same way:
 ```bash
 nano "${HOME}/.godmc/godmc15_upload.pass"
