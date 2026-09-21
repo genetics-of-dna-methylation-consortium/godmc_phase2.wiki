@@ -55,7 +55,7 @@ ld_gpg_passphrase_file="${HOME}/.godmc/gpg.pass"
 
 ### Set up upload password
 
-We can store the upload password for the Imperial server in the same way (this is different to Bristol sftp so if you have not received this email [toby.clark25@imperial.ac.uk](mailto:toby.clark25@imperial.ac.uk) to be sent it:
+We can store the upload password for the Imperial server in the same way (this is different to Bristol sftp so if you have not received this please email [toby.clark25@imperial.ac.uk](mailto:toby.clark25@imperial.ac.uk) to be sent it:
 ```bash
 nano "${HOME}/.godmc/godmc15_upload.pass"
 ```
