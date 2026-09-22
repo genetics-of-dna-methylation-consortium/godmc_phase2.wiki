@@ -8,7 +8,7 @@
 
 **Input data requirement:** EPICv1 & EPICv2
 
-**Data upload method:** Manual upload to GoogleDrive.
+**Data upload method:** Manual upload to GoogleDrive. Please contact Anh Nguyen (h.a.nguyen@lumc.nl) for access.
 
 ## Summary
 
