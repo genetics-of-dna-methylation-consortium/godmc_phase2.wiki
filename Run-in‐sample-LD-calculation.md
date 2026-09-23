@@ -6,7 +6,7 @@
 
 **Prerequisite scripts:** _scripts 00, 01, 02a, 03a
 
-**Data upload method:** Automated https upload to Imperial DSI server
+**Data upload method:** Automated https upload to Imperial DSI server - contact Toby Clark ([toby.clark25@imperial.ac.uk](mailto:toby.clark25@imperial.ac.uk)) for access password.
 
 ## Inclusion Criteria
 
