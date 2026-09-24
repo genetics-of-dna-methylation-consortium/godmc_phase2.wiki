@@ -215,6 +215,7 @@ sbatch 06f-interaction_trans_candidateSNPs.sh 5
 
 ### 06g-interaction_trans_candidateCpGs.sh
 Follow-up trans-interaction analysis on 2,278 CpGs across genome-wide pruned SNPs (P < 0.05 retained).
+
 **Execution**
 ```
 mamba activate tensorqtl_godmc
