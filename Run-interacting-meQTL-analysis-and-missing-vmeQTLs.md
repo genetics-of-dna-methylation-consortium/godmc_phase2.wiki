@@ -233,3 +233,14 @@ find . -type f -exec grep -L "successfully" {} + # log file shows up means they 
 # Resubmit failed job (Example: if log.txt_chr9_chunk1 appears, resubmit chr9 chunk1)
 sbatch 06g-interaction_trans_candidateCpGs.sh 9 1
 ```
+
+### Check, compress, and upload results
+**Execution**
+```
+bash check_upload.sh 06 check # check module 06 status
+bash 06h-compress_data.sh # compress 06 outputs
+bash check_upload.sh 06 upload # upload results
+```
+
+The output will be automatically uploaded to Bristol SFTP server. 
+Thanks for your contribution and time!
