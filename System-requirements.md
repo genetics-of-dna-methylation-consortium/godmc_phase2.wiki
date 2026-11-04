@@ -1,6 +1,6 @@
 #### You need to have at least 
 ```
-R.4.1
+R.4.0
 ```
 
 In the location on your server where you have cloned this repository you need to run
