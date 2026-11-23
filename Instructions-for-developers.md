@@ -129,6 +129,7 @@ We have moved the generation of covariate and DNAm scores (including cell counts
 11. We already have a script to generate a table with cohort descriptives. This is in script 01 here: https://github.com/genetics-of-dna-methylation-consortium/goDMC_phase2/blob/main/resources/datacheck/collect_descriptives.R. Please add to this if needed.
 12. We advise that each script is tested by other developers. Please get in touch when you are ready for this. 
 13. We advise that all code is reviewed by other developers. Please get in touch when you are ready for this. 
+14. There is some test data in `resources/test_data`, that may be useful for testing code on synthetic data. Note this is a small, simple dataset of unrelated individuals and therefore may not be as comprehensive as you require. 
 
 ## Data preprocessing
 
