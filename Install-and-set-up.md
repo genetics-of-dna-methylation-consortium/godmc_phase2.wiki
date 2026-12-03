@@ -91,6 +91,8 @@ Inside this folder you need to ensure that there is:
 - Normalised and QC'd methylation data stored in an `.RData` file. Please see [here](Normalised-methylation-data) for more info.
 - Covariates stored as plain text files. Please see [here](Covariate-data) for more info.
 
+Example data can be found in `resources/test_data/` to give an idea of the expected format. 
+
 For simplicity you can copy or move your genetic data (e.g. `data.bed`, `data.bim`, `data.fam`), your methylation data (e.g. `beta.RData`), and your covariate data (e.g. `covariates.txt`) to the `input_data` directory. Then set the following variables in the config file:
 
 ```
