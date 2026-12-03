@@ -292,3 +292,9 @@ The script will:
 - upload the files to the server
 
 It will request your password before uploading the results.
+
+## Validating Pipeline Setup
+
+You can verify that your pipeline is configured correctly using the test data provided in `resources/test_data`.
+
+These files are intended to support validation of the pipeline installation and execution environment and should be sufficient to run Module 01.
