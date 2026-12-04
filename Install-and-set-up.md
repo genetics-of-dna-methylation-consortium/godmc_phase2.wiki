@@ -215,7 +215,7 @@ By directly specifing the config file you want to use, you can easily run the sa
 
 
 
-## Upload of results for meta-analysis
+## Upload of results for meta-analysis (GoDMC collaborators only)
 
 Once modules are complete results will be shared to the relevant developers for meta-analysis. Different developers/projects have chosen different ways of doing this. For example they may be uploaded to sFTP servers at the University of Bristol (modules 01-04, 07, 12), CSC's allas (module 14), UNAV server (module 08) and SurfSARA Amsterdam (module 05) or to Google drive (modules 09, 10, 11, 13).  
 
